@@ -896,6 +896,36 @@ def dmy(d):
     return pd.Timestamp(d).strftime(T.tr('%d/%m/%Y', '%d %b %Y'))
 
 
+def _utc_day(value):
+    t = pd.Timestamp(value)
+    return (t.tz_convert(None) if t.tzinfo else t).normalize()
+
+
+def mixed_notice(meta):
+    """Header chip when the ECMWF and GFS runs of this forecast were initialised on different days (the run's
+    `mixed_init`; decided from the initialisations themselves, so older runs without the flag are covered too).
+    Empty string otherwise."""
+    runs = meta.get('runs') or {}
+    days = {m: _utc_day(r) for m, r in runs.items() if r}
+    if len(set(days.values())) < 2:
+        return ''
+    newest = max(days.values())
+    late = ', '.join(m for m, d in days.items() if d < newest)
+    older = dm(min(days.values()))
+    tip = T.tr(
+        f'A rodada 12 UTC de {dm(newest)} do {late} ainda não estava publicada quando esta previsão foi gerada; foi '
+        f'usada a de {older}, então os níveis do {late} estão um dia mais velhos. A próxima rodada refaz esta emissão '
+        'com as rodadas do mesmo dia.',
+        f'The {dm(newest)} 12 UTC run of {late} was not published yet when this forecast was made; the {older} run was '
+        f'used, so the {late} levels are one day older. The next run redoes this issuance with runs of the same day.',
+    )
+    label = T.tr('⚠ rodadas de dias diferentes', '⚠ runs from different days')
+    return (
+        f'<span class="badge" title="{T.esc(tip)}" style="border-color:{T.C["atencao"]};'
+        f'background:#FFF6E0"><b>{label}</b> · {T.esc(late)} {older}</span>'
+    )
+
+
 @st.cache_data(show_spinner=False)
 def load(run_key):
     run = ROOT / json.loads((FC / 'latest.json').read_text(encoding='utf-8'))['run']
@@ -1196,6 +1226,7 @@ def render():
         f'<div class="sub">BR-116 · BR-386 · BR-290 · {len(units)} {T.tr("municípios · próximos dias", "municipalities · coming days")}</div></div>'
         f'<div class="badges"><span class="badge">ECMWF <b>{pd.Timestamp(meta["runs"]["ECMWF"]).strftime(run_fmt)}</b></span>'
         f'<span class="badge">GFS <b>{pd.Timestamp(meta["runs"]["GFS"]).strftime(run_fmt)}</b></span>'
+        f'{mixed_notice(meta)}'
         f'<span class="badge" title="{T.tr("Último arquivo diário MERGE/CPTEC publicado (12 UTC a 12 UTC). Depois disso, a página usa a previsão.", "Last published MERGE/CPTEC daily file (12 UTC to 12 UTC). After that, the page uses the forecast.")}">'
         f'{T.tr("Chuva observada até", "Observed rainfall up to")} <b>{dm(meta["observed_cutoff"])} 12 UTC</b></span>'
         f'<span class="badge">{T.tr("Atenção", "Watch")} <b>{rule_text(thr, fv, ix)}</b> · {T.tr("Alerta", "Warning")} <b>{ix} ≥ {fv(thr["alert"])}</b></span></div></div>',

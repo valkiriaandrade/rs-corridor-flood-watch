@@ -141,10 +141,13 @@ def archive(monkeypatch, tmp_path):
     return path
 
 
-def _add_runs(path, ecmwf_runs):
+def _add_runs(path, ecmwf_runs, gfs_runs=None):
+    """Archived runs; gfs_runs=None leaves GFS empty (counts as the ECMWF day, like older rows)."""
+    gfs_runs = gfs_runs or [None] * len(ecmwf_runs)
     con = forecast_db.connect(path)
     con.executemany(
-        'INSERT INTO runs (run_id, ecmwf_run) VALUES (?, ?)', [(f'r{i}', r) for i, r in enumerate(ecmwf_runs)]
+        'INSERT INTO runs (run_id, ecmwf_run, gfs_run) VALUES (?, ?, ?)',
+        [(f'r{i}', e, g) for i, (e, g) in enumerate(zip(ecmwf_runs, gfs_runs))],
     )
     con.commit()
     con.close()
@@ -169,6 +172,95 @@ def test_missing_issues_never_goes_back_more_than_backfill_days(archive):
         and todo[0] == pd.Timestamp('2026-11-09')
         and todo[-1] == pd.Timestamp('2026-11-22')
     )
+
+
+# ---------------------------------------------------------------- issue date and mixed initialisations
+def test_init_check_flags_runs_initialised_on_different_days():
+    same = forecast.init_check({'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00+00:00'})
+    assert same == {
+        'issue_date': '2026-11-20',
+        'mixed_init': False,  # a 06 UTC fallback of the same day is the same issuance
+        'inits': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00+00:00'},
+    }
+    mixed = forecast.init_check({'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'})
+    assert mixed['mixed_init'] is True and mixed['issue_date'] == '2026-11-20'
+    assert mixed['inits']['ECMWF'] == '2026-11-19T12:00:00+00:00'
+    line = forecast.mixed_warning(mixed)
+    assert line.startswith('WARNING mixed initialisation days')
+    assert 'ECMWF 2026-11-19T12Z' in line and 'GFS 2026-11-20T12Z' in line and 'issuance of 2026-11-20' in line
+
+
+def test_issue_day_of_archived_runs():
+    day = pd.Timestamp('2026-11-20')
+    assert forecast.issue_day('2026-11-20T12:00:00+00:00', '2026-11-20T06:00:00+00:00') == day
+    assert forecast.issue_day('2026-11-20T12:00:00', None) == day  # naive time, no GFS (older rows)
+    assert forecast.issue_day('2026-11-19T12:00:00+00:00', '2026-11-20T12:00:00+00:00') is None  # mixed
+    assert forecast.issue_day(None, '2026-11-20T12:00:00+00:00') is None
+
+
+def test_intended_issue_is_the_newest_12utc_run_of_either_model(monkeypatch):
+    latest = {'ecmwf_ifs': RUN_12Z - pd.Timedelta(days=1), 'ncep_gfs013': RUN_12Z}  # ECMWF not published yet
+    monkeypatch.setattr(forecast, 'latest_run', latest.get)
+    assert forecast.intended_issue() == RUN_12Z
+
+
+def test_write_latest_carries_the_mixed_flag(monkeypatch, tmp_path):
+    monkeypatch.setattr(forecast, 'OUT', tmp_path)
+    monkeypatch.setattr(forecast, 'ROOT', tmp_path)
+    check = forecast.init_check({'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'})
+    forecast.write_latest(tmp_path / 'runs' / '20261120T203700Z', check)
+    latest = json.loads((tmp_path / 'latest.json').read_text(encoding='utf-8'))
+    assert latest['run'] == 'runs/20261120T203700Z'
+    assert latest['mixed_init'] is True and latest['issue_date'] == '2026-11-20'
+    assert latest['inits'] == {'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
+
+
+def test_a_mixed_run_is_reconstructed_by_the_next_run(archive):
+    # 19 Nov complete; the 20 Nov run started before ECMWF's 12 UTC run was published (ECMWF 19 Nov, GFS 20 Nov)
+    _add_runs(archive, ['2026-11-19T12:00:00+00:00'] * 2, ['2026-11-19T12:00:00+00:00', '2026-11-20T12:00:00+00:00'])
+    assert forecast.missing_issues(pd.Timestamp('2026-11-20T12:00Z')) == []  # same day: nothing before it is missing
+    assert forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z')) == [pd.Timestamp('2026-11-20')]
+
+
+def test_runs_that_start_too_early_every_day_never_shift_the_archive(archive):
+    # Each day's run took the previous day's ECMWF: keyed on the ECMWF run (as before) every day looked complete
+    _add_runs(
+        archive,
+        ['2026-11-17T12:00:00+00:00', '2026-11-17T12:00:00+00:00', '2026-11-18T12:00:00+00:00'],
+        ['2026-11-17T12:00:00+00:00', '2026-11-18T12:00:00+00:00', '2026-11-19T12:00:00+00:00'],
+    )
+    todo = forecast.missing_issues(pd.Timestamp('2026-11-20T12:00Z'))
+    assert todo == [pd.Timestamp('2026-11-18'), pd.Timestamp('2026-11-19')]
+
+
+def test_an_archive_of_mixed_runs_only_is_not_a_fresh_archive(archive):
+    _add_runs(archive, ['2026-11-19T12:00:00+00:00'], ['2026-11-20T12:00:00+00:00'])
+    todo = forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z'))
+    assert todo[-1] == pd.Timestamp('2026-11-20') and len(todo) == forecast.BACKFILL_DAYS
+
+
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_dashboard_header_shows_mixed_runs(lang):
+    from streamlit.testing.v1 import AppTest
+
+    script = (
+        'import streamlit as st\n'
+        'from floodwatch import page_forecast as P\n'
+        "mixed = {'runs': {'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}}\n"
+        "same = {'runs': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00+00:00'}}\n"
+        "st.markdown(P.mixed_notice(mixed) or 'none', unsafe_allow_html=True)\n"
+        "st.markdown(P.mixed_notice(same) or 'none', unsafe_allow_html=True)\n"
+        "st.markdown(P.mixed_notice({**same, 'mixed_init': True}) or 'none', unsafe_allow_html=True)\n"
+    )
+    at = AppTest.from_string(script, default_timeout=120)
+    at.session_state['lang'] = lang
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    mixed, same, flagged = (m.value for m in at.markdown)
+    assert ('rodadas de dias diferentes' if lang == 'pt' else 'runs from different days') in mixed
+    assert ('ECMWF 19/11' if lang == 'pt' else 'ECMWF 19 Nov') in mixed  # the late model and the run it used
+    assert same == 'none'  # 06 UTC fallback of the same day: not mixed
+    assert flagged == 'none'  # decided from the initialisations themselves
 
 
 # ---------------------------------------------------------------- SQLite archive

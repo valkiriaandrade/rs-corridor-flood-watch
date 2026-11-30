@@ -10,6 +10,12 @@ floodwatch.rules (Watch / Warning thresholds plus the frozen 3-day trigger).
 Catch-up: days without a run (computer off) are reconstructed first, each from that day's 12 UTC runs (Open-Meteo
 keeps past runs) and the observed rainfall up to that day, so the verification archive has no gaps. Their metadata
 says `backfill: true`; the observed rainfall used is the version available when they were processed.
+
+Issue date: an issuance is the pair of ECMWF and GFS runs initialised on the same day. Today's issue date is the newest
+12 UTC initialisation published by either model. If one model has not published it yet (ECMWF's 12 UTC run reaches
+Open-Meteo hours after GFS's), today's run uses that model's previous run: the run is flagged `mixed_init` (run log,
+metadata.json, latest.json, dashboard) and does not count as the issuance of its day, so the next run reconstructs that
+issuance from both 12 UTC runs. A run made too early therefore never shifts the archive by one day.
     python -m floodwatch.forecast                 # catch up missing days (up to 14), then today's run
     python -m floodwatch.forecast --no-catchup    # today's run only
 """
@@ -52,6 +58,55 @@ def latest_run(meta_id):
     latest = pd.Timestamp(meta['last_run_initialisation_time'], unit='s', tz='UTC')
     run = latest.floor('D') + pd.Timedelta(hours=12)
     return run if run <= latest else run - pd.Timedelta(days=1)
+
+
+def intended_issue():
+    """Today's issue date (as its 12 UTC initialisation): the newest 12 UTC run published by either model."""
+    return max(latest_run(meta_id) for _, meta_id in MODELS.values())
+
+
+def _init_day(value):
+    """UTC day (naive, midnight) of an initialisation time; None if missing."""
+    if value is None or value != value:
+        return None
+    t = pd.Timestamp(value)
+    return (t.tz_convert(None) if t.tzinfo else t).normalize()
+
+
+def issue_day(ecmwf_run, gfs_run=None):
+    """Issuance day of a run: the common UTC day of its ECMWF and GFS initialisations (06/00 UTC fallbacks count for
+    their day). None when they differ (a mixed run is not the issuance of either day). Without a GFS run (older
+    archive rows) the ECMWF day."""
+    e, g = _init_day(ecmwf_run), _init_day(gfs_run)
+    if e is None:
+        return None
+    return e if g is None or g == e else None
+
+
+def init_check(runs):
+    """{model: initialisation (ISO)} -> issue_date (newest initialisation day, ISO), mixed_init (the models were
+    initialised on different days) and the initialisations themselves."""
+    days = {m: _init_day(r) for m, r in runs.items()}
+    return {
+        'issue_date': str(max(days.values()).date()),
+        'mixed_init': len(set(days.values())) > 1,
+        'inits': dict(runs),
+    }
+
+
+def mixed_warning(check):
+    """Run-log line for a run whose models were initialised on different days."""
+    used = ', '.join(f'{m} {pd.Timestamp(r):%Y-%m-%dT%HZ}' for m, r in check['inits'].items())
+    return (
+        f'WARNING mixed initialisation days ({used}): not counted as the issuance of {check["issue_date"]}; '
+        'the next run reconstructs it from both 12 UTC runs.'
+    )
+
+
+def write_latest(run_dir, check):
+    """latest.json: the run the dashboard shows, its issue date, the initialisations and the mixed_init flag."""
+    latest = {'run': run_dir.relative_to(ROOT).as_posix(), **check}
+    (OUT / 'latest.json').write_text(json.dumps(latest, indent=1, default=str), encoding='utf-8')
 
 
 def _get(url, tries=4, timeout=90, retry_on=()):
@@ -225,6 +280,9 @@ def run(issue=None, observed=None, states=None):
         table['level_api'] = rules.classify(table.API, table.P3, rule['API'])
         tables.append(table)
     result = pd.concat(tables).merge(units[['codarea', 'nome', 'corridors']], on='codarea', how='left')
+    check = init_check(runs)
+    if check['mixed_init']:
+        print(mixed_warning(check))
     run_dir = OUT / 'runs' / stamp
     run_dir.mkdir(parents=True)
     result.to_csv(run_dir / 'municipal_levels.csv', index=False)
@@ -242,11 +300,12 @@ def run(issue=None, observed=None, states=None):
         'api_k': indices.API_K,
         'units': len(units),
         'backfill': issue is not None,
+        **{k: v for k, v in check.items() if k != 'inits'},
         'note': 'Regras validadas com chuva observada (MERGE V07B final, 2013-2024); na previsão herdam o erro do modelo.',
     }
     (run_dir / 'metadata.json').write_text(json.dumps(meta, indent=1, default=str), encoding='utf-8')
     if issue is None:
-        (OUT / 'latest.json').write_text(json.dumps({'run': run_dir.relative_to(ROOT).as_posix()}), encoding='utf-8')
+        write_latest(run_dir, check)
     try:  # archive for later verification (sql/validation.sql); never blocks the forecast itself
         from .forecast_db import ingest
 
@@ -258,25 +317,26 @@ def run(issue=None, observed=None, states=None):
 
 
 def missing_issues(today_run):
-    """Issuance dates (12 UTC runs) without an archived run, from BACKFILL_DAYS ago up to the day before today_run."""
+    """Issue dates without an archived issuance, after the last one (at most BACKFILL_DAYS back) up to the day before
+    today_run (today's intended issue, intended_issue()). Mixed runs (ECMWF and GFS initialised on different days) do
+    not count as an issuance, so their day is reconstructed."""
     from .forecast_db import connect
 
     con = connect()
-    have = {
-        pd.Timestamp(r[0]).tz_convert(None).normalize() if pd.Timestamp(r[0]).tzinfo else pd.Timestamp(r[0]).normalize()
-        for r in con.execute('SELECT ecmwf_run FROM runs WHERE ecmwf_run IS NOT NULL')
-    }
+    rows = con.execute('SELECT ecmwf_run, gfs_run FROM runs WHERE ecmwf_run IS NOT NULL').fetchall()
     con.close()
-    if not have:
+    if not rows:
         return []  # a fresh archive starts today; nothing to reconstruct
+    have = {issue_day(e, g) for e, g in rows} - {None}
     last = pd.Timestamp(today_run).tz_convert(None).normalize()
-    start = max(max(have) + pd.Timedelta(days=1), last - pd.Timedelta(days=BACKFILL_DAYS))
+    oldest = last - pd.Timedelta(days=BACKFILL_DAYS)
+    start = max(max(have) + pd.Timedelta(days=1), oldest) if have else oldest
     return [d for d in pd.date_range(start, last - pd.Timedelta(days=1)) if d not in have]
 
 
 def daily(catchup=True):
     """What the scheduled task runs: reconstruct the missing issuances, then today's run; refresh the summaries."""
-    today_run = latest_run(MODELS['ECMWF'][1])
+    today_run = intended_issue()
     todo = missing_issues(today_run) if catchup else []
     if todo:
         print('reconstructing', [str(d.date()) for d in todo])
