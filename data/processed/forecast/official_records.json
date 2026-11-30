@@ -1,8 +1,8 @@
 {
- "export_date": "2026-11-27",
+ "export_date": "2026-11-29",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-11-25",
+ "recent_from": "2026-11-27",
  "since_archive": {
   "rs": 16,
   "corridor": 1
@@ -370,237 +370,6 @@
    "cobrade_label": "12100 - Inundações",
    "lag_days": 5,
    "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4300554-13214-20260929",
-   "municipio": "Alto Alegre",
-   "codarea": "4300554",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4301206-13214-20260929",
-   "municipio": "Arroio do Tigre",
-   "codarea": "4301206",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4302451-13214-20260929",
-   "municipio": "Boqueirão do Leão",
-   "codarea": "4302451",
-   "date": "2026-09-29",
-   "registered": "2026-09-29",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 0,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4303558-13214-20260929",
-   "municipio": "Camargo",
-   "codarea": "4303558",
-   "date": "2026-09-29",
-   "registered": "2026-10-02",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4304903-13214-20260929",
-   "municipio": "Casca",
-   "codarea": "4304903",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4308300-13214-20260929",
-   "municipio": "Fontoura Xavier",
-   "codarea": "4308300",
-   "date": "2026-09-29",
-   "registered": "2026-09-30",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4312807-13214-20260929",
-   "municipio": "Nova Araçá",
-   "codarea": "4312807",
-   "date": "2026-09-29",
-   "registered": "2026-10-08",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 9,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4319406-13214-20260929",
-   "municipio": "São Pedro do Sul",
-   "codarea": "4319406",
-   "date": "2026-09-29",
-   "registered": "2026-10-02",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4323457-13214-20260929",
-   "municipio": "Vila Nova do Sul",
-   "codarea": "4323457",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4300109-13214-20260928",
-   "municipio": "Agudo",
-   "codarea": "4300109",
-   "date": "2026-09-28",
-   "registered": "2026-10-01",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4302402-13214-20260928",
-   "municipio": "Bom Retiro do Sul",
-   "codarea": "4302402",
-   "date": "2026-09-28",
-   "registered": "2026-09-30",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4304200-13214-20260928",
-   "municipio": "Candelária",
-   "codarea": "4304200",
-   "date": "2026-09-28",
-   "registered": "2026-09-29",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4306106-13214-20260928",
-   "municipio": "Cruz Alta",
-   "codarea": "4306106",
-   "date": "2026-09-28",
-   "registered": "2026-10-02",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 4,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4308003-13214-20260928",
-   "municipio": "Faxinal do Soturno",
-   "codarea": "4308003",
-   "date": "2026-09-28",
-   "registered": "2026-10-01",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4308409-13214-20260928",
-   "municipio": "Formigueiro",
-   "codarea": "4308409",
-   "date": "2026-09-28",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 8,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4311403-12100-20260928",
-   "municipio": "Lajeado",
-   "codarea": "4311403",
-   "date": "2026-09-28",
-   "registered": "2026-09-28",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 0,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4313102-13214-20260928",
-   "municipio": "Nova Palma",
-   "codarea": "4313102",
-   "date": "2026-09-28",
-   "registered": "2026-09-28",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 0,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4314779-13214-20260928",
-   "municipio": "Pontão",
-   "codarea": "4314779",
-   "date": "2026-09-28",
-   "registered": "2026-10-15",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 17,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4316972-13214-20260928",
-   "municipio": "Santa Margarida do Sul",
-   "codarea": "4316972",
-   "date": "2026-09-28",
-   "registered": "2026-09-30",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4318101-13214-20260928",
-   "municipio": "São Francisco de Assis",
-   "codarea": "4318101",
-   "date": "2026-09-28",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 8,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4319604-13214-20260928",
-   "municipio": "São Sepé",
-   "codarea": "4319604",
-   "date": "2026-09-28",
-   "registered": "2026-10-07",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 9,
-   "in_corridor": true
   }
  ],
  "corridor": [
@@ -806,130 +575,16 @@
    },
    "forecast": {},
    "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4308300-13214-20260929",
-   "codarea": "4308300",
-   "nome": "Fontoura Xavier",
-   "corridors": "386",
-   "date": "2026-09-29",
-   "registered": "2026-09-30",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 50.5,
-    "P3": 99.1,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4323457-13214-20260929",
-   "codarea": "4323457",
-   "nome": "Vila Nova do Sul",
-   "corridors": "290",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 46.2,
-    "P3": 127.0,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4311403-12100-20260928",
-   "codarea": "4311403",
-   "nome": "Lajeado",
-   "corridors": "386",
-   "date": "2026-09-28",
-   "registered": "2026-09-28",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 49.4,
-    "P3": 51.1,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4319604-13214-20260928",
-   "codarea": "4319604",
-   "nome": "São Sepé",
-   "corridors": "290",
-   "date": "2026-09-28",
-   "registered": "2026-10-07",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 52.2,
-    "P3": 70.6,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4302402-13214-20260928",
-   "codarea": "4302402",
-   "nome": "Bom Retiro do Sul",
-   "corridors": "386",
-   "date": "2026-09-28",
-   "registered": "2026-09-30",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 48.8,
-    "P3": 50.6,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4316972-13214-20260928",
-   "codarea": "4316972",
-   "nome": "Santa Margarida do Sul",
-   "corridors": "290",
-   "date": "2026-09-28",
-   "registered": "2026-09-30",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 64.1,
-    "P3": 84.4,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 15,
-   "at_watch": 15
+   "records": 9,
+   "at_watch": 9
   },
   "API": {
-   "records": 15,
-   "at_watch": 15
+   "records": 9,
+   "at_watch": 9
   }
  },
  "forecast_outcome": {
@@ -987,68 +642,68 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 475,
-    "without_record": 473,
-    "share": 0.9957894736842106
+    "alarms": 525,
+    "without_record": 523,
+    "share": 0.9961904761904762
    },
    "API": {
-    "alarms": 417,
-    "without_record": 416,
-    "share": 0.9976019184652278
+    "alarms": 484,
+    "without_record": 483,
+    "share": 0.9979338842975206
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 509,
-    "without_record": 507,
-    "share": 0.9960707269155207
+    "alarms": 559,
+    "without_record": 557,
+    "share": 0.9964221824686941
    },
    "API": {
-    "alarms": 458,
-    "without_record": 457,
-    "share": 0.9978165938864629
+    "alarms": 525,
+    "without_record": 524,
+    "share": 0.9980952380952381
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 99,
-    "without_record": 99,
+    "alarms": 149,
+    "without_record": 149,
     "share": 1.0
    },
    "API": {
-    "alarms": 117,
-    "without_record": 117,
+    "alarms": 184,
+    "without_record": 184,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 85,
-    "without_record": 85,
+    "alarms": 135,
+    "without_record": 135,
     "share": 1.0
    },
    "API": {
-    "alarms": 103,
-    "without_record": 103,
+    "alarms": 169,
+    "without_record": 169,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 495,
-    "without_record": 493,
-    "share": 0.9959595959595959
+    "alarms": 546,
+    "without_record": 544,
+    "share": 0.9963369963369964
    },
    "API": {
-    "alarms": 428,
-    "without_record": 427,
-    "share": 0.9976635514018691
+    "alarms": 495,
+    "without_record": 494,
+    "share": 0.997979797979798
    }
   }
  },
  "registration_period": [
-  "2026-09-28",
-  "2026-11-27"
+  "2026-09-30",
+  "2026-11-29"
  ],
- "downloaded_utc": "2026-11-27T15:00:23.091836+00:00"
+ "downloaded_utc": "2026-11-29T15:00:38.040376+00:00"
 }
