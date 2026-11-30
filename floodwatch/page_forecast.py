@@ -912,12 +912,14 @@ def mixed_notice(meta):
     newest = max(days.values())
     late = ', '.join(m for m, d in days.items() if d < newest)
     older = dm(min(days.values()))
+    n = (newest - min(days.values())).days
+    age = T.tr('um dia' if n == 1 else f'{n} dias', 'one day' if n == 1 else f'{n} days')
     tip = T.tr(
         f'A rodada 12 UTC de {dm(newest)} do {late} ainda não estava publicada quando esta previsão foi gerada; foi '
-        f'usada a de {older}, então os níveis do {late} estão um dia mais velhos. A próxima rodada refaz esta emissão '
-        'com as rodadas do mesmo dia.',
+        f'usada a de {older}, então os níveis do {late} estão {age} mais velhos. Uma rodada seguinte refaz esta '
+        'emissão com as rodadas do mesmo dia.',
         f'The {dm(newest)} 12 UTC run of {late} was not published yet when this forecast was made; the {older} run was '
-        f'used, so the {late} levels are one day older. The next run redoes this issuance with runs of the same day.',
+        f'used, so the {late} levels are {age} older. A later run redoes this issuance with runs of the same day.',
     )
     label = T.tr('⚠ rodadas de dias diferentes', '⚠ runs from different days')
     return (

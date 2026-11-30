@@ -222,6 +222,106 @@ def test_a_mixed_run_is_reconstructed_by_the_next_run(archive):
     assert forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z')) == [pd.Timestamp('2026-11-20')]
 
 
+def test_a_mixed_run_does_not_hide_a_day_without_run(archive):
+    # 19 Nov never ran (computer off); the 20 Nov run took ECMWF 19 Nov. Keyed on ECMWF, 19 Nov looked archived.
+    _add_runs(
+        archive,
+        ['2026-11-18T12:00:00+00:00', '2026-11-19T12:00:00+00:00'],
+        ['2026-11-18T12:00:00+00:00', '2026-11-20T12:00:00+00:00'],
+    )
+    todo = forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z'))
+    assert todo == [pd.Timestamp('2026-11-19'), pd.Timestamp('2026-11-20')]
+
+
+def test_a_failed_reconstruction_is_retried_after_a_complete_day(archive):
+    # 20 Nov mixed; its reconstruction failed on 21 Nov, whose own run was complete: 20 Nov is still to be redone
+    _add_runs(
+        archive,
+        ['2026-11-19T12:00:00+00:00', '2026-11-19T12:00:00+00:00', '2026-11-21T12:00:00+00:00'],
+        ['2026-11-19T12:00:00+00:00', '2026-11-20T12:00:00+00:00', '2026-11-21T12:00:00+00:00'],
+    )
+    assert forecast.missing_issues(pd.Timestamp('2026-11-22T12:00Z')) == [pd.Timestamp('2026-11-20')]
+    # outside the catch-up window it is given up
+    assert forecast.missing_issues(pd.Timestamp('2026-12-10T12:00Z'))[0] > pd.Timestamp('2026-11-20')
+
+
+def test_catchup_waits_until_both_models_published_the_12utc_run(archive):
+    # ECMWF stalled after 19 Nov 12Z, GFS reached 21 Nov: 20 Nov is not rebuilt yet (it would fall back to 06Z)
+    _add_runs(archive, ['2026-11-18T12:00:00+00:00'], ['2026-11-18T12:00:00+00:00'])
+    latest = {'ECMWF': RUN_12Z - pd.Timedelta(days=1), 'GFS': RUN_12Z + pd.Timedelta(days=1)}
+    assert forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z')) == [
+        pd.Timestamp('2026-11-19'),
+        pd.Timestamp('2026-11-20'),
+    ]
+    assert forecast.catchup_days(latest) == [pd.Timestamp('2026-11-19')]
+
+
+def test_daily_keys_the_catchup_on_the_intended_issue(monkeypatch):
+    # ECMWF's 12 UTC run of 20 Nov not published yet, GFS's is: catch-up runs up to 20 Nov, not to the ECMWF run
+    import floodwatch.ensemble
+    import floodwatch.official_records
+
+    latest = {'ecmwf_ifs': RUN_12Z - pd.Timedelta(days=1), 'ncep_gfs013': RUN_12Z}
+    monkeypatch.setattr(forecast, 'latest_run', latest.get)
+    seen, runs = [], []
+    monkeypatch.setattr(forecast, 'missing_issues', lambda t: seen.append(t) or [])
+    monkeypatch.setattr(forecast, 'refresh_merge', lambda days: None)
+    monkeypatch.setattr(forecast, 'observed_rain', lambda: (None, None))
+    monkeypatch.setattr(forecast, 'run', lambda **kw: runs.append(kw) or 'run_dir')
+    monkeypatch.setattr(floodwatch.ensemble, 'archive', lambda **kw: None)
+    monkeypatch.setattr(floodwatch.official_records, 'update', lambda: None)
+    monkeypatch.setattr(floodwatch.official_records, 'update_s2id', lambda: None)
+    monkeypatch.setattr(forecast_db, 'write_summary', lambda: None)
+    forecast.daily()
+    assert seen == [RUN_12Z] and len(runs) == 1 and 'issue' not in runs[0]
+
+
+def test_run_flags_mixed_initialisations(monkeypatch, tmp_path, capsys):
+    """run() itself: the warning in the log (and as a GitHub annotation), the flag in metadata.json and latest.json."""
+    inits = {'ECMWF': RUN_12Z - pd.Timedelta(days=1), 'GFS': RUN_12Z}
+    code = '4300001'
+    monkeypatch.setattr(forecast, 'OUT', tmp_path)
+    monkeypatch.setattr(forecast, 'ROOT', tmp_path)
+    monkeypatch.setattr(
+        forecast.gpd,
+        'read_file',
+        lambda path: pd.DataFrame({'codarea': [code], 'nome': ['Alfa'], 'corridors': ['116']}),
+    )
+    monkeypatch.setattr(
+        forecast.upstream,
+        'forecast_grid',
+        lambda: (
+            pd.DataFrame({'point': ['p1'], 'lat': [-29.0], 'lon': [-51.0]}),
+            pd.DataFrame({'codarea': [code], 'point': ['p1'], 'area': [1.0]}),
+        ),
+    )
+    days = pd.date_range('2026-11-21', periods=3)
+    monkeypatch.setattr(
+        forecast,
+        'forecast_daily',
+        lambda points, model, stamp, run=None: (pd.DataFrame({'p1': 1.0}, index=days), inits[model]),
+    )
+
+    def index_table(series):
+        t = series.stack(future_stack=True).reset_index()
+        t.columns = ['date', 'codarea', 'P1']
+        return t.assign(P3=0.0, EDI=0.0, API=0.0)
+
+    monkeypatch.setattr(forecast, 'index_table', index_table)
+    monkeypatch.setattr(forecast_db, 'ingest', lambda run_dir: None)
+    monkeypatch.setenv('GITHUB_ACTIONS', 'true')
+    observed = pd.DataFrame({code: [2.0, 3.0]}, index=pd.date_range('2026-11-19', periods=2))
+    run_dir = forecast.run(observed=observed, states={'2026-11-19': 'late', '2026-11-20': 'early'})
+    out = capsys.readouterr().out
+    assert 'WARNING mixed initialisation days (ECMWF 2026-11-19T12Z, GFS 2026-11-20T12Z)' in out
+    assert '::warning title=Mixed initialisation days::' in out
+    latest = json.loads((tmp_path / 'latest.json').read_text(encoding='utf-8'))
+    meta = json.loads((run_dir / 'metadata.json').read_text(encoding='utf-8'))
+    assert latest['mixed_init'] is True and latest['issue_date'] == '2026-11-20'
+    assert latest['run'] == run_dir.relative_to(tmp_path).as_posix()
+    assert meta['mixed_init'] is True and meta['issue_date'] == '2026-11-20' and 'inits' not in meta
+
+
 def test_runs_that_start_too_early_every_day_never_shift_the_archive(archive):
     # Each day's run took the previous day's ECMWF: keyed on the ECMWF run (as before) every day looked complete
     _add_runs(
@@ -261,6 +361,33 @@ def test_dashboard_header_shows_mixed_runs(lang):
     assert ('ECMWF 19/11' if lang == 'pt' else 'ECMWF 19 Nov') in mixed  # the late model and the run it used
     assert same == 'none'  # 06 UTC fallback of the same day: not mixed
     assert flagged == 'none'  # decided from the initialisations themselves
+
+
+def test_forecast_page_header_carries_the_mixed_runs_chip():
+    """The chip is in the rendered header (the published run is made mixed by wrapping the page's loader)."""
+    from streamlit.testing.v1 import AppTest
+
+    script = (
+        'from floodwatch import page_forecast as P\n'
+        'real = P.load\n'
+        "runs = {'ECMWF': '2026-11-28T12:00:00+00:00', 'GFS': '2026-11-29T12:00:00+00:00'}\n"
+        "P.load = lambda key: ({**real(key)[0], 'runs': runs}, *real(key)[1:])\n"
+        'P.render()\n'
+    )
+    at = AppTest.from_string(script, default_timeout=300)
+    at.session_state['lang'] = 'pt'
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    header = next(m.value for m in at.markdown if 'class="topbar"' in m.value)
+    assert 'rodadas de dias diferentes' in header and 'ECMWF 28/11' in header
+
+
+def test_briefing_marks_mixed_runs():
+    from floodwatch import briefing
+
+    assert briefing.mixed_runs({'runs': {'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}})
+    assert not briefing.mixed_runs({'runs': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00'}})
+    assert not briefing.mixed_runs({})
 
 
 # ---------------------------------------------------------------- SQLite archive
