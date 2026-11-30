@@ -1,8 +1,8 @@
 {
- "export_date": "2026-11-28",
+ "export_date": "2026-11-29",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-11-26",
+ "recent_from": "2026-11-27",
  "since_archive": {
   "rs": 16,
   "corridor": 1
@@ -370,105 +370,6 @@
    "cobrade_label": "12100 - Inundações",
    "lag_days": 5,
    "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4300554-13214-20260929",
-   "municipio": "Alto Alegre",
-   "codarea": "4300554",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4301206-13214-20260929",
-   "municipio": "Arroio do Tigre",
-   "codarea": "4301206",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4302451-13214-20260929",
-   "municipio": "Boqueirão do Leão",
-   "codarea": "4302451",
-   "date": "2026-09-29",
-   "registered": "2026-09-29",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 0,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4303558-13214-20260929",
-   "municipio": "Camargo",
-   "codarea": "4303558",
-   "date": "2026-09-29",
-   "registered": "2026-10-02",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4304903-13214-20260929",
-   "municipio": "Casca",
-   "codarea": "4304903",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4308300-13214-20260929",
-   "municipio": "Fontoura Xavier",
-   "codarea": "4308300",
-   "date": "2026-09-29",
-   "registered": "2026-09-30",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4312807-13214-20260929",
-   "municipio": "Nova Araçá",
-   "codarea": "4312807",
-   "date": "2026-09-29",
-   "registered": "2026-10-08",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 9,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4319406-13214-20260929",
-   "municipio": "São Pedro do Sul",
-   "codarea": "4319406",
-   "date": "2026-09-29",
-   "registered": "2026-10-02",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4323457-13214-20260929",
-   "municipio": "Vila Nova do Sul",
-   "codarea": "4323457",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
-   "in_corridor": true
   }
  ],
  "corridor": [
@@ -674,54 +575,16 @@
    },
    "forecast": {},
    "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4308300-13214-20260929",
-   "codarea": "4308300",
-   "nome": "Fontoura Xavier",
-   "corridors": "386",
-   "date": "2026-09-29",
-   "registered": "2026-09-30",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 50.5,
-    "P3": 99.1,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4323457-13214-20260929",
-   "codarea": "4323457",
-   "nome": "Vila Nova do Sul",
-   "corridors": "290",
-   "date": "2026-09-29",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 46.2,
-    "P3": 127.0,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 11,
-   "at_watch": 11
+   "records": 9,
+   "at_watch": 9
   },
   "API": {
-   "records": 11,
-   "at_watch": 11
+   "records": 9,
+   "at_watch": 9
   }
  },
  "forecast_outcome": {
@@ -779,68 +642,68 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 500,
-    "without_record": 498,
-    "share": 0.996
+    "alarms": 525,
+    "without_record": 523,
+    "share": 0.9961904761904762
    },
    "API": {
-    "alarms": 452,
-    "without_record": 451,
-    "share": 0.9977876106194691
+    "alarms": 484,
+    "without_record": 483,
+    "share": 0.9979338842975206
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 534,
-    "without_record": 532,
-    "share": 0.9962546816479401
+    "alarms": 559,
+    "without_record": 557,
+    "share": 0.9964221824686941
    },
    "API": {
-    "alarms": 493,
-    "without_record": 492,
-    "share": 0.9979716024340771
+    "alarms": 525,
+    "without_record": 524,
+    "share": 0.9980952380952381
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 124,
-    "without_record": 124,
+    "alarms": 149,
+    "without_record": 149,
     "share": 1.0
    },
    "API": {
-    "alarms": 152,
-    "without_record": 152,
+    "alarms": 184,
+    "without_record": 184,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 110,
-    "without_record": 110,
+    "alarms": 135,
+    "without_record": 135,
     "share": 1.0
    },
    "API": {
-    "alarms": 137,
-    "without_record": 137,
+    "alarms": 169,
+    "without_record": 169,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 521,
-    "without_record": 519,
-    "share": 0.9961612284069098
+    "alarms": 546,
+    "without_record": 544,
+    "share": 0.9963369963369964
    },
    "API": {
-    "alarms": 463,
-    "without_record": 462,
-    "share": 0.9978401727861771
+    "alarms": 495,
+    "without_record": 494,
+    "share": 0.997979797979798
    }
   }
  },
  "registration_period": [
-  "2026-09-29",
-  "2026-11-28"
+  "2026-09-30",
+  "2026-11-29"
  ],
- "downloaded_utc": "2026-11-28T15:00:33.926172+00:00"
+ "downloaded_utc": "2026-11-29T15:00:38.040376+00:00"
 }

@@ -1,10 +1,10 @@
 {
- "created_utc": "20261129T010014Z",
+ "created_utc": "20261130T014658Z",
  "runs": {
-  "ECMWF": "2026-11-28T12:00:00+00:00",
-  "GFS": "2026-11-28T12:00:00+00:00"
+  "ECMWF": "2026-11-29T12:00:00+00:00",
+  "GFS": "2026-11-29T12:00:00+00:00"
  },
- "observed_cutoff": "2026-11-28",
+ "observed_cutoff": "2026-11-29",
  "rainfall": "upstream-basin mean (ANA ottobacias); forecast on a 0.25-degree grid of 632 points",
  "antecedent_product_last_30d": {
   "late": 28,
