@@ -1,13 +1,24 @@
 {
- "export_date": "2026-11-29",
+ "export_date": "2026-11-30",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-11-27",
+ "recent_from": "2026-11-28",
  "since_archive": {
-  "rs": 16,
+  "rs": 18,
   "corridor": 1
  },
  "statewide": [
+  {
+   "protocol": "RS-F-4318002-12100-20261128",
+   "municipio": "São Borja",
+   "codarea": "4318002",
+   "date": "2026-11-28",
+   "registered": "2026-11-30",
+   "cobrade": "12100",
+   "cobrade_label": "12100 - Inundações",
+   "lag_days": 2,
+   "in_corridor": false
+  },
   {
    "protocol": "RS-F-4305603-13214-20261124",
    "municipio": "Colorado",
@@ -39,6 +50,17 @@
    "cobrade": "12300",
    "cobrade_label": "12300 - Alagamentos",
    "lag_days": 1,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4307864-13214-20261124",
+   "municipio": "Fagundes Varela",
+   "codarea": "4307864",
+   "date": "2026-11-24",
+   "registered": "2026-11-30",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 6,
    "in_corridor": false
   },
   {
@@ -337,39 +359,6 @@
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 6,
    "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4306767-12100-20260930",
-   "municipio": "Eldorado do Sul",
-   "codarea": "4306767",
-   "date": "2026-09-30",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 7,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4312401-13214-20260930",
-   "municipio": "Montenegro",
-   "codarea": "4312401",
-   "date": "2026-09-30",
-   "registered": "2026-10-12",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 12,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4315305-12100-20260930",
-   "municipio": "Quaraí",
-   "codarea": "4315305",
-   "date": "2026-09-30",
-   "registered": "2026-10-05",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 5,
-   "in_corridor": false
   }
  ],
  "corridor": [
@@ -537,54 +526,30 @@
    },
    "forecast": {},
    "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4306767-12100-20260930",
-   "codarea": "4306767",
-   "nome": "Eldorado do Sul",
-   "corridors": "116/290",
-   "date": "2026-09-30",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 6.7,
-    "P3": 109.6,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4312401-13214-20260930",
-   "codarea": "4312401",
-   "nome": "Montenegro",
-   "corridors": "386",
-   "date": "2026-09-30",
-   "registered": "2026-10-12",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 11.8,
-    "P3": 69.1,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 9,
-   "at_watch": 9
+   "records": 7,
+   "at_watch": 7
   },
   "API": {
-   "records": 9,
-   "at_watch": 9
+   "records": 7,
+   "at_watch": 7
+  }
+ },
+ "observed_base_rate": {
+  "from": "2026-10-01",
+  "to": "2026-11-30",
+  "EDI": {
+   "municipality_days": 5246,
+   "at_watch": 1541,
+   "share": 0.2937476172321769
+  },
+  "API": {
+   "municipality_days": 5246,
+   "at_watch": 1549,
+   "share": 0.295272588638963
   }
  },
  "forecast_outcome": {
@@ -642,68 +607,68 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 525,
-    "without_record": 523,
-    "share": 0.9961904761904762
+    "alarms": 549,
+    "without_record": 547,
+    "share": 0.9963570127504554
    },
    "API": {
-    "alarms": 484,
-    "without_record": 483,
-    "share": 0.9979338842975206
+    "alarms": 506,
+    "without_record": 505,
+    "share": 0.9980237154150198
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 559,
-    "without_record": 557,
-    "share": 0.9964221824686941
+    "alarms": 583,
+    "without_record": 581,
+    "share": 0.9965694682675815
    },
    "API": {
-    "alarms": 525,
-    "without_record": 524,
-    "share": 0.9980952380952381
+    "alarms": 545,
+    "without_record": 544,
+    "share": 0.998165137614679
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 149,
-    "without_record": 149,
+    "alarms": 173,
+    "without_record": 173,
     "share": 1.0
    },
    "API": {
-    "alarms": 184,
-    "without_record": 184,
+    "alarms": 204,
+    "without_record": 204,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 135,
-    "without_record": 135,
+    "alarms": 159,
+    "without_record": 159,
     "share": 1.0
    },
    "API": {
-    "alarms": 169,
-    "without_record": 169,
+    "alarms": 189,
+    "without_record": 189,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 546,
-    "without_record": 544,
-    "share": 0.9963369963369964
+    "alarms": 570,
+    "without_record": 568,
+    "share": 0.9964912280701754
    },
    "API": {
-    "alarms": 495,
-    "without_record": 494,
-    "share": 0.997979797979798
+    "alarms": 517,
+    "without_record": 516,
+    "share": 0.9980657640232108
    }
   }
  },
  "registration_period": [
-  "2026-09-30",
-  "2026-11-29"
+  "2026-10-01",
+  "2026-11-30"
  ],
- "downloaded_utc": "2026-11-29T15:00:38.040376+00:00"
+ "downloaded_utc": "2026-11-30T15:02:01.830391+00:00"
 }
