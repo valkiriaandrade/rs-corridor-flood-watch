@@ -169,7 +169,8 @@ def probabilities(observed, member_fc, weights, rule):
 
 
 def archive(run_dir=None, observed=None):
-    """Ensemble probabilities for the deterministic run in run_dir (default: latest.json), stored in `ensemble`."""
+    """Ensemble probabilities for the deterministic run in run_dir (default: latest.json), stored in `ensemble`.
+    Returns {model: initialisation (ISO)} of the ensembles archived."""
     from .forecast_db import connect
 
     if run_dir is None:
@@ -181,7 +182,7 @@ def archive(run_dir=None, observed=None):
     points, weights = upstream.forecast_grid(step=STEP)
     rule = rules.load_rules()
     con = connect()
-    published = []
+    published, inits = [], {}
     for model in ENSEMBLES:
         try:
             member_fc, init = member_rain(points, model, run_dir.name)
@@ -202,10 +203,12 @@ def archive(run_dir=None, observed=None):
         )
         con.commit()
         published.append(p[COLS[1:]])
+        inits[model] = init.isoformat()
         print(f'ensemble {model} (init {init:%Y-%m-%dT%HZ}, {int(p.members.max())} members): {len(p)} rows')
     con.close()
     if published:  # this run's probabilities, published with the run folder for the dashboard
         pd.concat(published).to_csv(run_dir / 'ensemble_levels.csv', index=False, float_format='%.4f')
+    return inits
 
 
 if __name__ == '__main__':

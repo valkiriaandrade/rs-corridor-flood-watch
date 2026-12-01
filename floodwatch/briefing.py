@@ -18,7 +18,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 
 from .exposure import NODES
 from .paths import ROOT, STUDY
-from .ui_theme import LEVEL_COLOR, C
+from .ui_theme import LEVEL_COLOR, C, init_days
 
 NAVY, MUTED, TEXT, BORDER = C['accent'], C['muted'], C['text'], C['border']
 NODATA = C['nodata']
@@ -222,13 +222,9 @@ def _color(level):
 
 
 def mixed_runs(meta):
-    """Whether the ECMWF and GFS runs of this forecast were initialised on different UTC days."""
-    days = set()
-    for r in (meta.get('runs') or {}).values():
-        if r:
-            t = pd.Timestamp(r)
-            days.add((t.tz_convert(None) if t.tzinfo else t).normalize())
-    return len(days) > 1
+    """Whether the models of this forecast were initialised on different UTC days (all four when latest.json lists
+    them, else ECMWF and GFS)."""
+    return bool(init_days(meta.get('latest_inits') or meta.get('runs'))[1])
 
 
 def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, lang='en', peaks=None, accuracy=None):

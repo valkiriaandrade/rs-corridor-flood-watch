@@ -16,7 +16,9 @@ Issue date: an issuance is the pair of ECMWF and GFS runs initialised on the sam
 Open-Meteo hours after GFS's), today's run uses that model's previous run: the run is flagged `mixed_init` (run log,
 metadata.json, latest.json, dashboard) and does not count as the issuance of its day, so a later run reconstructs that
 issuance from both 12 UTC runs, as soon as both are published (a failed reconstruction is retried while the day is in
-the catch-up window). A run made too early therefore never shifts the archive by one day.
+the catch-up window). A run made too early therefore never shifts the archive by one day. The ensembles (ECMWF ENS,
+GEFS) are checked too: one initialised on another day sets `mixed_init` in latest.json and the dashboard, but past
+ensemble runs cannot be fetched again, so it never triggers a reconstruction.
     python -m floodwatch.forecast                 # catch up missing days (up to 14), then today's run
     python -m floodwatch.forecast --no-catchup    # today's run only
 """
@@ -90,24 +92,31 @@ def issue_day(ecmwf_run, gfs_run=None):
     return e if g is None or g == e else None
 
 
-def init_check(runs):
-    """{model: initialisation (ISO)} -> issue_date (newest initialisation day, ISO), mixed_init (the models were
-    initialised on different days) and the initialisations themselves."""
-    days = {m: _init_day(r) for m, r in runs.items()}
-    return {
-        'issue_date': str(max(days.values()).date()),
-        'mixed_init': len(set(days.values())) > 1,
-        'inits': dict(runs),
-    }
+def init_check(runs, ensembles=None):
+    """Initialisations of one forecast: runs = {ECMWF, GFS: init (ISO)}, ensembles = {ECMWF ENS, GEFS: init} when
+    archived. issue_date = the newest deterministic initialisation day (ISO); off_day = the models initialised on
+    another day (a 06/00 UTC fallback or an ensemble run at another hour of the same day is the same day); mixed_init =
+    any model off the day; inits = every initialisation used."""
+    issue = max(_init_day(r) for r in runs.values())
+    inits = {**runs, **{m: r for m, r in (ensembles or {}).items() if r}}
+    off = [m for m, r in inits.items() if _init_day(r) != issue]
+    return {'issue_date': str(issue.date()), 'mixed_init': bool(off), 'off_day': off, 'inits': inits}
 
 
 def mixed_warning(check):
-    """Run-log line for a run whose models were initialised on different days."""
+    """Run-log line for a forecast whose models were initialised on different days."""
     used = ', '.join(f'{m} {pd.Timestamp(r):%Y-%m-%dT%HZ}' for m, r in check['inits'].items())
-    return (
-        f'WARNING mixed initialisation days ({used}): not counted as the issuance of {check["issue_date"]}; '
-        'a later run reconstructs it once both 12 UTC runs are published.'
-    )
+    det = [m for m in check['off_day'] if m in MODELS]
+    ens = [m for m in check['off_day'] if m not in MODELS]
+    parts = []
+    if det:
+        parts.append(
+            f'not counted as the issuance of {check["issue_date"]}; a later run reconstructs it once both 12 UTC runs '
+            'are published'
+        )
+    if ens:
+        parts.append(f'{" and ".join(ens)} from another day (past ensemble runs cannot be reconstructed)')
+    return f'WARNING mixed initialisation days ({used}): ' + '; '.join(parts) + '.'
 
 
 def report_mixed(check):
@@ -121,6 +130,17 @@ def write_latest(run_dir, check):
     """latest.json: the run the dashboard shows, its issue date, the initialisations and the mixed_init flag."""
     latest = {'run': run_dir.relative_to(ROOT).as_posix(), **check}
     (OUT / 'latest.json').write_text(json.dumps(latest, indent=1, default=str), encoding='utf-8')
+
+
+def publish_inits(run_dir, ensembles):
+    """After the ensembles are archived: latest.json with the initialisations of all four models; a warning when an
+    ensemble comes from another day (a deterministic mix was already reported by run())."""
+    meta = json.loads((run_dir / 'metadata.json').read_text(encoding='utf-8'))
+    check = init_check(meta['runs'], ensembles)
+    if any(m not in MODELS for m in check['off_day']):
+        report_mixed(check)
+    write_latest(run_dir, check)
+    return check
 
 
 def _get(url, tries=4, timeout=90, retry_on=()):
@@ -371,12 +391,17 @@ def daily(catchup=True):
         except Exception as error:  # a missing past run never blocks today's forecast
             print(f'backfill {d.date()} failed:', type(error).__name__, error)
     run_dir = run(observed=observed, states=states)
+    ensembles = {}
     try:  # ensemble probabilities (protocol §9.7): archived only, verified after a year; never blocks the forecast
         from . import ensemble
 
-        ensemble.archive(run_dir=run_dir, observed=observed)
+        ensembles = ensemble.archive(run_dir=run_dir, observed=observed) or {}
     except Exception as error:
         print('ensemble archive failed:', type(error).__name__, error)
+    try:
+        publish_inits(run_dir, ensembles)
+    except Exception as error:
+        print('initialisation check failed:', type(error).__name__, error)
     try:
         from . import official_records
 

@@ -180,14 +180,47 @@ def test_init_check_flags_runs_initialised_on_different_days():
     assert same == {
         'issue_date': '2026-11-20',
         'mixed_init': False,  # a 06 UTC fallback of the same day is the same issuance
+        'off_day': [],
         'inits': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00+00:00'},
     }
     mixed = forecast.init_check({'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'})
-    assert mixed['mixed_init'] is True and mixed['issue_date'] == '2026-11-20'
+    assert mixed['mixed_init'] is True and mixed['issue_date'] == '2026-11-20' and mixed['off_day'] == ['ECMWF']
     assert mixed['inits']['ECMWF'] == '2026-11-19T12:00:00+00:00'
     line = forecast.mixed_warning(mixed)
     assert line.startswith('WARNING mixed initialisation days')
     assert 'ECMWF 2026-11-19T12Z' in line and 'GFS 2026-11-20T12Z' in line and 'issuance of 2026-11-20' in line
+
+
+def test_init_check_covers_the_ensembles():
+    det = {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
+    ok = forecast.init_check(det, {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-20T18:00:00+00:00'})
+    assert ok['mixed_init'] is False and len(ok['inits']) == 4  # another hour of the same day: same day
+    late = forecast.init_check(det, {'ECMWF ENS': '2026-11-19T18:00:00+00:00', 'GEFS': '2026-11-21T00:00:00+00:00'})
+    assert (
+        late['mixed_init'] is True and late['issue_date'] == '2026-11-20'
+    )  # the issue day stays the deterministic one
+    assert late['off_day'] == ['ECMWF ENS', 'GEFS'] and late['inits']['GEFS'] == '2026-11-21T00:00:00+00:00'
+    line = forecast.mixed_warning(late)
+    assert 'ECMWF ENS 2026-11-19T18Z' in line and 'GEFS 2026-11-21T00Z' in line
+    assert 'cannot be reconstructed' in line and 'issuance of' not in line  # ensembles never trigger a reconstruction
+    assert forecast.init_check(det, {'GEFS': None})['inits'] == det  # a failed ensemble is left out
+
+
+def test_publish_inits_writes_all_four_models(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(forecast, 'OUT', tmp_path)
+    monkeypatch.setattr(forecast, 'ROOT', tmp_path)
+    run_dir = tmp_path / 'runs' / '20261120T232700Z'
+    run_dir.mkdir(parents=True)
+    runs = {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
+    (run_dir / 'metadata.json').write_text(json.dumps({'runs': runs}), encoding='utf-8')
+    forecast.publish_inits(run_dir, {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-21T00:00:00+00:00'})
+    latest = json.loads((tmp_path / 'latest.json').read_text(encoding='utf-8'))
+    assert latest['run'] == 'runs/20261120T232700Z' and latest['mixed_init'] is True and latest['off_day'] == ['GEFS']
+    assert set(latest['inits']) == {'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS'}
+    assert 'WARNING mixed initialisation days' in capsys.readouterr().out
+    forecast.publish_inits(run_dir, {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-20T12:00:00+00:00'})
+    assert json.loads((tmp_path / 'latest.json').read_text(encoding='utf-8'))['mixed_init'] is False
+    assert capsys.readouterr().out == ''  # all four of the same day: no warning
 
 
 def test_issue_day_of_archived_runs():
@@ -263,17 +296,20 @@ def test_daily_keys_the_catchup_on_the_intended_issue(monkeypatch):
 
     latest = {'ecmwf_ifs': RUN_12Z - pd.Timedelta(days=1), 'ncep_gfs013': RUN_12Z}
     monkeypatch.setattr(forecast, 'latest_run', latest.get)
-    seen, runs = [], []
+    seen, runs, published = [], [], []
+    ens = {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-20T12:00:00+00:00'}
     monkeypatch.setattr(forecast, 'missing_issues', lambda t: seen.append(t) or [])
     monkeypatch.setattr(forecast, 'refresh_merge', lambda days: None)
     monkeypatch.setattr(forecast, 'observed_rain', lambda: (None, None))
     monkeypatch.setattr(forecast, 'run', lambda **kw: runs.append(kw) or 'run_dir')
-    monkeypatch.setattr(floodwatch.ensemble, 'archive', lambda **kw: None)
+    monkeypatch.setattr(forecast, 'publish_inits', lambda run_dir, e: published.append((run_dir, e)))
+    monkeypatch.setattr(floodwatch.ensemble, 'archive', lambda **kw: ens)
     monkeypatch.setattr(floodwatch.official_records, 'update', lambda: None)
     monkeypatch.setattr(floodwatch.official_records, 'update_s2id', lambda: None)
     monkeypatch.setattr(forecast_db, 'write_summary', lambda: None)
     forecast.daily()
     assert seen == [RUN_12Z] and len(runs) == 1 and 'issue' not in runs[0]
+    assert published == [('run_dir', ens)]  # latest.json gets the ensembles' initialisations too
 
 
 def test_run_flags_mixed_initialisations(monkeypatch, tmp_path, capsys):
@@ -370,8 +406,9 @@ def test_forecast_page_header_carries_the_mixed_runs_chip():
     script = (
         'from floodwatch import page_forecast as P\n'
         'real = P.load\n'
-        "runs = {'ECMWF': '2026-11-28T12:00:00+00:00', 'GFS': '2026-11-29T12:00:00+00:00'}\n"
-        "P.load = lambda key: ({**real(key)[0], 'runs': runs}, *real(key)[1:])\n"
+        "runs = {'ECMWF': '2026-11-29T12:00:00+00:00', 'GFS': '2026-11-29T12:00:00+00:00'}\n"
+        "inits = {**runs, 'ECMWF ENS': '2026-11-28T18:00:00+00:00', 'GEFS': '2026-11-29T12:00:00+00:00'}\n"
+        "P.load = lambda key: ({**real(key)[0], 'runs': runs, 'latest_inits': inits}, *real(key)[1:])\n"
         'P.render()\n'
     )
     at = AppTest.from_string(script, default_timeout=300)
@@ -379,7 +416,7 @@ def test_forecast_page_header_carries_the_mixed_runs_chip():
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     header = next(m.value for m in at.markdown if 'class="topbar"' in m.value)
-    assert 'rodadas de dias diferentes' in header and 'ECMWF 28/11' in header
+    assert 'rodadas de dias diferentes' in header and 'ECMWF ENS 28/11' in header  # an ensemble from another day
 
 
 def test_briefing_marks_mixed_runs():
@@ -388,6 +425,8 @@ def test_briefing_marks_mixed_runs():
     assert briefing.mixed_runs({'runs': {'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}})
     assert not briefing.mixed_runs({'runs': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00'}})
     assert not briefing.mixed_runs({})
+    same = {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
+    assert briefing.mixed_runs({'runs': same, 'latest_inits': {**same, 'GEFS': '2026-11-21T00:00:00+00:00'}})
 
 
 # ---------------------------------------------------------------- SQLite archive

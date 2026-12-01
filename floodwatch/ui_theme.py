@@ -2,6 +2,7 @@
 
 import html
 
+import pandas as pd
 import streamlit as st
 
 C = {
@@ -127,6 +128,22 @@ details.more .d table.t th, details.more .d table.t td {{ padding:5px 4px; }}
 
 def apply():
     st.markdown(CSS, unsafe_allow_html=True)
+
+
+def init_days(inits):
+    """{model: initialisation} of a forecast -> (issue day, models initialised on another day). The issue day is the
+    newest ECMWF/GFS initialisation day (as forecast.init_check); an ensemble run of the same day at another hour, or a
+    deterministic 06/00 UTC fallback, is the same day. (None, []) without a deterministic run."""
+    days = {}
+    for m, r in (inits or {}).items():
+        if r:
+            t = pd.Timestamp(r)
+            days[m] = (t.tz_convert(None) if t.tzinfo else t).normalize()
+    det = [d for m, d in days.items() if m in ('ECMWF', 'GFS')]
+    if not det:
+        return None, []
+    issue = max(det)
+    return issue, [m for m, d in days.items() if d != issue]
 
 
 def lang():
