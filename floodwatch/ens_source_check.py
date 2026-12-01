@@ -177,7 +177,12 @@ def run_live(day):
         )
     observed, points, weights, rule = _context()
     cutoff = min(observed.index.max(), init.tz_convert(None).normalize())
-    om_members, om_init = ensemble.member_rain(points, 'ECMWF ENS', f'ens_check_{init:%Y%m%d%H}')
+    days = ensemble.FORECAST_DAYS
+    ensemble.FORECAST_DAYS = OD.HORIZON_DAYS + 1  # UTC days from today: on the day of the 12 UTC run, D+7 needs 8
+    try:
+        om_members, om_init = ensemble.member_rain(points, 'ECMWF ENS', f'ens_check_{init:%Y%m%d%H}')
+    finally:
+        ensemble.FORECAST_DAYS = days
     if om_init != init:
         raise RuntimeError(f'Open-Meteo switched to the {om_init:%Y-%m-%dT%HZ} run during the download')
     _save_members(CACHE / f'{init:%Y%m%d%H}_openmeteo.npz', om_members)
