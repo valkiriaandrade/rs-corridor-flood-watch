@@ -31,7 +31,7 @@ export FLOODWATCH_MERGE_ARCHIVE=data/raw/merge        # folder holding the 1998-
 | 16 | `python -m floodwatch.forecast_skill download` then `evaluate` | ECMWF × GFS verification (paced; can take hours) | hours |
 | 17 | `python -m floodwatch.forecast` | `data/processed/forecast/runs/<utc>/` + SQLite archive | ~3 min |
 | 18 | `streamlit run app.py` | http://localhost:8501 | – |
-| – | `pytest -q` | 60 tests (no network) | ~1 min |
+| – | `pytest -q` | 78 tests (no network) | ~1 min |
 
 ### Supplementary analyses (protocol §§9.5–9.11)
 
@@ -90,6 +90,26 @@ published, used for that summary). A cloud run takes about 20 min in total.
 - **Catch-up.** `python -m floodwatch.forecast` first reconstructs the issuances of days without a run (computer off),
   up to 14 days back, from each day's 12 UTC runs (Open-Meteo keeps past runs) and the rainfall observed up to that day
   (`backfill: true` in the run metadata), then makes today's run. `--no-catchup` skips the reconstruction.
+  - *Issue date.* Today's issue date is the newest 12 UTC run published by ECMWF or GFS. An archived run counts as the
+    issuance of a day only when its ECMWF and GFS runs were initialised that day (a 06/00 UTC fallback counts for its
+    day). A day is reconstructed only once both models have published its 12 UTC run, so a 12 UTC run that is merely
+    late is never replaced by its 06/00 UTC fallback. A day whose only run is mixed (below) is retried while it is
+    within the 14 days, even after later days were archived.
+  - *Mixed initialisation days.* Each run records the initialisation of the four models it used: ECMWF and GFS in
+    `metadata.json` (`runs`) and the runs table, all four in `latest.json` (`inits`, written after the ensembles are
+    archived). When they are not all from the issue day (another hour of the same day is fine), the run log prints
+    `WARNING mixed initialisation days (ECMWF …, GFS …, ECMWF ENS …, GEFS …)`, which is also a warning annotation on
+    the GitHub run summary; `latest.json` has `mixed_init: true` with `off_day` (the models from another day); the
+    dashboard header shows a chip "rodadas de dias diferentes" / "runs from different days" (details in its tooltip)
+    and the PDF briefing a note.
+  - *What the warning means.* The run started before one model's 12 UTC run reached its source, so that model's
+    previous run was used and its levels are a day older. If it was ECMWF or GFS, the run is not counted as the
+    issuance of its day and a later run reconstructs it from both 12 UTC runs. If it was an ensemble, nothing can be
+    redone (Open-Meteo serves no past ensemble run): the ensemble probabilities of that run stay from another day. An
+    occasional warning after a late GitHub start is harmless; one every day means the schedule is too early.
+  - *Known gap.* A mixed run stays in the verification views. A reconstruction supersedes it there only when both have
+    the same observed cutoff (the usual case); when MERGE was also late, the mixed run keeps its cells. Excluding mixed
+    runs from the verification would change how the prospective verification is defined, so it is left for a decision.
 - **Flood occurrences.** Preliminary reports go in `data/raw/reports/preliminary_reports.csv`
   (`date,municipio,tipo,fonte,url,observacao`; types alagamento, enxurrada, inundação). Each run checks, at most once a
   week, the Atlas Digital download page (`floodwatch.official_records`); a new S2iD release is downloaded with

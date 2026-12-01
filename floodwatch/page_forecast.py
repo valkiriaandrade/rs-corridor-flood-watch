@@ -896,10 +896,47 @@ def dmy(d):
     return pd.Timestamp(d).strftime(T.tr('%d/%m/%Y', '%d %b %Y'))
 
 
+def forecast_inits(meta):
+    """Initialisations of the forecast shown: all four models from latest.json (`inits`, written after the ensembles
+    are archived) when present, otherwise ECMWF and GFS from the run metadata (older runs)."""
+    return meta.get('latest_inits') or meta.get('runs') or {}
+
+
+def mixed_notice(meta):
+    """Header chip when the models of this forecast were initialised on different days (latest.json `mixed_init`;
+    decided from the initialisations themselves, so older runs without the flag are covered too). '' otherwise."""
+    inits = forecast_inits(meta)
+    issue, off = T.init_days(inits)
+    if not off:
+        return ''
+    fmt = T.tr('%d/%m %H UTC', '%d %b %H UTC')
+    used = ', '.join(f'{m} {pd.Timestamp(r).strftime(fmt)}' for m, r in inits.items() if r)
+    det = [m for m in off if m in ('ECMWF', 'GFS')]
+    ens = [m for m in off if m not in ('ECMWF', 'GFS')]
+    tip = T.tr(
+        f'Emissão de {dm(issue)}: nem todas as rodadas 12 UTC desse dia estavam publicadas quando a previsão foi gerada '
+        f'(usadas: {used}). Os níveis de {", ".join(off)} vêm de outro dia.'
+        + (' Uma rodada seguinte refaz a emissão determinística com as rodadas do mesmo dia.' if det else '')
+        + (' Rodadas de ensemble passadas não podem ser obtidas de novo.' if ens else ''),
+        f'{dm(issue)} issuance: not every 12 UTC run of that day was published when this forecast was made (used: '
+        f'{used}). The {", ".join(off)} levels come from another day.'
+        + (' A later run redoes the deterministic issuance with runs of the same day.' if det else '')
+        + (' Past ensemble runs cannot be fetched again.' if ens else ''),
+    )
+    label = T.tr('⚠ rodadas de dias diferentes', '⚠ runs from different days')
+    which = ' · '.join(f'{T.esc(m)} {dm(inits[m])}' for m in off)
+    return (
+        f'<span class="badge" title="{T.esc(tip)}" style="border-color:{T.C["atencao"]};'
+        f'background:#FFF6E0"><b>{label}</b> · {which}</span>'
+    )
+
+
 @st.cache_data(show_spinner=False)
 def load(run_key):
-    run = ROOT / json.loads((FC / 'latest.json').read_text(encoding='utf-8'))['run']
+    latest = json.loads((FC / 'latest.json').read_text(encoding='utf-8'))
+    run = ROOT / latest['run']
     meta = json.loads((run / 'metadata.json').read_text(encoding='utf-8'))
+    meta['latest_inits'] = latest.get('inits')  # all four models, once the ensembles are archived
     df = pd.read_csv(run / 'municipal_levels.csv', parse_dates=['date'], dtype={'codarea': str})
     units = gpd.read_file(STUDY / 'units.geojson')
     units['codarea'] = units.codarea.astype(str)
@@ -1196,6 +1233,7 @@ def render():
         f'<div class="sub">BR-116 · BR-386 · BR-290 · {len(units)} {T.tr("municípios · próximos dias", "municipalities · coming days")}</div></div>'
         f'<div class="badges"><span class="badge">ECMWF <b>{pd.Timestamp(meta["runs"]["ECMWF"]).strftime(run_fmt)}</b></span>'
         f'<span class="badge">GFS <b>{pd.Timestamp(meta["runs"]["GFS"]).strftime(run_fmt)}</b></span>'
+        f'{mixed_notice(meta)}'
         f'<span class="badge" title="{T.tr("Último arquivo diário MERGE/CPTEC publicado (12 UTC a 12 UTC). Depois disso, a página usa a previsão.", "Last published MERGE/CPTEC daily file (12 UTC to 12 UTC). After that, the page uses the forecast.")}">'
         f'{T.tr("Chuva observada até", "Observed rainfall up to")} <b>{dm(meta["observed_cutoff"])} 12 UTC</b></span>'
         f'<span class="badge">{T.tr("Atenção", "Watch")} <b>{rule_text(thr, fv, ix)}</b> · {T.tr("Alerta", "Warning")} <b>{ix} ≥ {fv(thr["alert"])}</b></span></div></div>',
