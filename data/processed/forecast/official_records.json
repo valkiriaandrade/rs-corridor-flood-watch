@@ -1,8 +1,8 @@
 {
- "export_date": "2026-11-30",
+ "export_date": "2026-12-02",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-11-28",
+ "recent_from": "2026-11-30",
  "since_archive": {
   "rs": 18,
   "corridor": 1
@@ -64,25 +64,14 @@
    "in_corridor": false
   },
   {
-   "protocol": "RS-F-4320602-13214-20261122",
-   "municipio": "Severiano de Almeida",
-   "codarea": "4320602",
-   "date": "2026-11-22",
-   "registered": "2026-11-24",
+   "protocol": "RS-F-4312203-13214-20261124",
+   "municipio": "Maximiliano de Almeida",
+   "codarea": "4312203",
+   "date": "2026-11-24",
+   "registered": "2026-12-01",
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4323754-13214-20261117",
-   "municipio": "Vitória das Missões",
-   "codarea": "4323754",
-   "date": "2026-11-17",
-   "registered": "2026-11-23",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 6,
+   "lag_days": 7,
    "in_corridor": false
   },
   {
@@ -149,6 +138,17 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4305371-12200-20261104",
+   "municipio": "Charrua",
+   "codarea": "4305371",
+   "date": "2026-11-04",
+   "registered": "2026-11-04",
+   "cobrade": "12200",
+   "cobrade_label": "12200 - Enxurradas",
+   "lag_days": 0,
    "in_corridor": false
   },
   {
@@ -326,39 +326,6 @@
    "cobrade_label": "12100 - Inundações",
    "lag_days": 3,
    "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4303004-12100-20261002",
-   "municipio": "Cachoeira do Sul",
-   "codarea": "4303004",
-   "date": "2026-10-02",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 5,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4305702-13214-20261001",
-   "municipio": "Condor",
-   "codarea": "4305702",
-   "date": "2026-10-01",
-   "registered": "2026-10-05",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 4,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4318432-13214-20261001",
-   "municipio": "São João do Polêsine",
-   "codarea": "4318432",
-   "date": "2026-10-01",
-   "registered": "2026-10-07",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 6,
-   "in_corridor": false
   }
  ],
  "corridor": [
@@ -507,49 +474,30 @@
    },
    "forecast": {},
    "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4303004-12100-20261002",
-   "codarea": "4303004",
-   "nome": "Cachoeira do Sul",
-   "corridors": "290",
-   "date": "2026-10-02",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.0,
-    "P3": 65.7,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 7,
-   "at_watch": 7
+   "records": 6,
+   "at_watch": 6
   },
   "API": {
-   "records": 7,
-   "at_watch": 7
+   "records": 6,
+   "at_watch": 6
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-01",
-  "to": "2026-11-30",
+  "from": "2026-10-03",
+  "to": "2026-12-01",
   "EDI": {
-   "municipality_days": 5246,
-   "at_watch": 1541,
-   "share": 0.2937476172321769
+   "municipality_days": 5160,
+   "at_watch": 1443,
+   "share": 0.2796511627906977
   },
   "API": {
-   "municipality_days": 5246,
-   "at_watch": 1549,
-   "share": 0.295272588638963
+   "municipality_days": 5160,
+   "at_watch": 1427,
+   "share": 0.2765503875968992
   }
  },
  "forecast_outcome": {
@@ -607,68 +555,68 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 549,
-    "without_record": 547,
-    "share": 0.9963570127504554
+    "alarms": 573,
+    "without_record": 571,
+    "share": 0.9965095986038395
    },
    "API": {
-    "alarms": 506,
-    "without_record": 505,
-    "share": 0.9980237154150198
+    "alarms": 520,
+    "without_record": 519,
+    "share": 0.9980769230769231
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 583,
-    "without_record": 581,
-    "share": 0.9965694682675815
+    "alarms": 604,
+    "without_record": 602,
+    "share": 0.9966887417218543
    },
    "API": {
-    "alarms": 545,
-    "without_record": 544,
-    "share": 0.998165137614679
+    "alarms": 556,
+    "without_record": 555,
+    "share": 0.9982014388489209
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 173,
-    "without_record": 173,
+    "alarms": 194,
+    "without_record": 194,
     "share": 1.0
    },
    "API": {
-    "alarms": 204,
-    "without_record": 204,
+    "alarms": 215,
+    "without_record": 215,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 159,
-    "without_record": 159,
+    "alarms": 180,
+    "without_record": 180,
     "share": 1.0
    },
    "API": {
-    "alarms": 189,
-    "without_record": 189,
+    "alarms": 200,
+    "without_record": 200,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 570,
-    "without_record": 568,
-    "share": 0.9964912280701754
+    "alarms": 594,
+    "without_record": 592,
+    "share": 0.9966329966329966
    },
    "API": {
-    "alarms": 517,
-    "without_record": 516,
-    "share": 0.9980657640232108
+    "alarms": 532,
+    "without_record": 531,
+    "share": 0.9981203007518797
    }
   }
  },
  "registration_period": [
-  "2026-10-01",
-  "2026-11-30"
+  "2026-10-03",
+  "2026-12-02"
  ],
- "downloaded_utc": "2026-11-30T15:02:01.830391+00:00"
+ "downloaded_utc": "2026-12-02T15:00:29.543714+00:00"
 }
