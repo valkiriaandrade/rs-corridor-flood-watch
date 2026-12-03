@@ -1,10 +1,10 @@
 {
- "export_date": "2026-12-02",
+ "export_date": "2026-12-03",
  "archive_start": "2026-11-04",
- "lag_days_median": 2.0,
- "recent_from": "2026-11-30",
+ "lag_days_median": 1.5,
+ "recent_from": "2026-12-01",
  "since_archive": {
-  "rs": 18,
+  "rs": 19,
   "corridor": 1
  },
  "statewide": [
@@ -207,6 +207,17 @@
    "in_corridor": true
   },
   {
+   "protocol": "RS-F-4317954-13214-20261104",
+   "municipio": "Santo Expedito do Sul",
+   "codarea": "4317954",
+   "date": "2026-11-04",
+   "registered": "2026-11-09",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 5,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4303400-13214-20261024",
    "municipio": "Caiçara",
    "codarea": "4303400",
@@ -303,28 +314,6 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 1,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4300307-13214-20261003",
-   "municipio": "Alecrim",
-   "codarea": "4300307",
-   "date": "2026-10-03",
-   "registered": "2026-10-05",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4300406-12100-20261003",
-   "municipio": "Alegrete",
-   "codarea": "4300406",
-   "date": "2026-10-03",
-   "registered": "2026-10-06",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 3,
    "in_corridor": true
   }
  ],
@@ -455,49 +444,30 @@
    },
    "forecast": {},
    "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4300406-12100-20261003",
-   "codarea": "4300406",
-   "nome": "Alegrete",
-   "corridors": "290",
-   "date": "2026-10-03",
-   "registered": "2026-10-06",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.1,
-    "P3": 0.5,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 6,
-   "at_watch": 6
+   "records": 5,
+   "at_watch": 5
   },
   "API": {
-   "records": 6,
-   "at_watch": 6
+   "records": 5,
+   "at_watch": 5
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-03",
-  "to": "2026-12-01",
+  "from": "2026-10-04",
+  "to": "2026-12-03",
   "EDI": {
-   "municipality_days": 5160,
-   "at_watch": 1443,
-   "share": 0.2796511627906977
+   "municipality_days": 5246,
+   "at_watch": 1448,
+   "share": 0.2760198246282882
   },
   "API": {
-   "municipality_days": 5160,
-   "at_watch": 1427,
-   "share": 0.2765503875968992
+   "municipality_days": 5246,
+   "at_watch": 1405,
+   "share": 0.2678231033168128
   }
  },
  "forecast_outcome": {
@@ -555,68 +525,68 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 573,
-    "without_record": 571,
-    "share": 0.9965095986038395
+    "alarms": 622,
+    "without_record": 620,
+    "share": 0.9967845659163987
    },
    "API": {
-    "alarms": 520,
-    "without_record": 519,
-    "share": 0.9980769230769231
+    "alarms": 565,
+    "without_record": 564,
+    "share": 0.9982300884955753
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 604,
-    "without_record": 602,
-    "share": 0.9966887417218543
+    "alarms": 659,
+    "without_record": 657,
+    "share": 0.9969650986342944
    },
    "API": {
-    "alarms": 556,
-    "without_record": 555,
-    "share": 0.9982014388489209
+    "alarms": 605,
+    "without_record": 604,
+    "share": 0.9983471074380166
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 194,
-    "without_record": 194,
+    "alarms": 238,
+    "without_record": 238,
     "share": 1.0
    },
    "API": {
-    "alarms": 215,
-    "without_record": 215,
+    "alarms": 251,
+    "without_record": 251,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 180,
-    "without_record": 180,
+    "alarms": 230,
+    "without_record": 230,
     "share": 1.0
    },
    "API": {
-    "alarms": 200,
-    "without_record": 200,
+    "alarms": 262,
+    "without_record": 262,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 594,
-    "without_record": 592,
-    "share": 0.9966329966329966
+    "alarms": 643,
+    "without_record": 641,
+    "share": 0.9968895800933126
    },
    "API": {
-    "alarms": 532,
-    "without_record": 531,
-    "share": 0.9981203007518797
+    "alarms": 581,
+    "without_record": 580,
+    "share": 0.9982788296041308
    }
   }
  },
  "registration_period": [
-  "2026-10-03",
-  "2026-12-02"
+  "2026-10-04",
+  "2026-12-03"
  ],
- "downloaded_utc": "2026-12-02T15:00:29.543714+00:00"
+ "downloaded_utc": "2026-12-03T15:00:40.876554+00:00"
 }
