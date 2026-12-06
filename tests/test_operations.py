@@ -2,6 +2,7 @@
 and the dashboard pages. Open-Meteo is replaced by recorded-style fake responses; nothing is downloaded."""
 
 import json
+import re
 import shutil
 import socket
 import sqlite3
@@ -563,6 +564,8 @@ def test_forecast_page_models_indices_and_windows(lang):
     detail section are drawn."""
     from streamlit.testing.v1 import AppTest
 
+    from floodwatch import page_forecast as PF
+
     at = AppTest.from_string('from floodwatch import page_forecast\npage_forecast.render()\n', default_timeout=300)
     at.session_state['lang'] = lang
     at.run()
@@ -572,10 +575,16 @@ def test_forecast_page_models_indices_and_windows(lang):
         'Índice de potencial de inundação' if lang == 'pt' else 'Flood-potential index'
     )
     views = at.radio(key='_view')
-    names = ['ECMWF', 'GFS', 'Consenso' if lang == 'pt' else 'Consensus', 'ECMWF ENS', 'GEFS']
-    assert views.value == 'ECMWF' and views.label == ('Modelo de previsão' if lang == 'pt' else 'Forecast model')
+    names = ['Consenso' if lang == 'pt' else 'Consensus', 'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS']
+    # Consensus first and selected when the page opens
+    assert views.value == 'consensus' and views.label == ('Modelo de previsão' if lang == 'pt' else 'Forecast model')
     assert views.options == names[: len(views.options)]  # names only: the accuracy is on the cards
     text = ' '.join(m.value for m in at.markdown)
+    # Consensus is the first accuracy card, with its '?' (the same definition as the '?' in the selector)
+    help_ = PF.CONSENSUS_HELP[0 if lang == 'pt' else 1]
+    card_names = re.findall(r'font-size:\.82rem">([^<]+?)(?: <span title="([^"]*)"[^>]*>\?</span>)?</div>', text)
+    assert [n for n, _ in card_names][:3] == names[:3] and card_names[0][1] == help_
+    assert not any(h for _, h in card_names[1:])  # the other models have no '?' next to their name
     window = (
         'Últimos 30 dias · previsões para 1 a 3 dias à frente'
         if lang == 'pt'
@@ -631,9 +640,9 @@ def test_forecast_page_models_indices_and_windows(lang):
     # the record sentence is no longer under the cards: it opens with the historical hit-rate card
     record = 'Histórico com chuva <b>observada</b>' if pt else 'Record with <b>observed</b> rainfall'
     assert [v for v in md if record in v] == [md[first('<div class="kpis compact">')]]
-    label = {'GFS': 'GFS', 'consensus': names[2], 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
+    label = {'ECMWF': 'ECMWF', 'GFS': 'GFS', 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
     offered = [v for v, n in label.items() if n in views.options]
-    assert offered[:2] == ['GFS', 'consensus']  # the ensembles are offered when the run published their probabilities
+    assert offered[:2] == ['ECMWF', 'GFS']  # the ensembles are offered when the run published their probabilities
     for v in offered:
         at.radio(key='_view').set_value(v).run()
         assert not at.exception, (v, [e.value for e in at.exception])
@@ -642,6 +651,28 @@ def test_forecast_page_models_indices_and_windows(lang):
     for w in ('common', 'all'):
         at.radio(key='_accwin').set_value(w).run()
         assert not at.exception, (w, [e.value for e in at.exception])
+
+
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_consensus_question_mark_in_the_selector_and_query_default(lang):
+    """The selector draws a '?' after Consensus (its first option) with the card's definition on hover; the definition
+    does not say "merge" (MERGE is the observed-rainfall dataset); ?cen= still opens another model."""
+    from streamlit.testing.v1 import AppTest
+
+    from floodwatch import page_forecast as PF
+
+    assert list(PF.VIEWS)[0] == 'consensus' and PF.DEFAULT_VIEW == 'consensus'
+    help_ = PF.CONSENSUS_HELP[0 if lang == 'pt' else 1]
+    assert 'merge' not in help_.lower() and '"' not in help_  # the text sits inside a CSS string
+    css = PF.consensus_mark_css(1)
+    assert css.count('.st-key-_view [role="radiogroup"] > div:nth-child(1) ') == 3 and 'content:"?"' in css
+    at = AppTest.from_string('from floodwatch import page_forecast\npage_forecast.render()\n', default_timeout=300)
+    at.session_state['lang'] = lang
+    at.query_params['cen'] = 'GFS'
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.radio(key='_view').value == 'GFS'
+    assert at.radio(key='_view').options[0] == ('Consenso' if lang == 'pt' else 'Consensus')
 
 
 @pytest.mark.parametrize('lang', ['pt', 'en'])

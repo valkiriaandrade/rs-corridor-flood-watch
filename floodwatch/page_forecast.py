@@ -29,7 +29,14 @@ def model_hit_rate():
     return {names.get(m, m): sum(r[m][n]['POD20'] for n in ('1', '2', '3')) / 3 for m in r}
 
 
-VIEWS = {'ECMWF': 'ECMWF', 'GFS': 'GFS', 'consensus': 'Consensus', 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
+VIEWS = {'consensus': 'Consensus', 'ECMWF': 'ECMWF', 'GFS': 'GFS', 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
+DEFAULT_VIEW = 'consensus'  # selected when the page opens (and so in the PDF briefing); ?cen= picks another
+CONSENSUS_HELP = (
+    'Combinação dos modelos determinísticos ECMWF e GFS. O nível é o menor dos dois: só indica atenção ou alerta quando '
+    'os dois modelos concordam. A chuva é a média dos dois. Por isso costuma ter menos alarmes falsos.',
+    'Combination of the ECMWF and GFS deterministic models. The level is the lower of the two: it only shows Watch or '
+    "Warning when both models agree. Rainfall is the mean of the two. That's why it usually has fewer false alarms.",
+)
 
 
 def view_options(has_ensemble):
@@ -200,6 +207,24 @@ MODEL_COLOR = {
 def model_name(m):
     """Display name of a model in the current language."""
     return T.tr('Consenso', 'Consensus') if m == 'Consensus' else m
+
+
+def consensus_mark_css(nth):
+    """'?' after the Consensus option of the model selector (option number `nth`), with CONSENSUS_HELP on hover: the
+    radio has no per-option tooltip, so the mark and the tooltip are drawn with CSS."""
+    opt = f'.st-key-_view [role="radiogroup"] > div:nth-child({nth}) [data-testid="stMarkdownContainer"]'
+    return (
+        '<style>'
+        f'{opt} {{ position:relative; }}'
+        f'{opt} p::after {{ content:"?"; display:inline-block; width:13px; height:13px; margin-left:4px; '
+        f'border:1px solid {T.C["muted"]}; border-radius:50%; font-size:.6rem; line-height:12px; text-align:center; '
+        f'color:{T.C["muted"]}; vertical-align:1px; cursor:help; }}'
+        f'{opt}:hover::after {{ content:"{T.tr(*CONSENSUS_HELP)}"; position:absolute; top:calc(100% + 6px); left:0; '
+        f'z-index:1000; width:320px; padding:8px 10px; background:{T.C["panel"]}; color:{T.C["text"]}; '
+        f'border:1px solid {T.C["border"]}; border-radius:6px; box-shadow:0 2px 10px rgba(15,27,45,.18); '
+        'font-size:.78rem; font-weight:400; line-height:1.35; white-space:normal; pointer-events:none; }'
+        '</style>'
+    )
 
 
 def pct(x):
@@ -417,6 +442,7 @@ def accuracy_cards(daily, ix, acc30, selected):
     for col, (m, x) in zip(cols, acc30['models'].items()):
         p = x['pooled']
         sel = VIEWS.get(selected) == m
+        help_mark = ' ' + hint(tr(*CONSENSUS_HELP)) if m == 'Consensus' else ''
         border = f'border:2px solid {MODEL_COLOR[m]};' if sel else ''
         events = tr(
             f'{p["days"]} dias verificados · {p["events"]} eventos', f'{p["days"]} verified days · {p["events"]} events'
@@ -447,7 +473,7 @@ def accuracy_cards(daily, ix, acc30, selected):
                 events += f'. * {small_note}.'
         col.markdown(
             f'<div class="card" style="padding:8px 10px;margin-bottom:6px;{border}">'
-            f'<div style="font-weight:600;color:{T.C["accent"]};font-size:.82rem">{model_name(m)}</div>'
+            f'<div style="font-weight:600;color:{T.C["accent"]};font-size:.82rem">{model_name(m)}{help_mark}</div>'
             f'<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">{score}</div>'
             f'{pod_far}{spark}'
             f'<div class="note" style="font-size:.68rem;line-height:1.2" title="{events}">{days}</div></div>',
@@ -1293,7 +1319,7 @@ def render():
     cards = st.container()
     if '_view' not in st.session_state or st.session_state['_view'] not in VIEW:
         asked_view = str(st.query_params.get('cen', ''))
-        st.session_state['_view'] = asked_view if asked_view in VIEW else 'ECMWF'
+        st.session_state['_view'] = asked_view if asked_view in VIEW else DEFAULT_VIEW
     if has_api:
         c0.radio(
             T.tr('Índice de potencial de inundação', 'Flood-potential index'),
@@ -1341,6 +1367,7 @@ def render():
             'Each model’s accuracy (last 30 days, forecasts 1 to 3 days ahead) is on the cards below.' + hist,
         ),
     )
+    st.html(consensus_mark_css(list(VIEW).index('consensus') + 1))
     view_label = model_name(VIEWS[view])
     is_ens = view in VS.ENSEMBLES
     with cards:
