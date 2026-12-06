@@ -1470,8 +1470,27 @@ def render():
                 f'{T.num(rule25["POD"] * 100, 0)}% · TSS {T.num(rule25["TSS"], 2)}',
             )
         )
+    record = T.tr(  # formerly the sentence under the cards; kept here so nothing is lost
+        f'Histórico com chuva <b>observada</b> (regra {ix}): registros S2iD 2013–2024, fora da amostra, detecção '
+        f'{T.num(oos["POD"] * 100, 0)}% e TSS {T.num(oos["TSS"], 2)}'
+        + (
+            f'; teste independente de 2025, detecção {T.num(v25["POD"] * 100, 0)}% e TSS {T.num(v25["TSS"], 2)}'
+            if v25
+            else ''
+        )
+        + '. Detalhes na página Estudo do limiar.',
+        f'Record with <b>observed</b> rainfall ({ix} rule): S2iD records 2013–2024, out of sample, detection '
+        f'{T.num(oos["POD"] * 100, 0)}% and TSS {T.num(oos["TSS"], 2)}'
+        + (
+            f'; independent 2025 test, detection {T.num(v25["POD"] * 100, 0)}% and TSS {T.num(v25["TSS"], 2)}'
+            if v25
+            else ''
+        )
+        + '. Details on the Threshold study page.',
+    )
     skill_detail = (
-        T.detail_rows(skill_rows)
+        f'<p style="margin-bottom:8px">{record}</p>'
+        + T.detail_rows(skill_rows)
         + T.s2id_vs_rivers(oos, river, n_river)
         + T.tr(
             '<p class="note" style="margin-top:6px">Entre parênteses, IC95%. Medido com chuva <b>observada</b> (MERGE), deixando um ano '
@@ -1536,7 +1555,8 @@ def render():
                     ),
                     skill_detail,
                 ),
-            ]
+            ],
+            compact=True,
         )
 
     # Day D = 24 h rainfall ending 09h Brasília (12 UTC) of D. The window in progress now is the one ending at the next 09h.
@@ -1568,6 +1588,14 @@ def render():
             f'Day = 24 h rainfall to 09:00 Brasília time (12 UTC, MERGE convention). Observed to {dm(cutoff)}; then forecast.',
         )
     )
+
+    # current status right below the model accuracy cards and above the map (compact: the map top stays on screen)
+    st.markdown(
+        f'<div class="note" style="font-size:.78rem;margin:2px 0 4px 2px">'
+        f'{T.tr("Situação atual e histórico", "Current status and historical record")}</div>',
+        unsafe_allow_html=True,
+    )
+    status_cards()
 
     en = T.lang() == 'en'
     left, right = st.columns([2.1, 1])
@@ -1668,34 +1696,6 @@ def render():
                 unsafe_allow_html=True,
             )
 
-    st.markdown(
-        '<div class="section">' + T.tr('Situação atual e histórico', 'Current status and historical record') + '</div>',
-        unsafe_allow_html=True,
-    )
-    status_cards()
-    st.markdown(
-        '<p class="note">'
-        + T.tr(
-            f'Histórico com chuva <b>observada</b> (regra {ix}): registros S2iD 2013–2024, fora da amostra, detecção '
-            f'{T.num(oos["POD"] * 100, 0)}% e TSS {T.num(oos["TSS"], 2)}'
-            + (
-                f'; teste independente de 2025, detecção {T.num(v25["POD"] * 100, 0)}% e TSS {T.num(v25["TSS"], 2)}'
-                if v25
-                else ''
-            )
-            + '. Detalhes no cartão de acerto histórico e na página Estudo do limiar.',
-            f'Record with <b>observed</b> rainfall ({ix} rule): S2iD records 2013–2024, out of sample, detection '
-            f'{T.num(oos["POD"] * 100, 0)}% and TSS {T.num(oos["TSS"], 2)}'
-            + (
-                f'; independent 2025 test, detection {T.num(v25["POD"] * 100, 0)}% and TSS {T.num(v25["TSS"], 2)}'
-                if v25
-                else ''
-            )
-            + '. Details in the historical hit rate card and on the Threshold study page.',
-        )
-        + '</p>',
-        unsafe_allow_html=True,
-    )
     st.markdown(
         '<div class="section">'
         + T.tr(

@@ -613,6 +613,24 @@ def test_forecast_page_models_indices_and_windows(lang):
         ['Último dia verificado', 'Registros oficiais'] if lang == 'pt' else ['Last verified day', 'Official records']
     )
     assert ('Situação atual e histórico' if lang == 'pt' else 'Current status and historical record') in text
+    # layout: model accuracy cards -> current status cards (compact row) -> map and corridors -> timeline
+    md = [m.value for m in at.markdown]
+
+    def first(s):
+        return next(k for k, v in enumerate(md) if s in v)
+
+    pt = lang == 'pt'
+    order = [
+        'Últimos 30 dias · previsões para 1 a 3 dias à frente' if pt else 'Last 30 days · forecasts 1 to 3 days ahead',
+        'Situação atual e histórico' if pt else 'Current status and historical record',
+        '<div class="kpis compact">',
+        'Situação por corredor' if pt else 'Status by corridor',
+        'Linha do tempo' if pt else 'Timeline',
+    ]
+    assert [first(s) for s in order] == sorted(first(s) for s in order)
+    # the record sentence is no longer under the cards: it opens with the historical hit-rate card
+    record = 'Histórico com chuva <b>observada</b>' if pt else 'Record with <b>observed</b> rainfall'
+    assert [v for v in md if record in v] == [md[first('<div class="kpis compact">')]]
     label = {'GFS': 'GFS', 'consensus': names[2], 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
     offered = [v for v, n in label.items() if n in views.options]
     assert offered[:2] == ['GFS', 'consensus']  # the ensembles are offered when the run published their probabilities
