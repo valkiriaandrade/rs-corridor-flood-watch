@@ -61,8 +61,9 @@ If CPTEC is unreachable the local MERGE files are kept; Open-Meteo is required. 
 probabilities (ECMWF ENS and GEFS on the 180-point 0.5° grid, table `ensemble`, protocol §9.7; about 20 min, and a
 failure is printed but never blocks the forecast); this run's probabilities also go to
 `runs/<utc>/ensemble_levels.csv` for the dashboard. Last, `forecast_db.write_summary` writes `verification.json`
-and `verification_daily.csv` (the same verification for ECMWF, GFS, Consensus, ECMWF ENS and GEFS, per day, model,
-lead and index), and `official_records.json` (the S2iD export vs the rule on observed rainfall and the archived
+and `verification_daily.csv` (the same verification for ECMWF, GFS, Consensus, the multi-model consensus, ECMWF ENS
+and GEFS, per day, model, lead and index; the multi-model consensus is derived from the archived runs each time,
+decision log 2026-12-06), and `official_records.json` (the S2iD export vs the rule on observed rainfall and the archived
 forecasts, `floodwatch.s2id_records`), all published with the run. Today's run also writes
 `data/processed/forecast/observed_levels.csv` (the frozen rule on observed MERGE rainfall for the last 75 days; not
 published, used for that summary). A cloud run takes about 20 min in total.

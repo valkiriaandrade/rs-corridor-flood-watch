@@ -587,12 +587,18 @@ def test_forecast_page_models_indices_and_windows(lang):
         ['Último dia verificado', 'Registros oficiais'] if lang == 'pt' else ['Last verified day', 'Official records']
     )
     assert ('Situação atual e histórico' if lang == 'pt' else 'Current status and historical record') in text
-    prefix = {'GFS': 'GFS ', 'consensus': 'Consens', 'ECMWF ENS': 'ECMWF ENS ', 'GEFS': 'GEFS '}
+    multi = 'Consenso multimodelo ' if lang == 'pt' else 'Multi-model consensus '
+    prefix = {'GFS': 'GFS ', 'consensus': 'Consens', 'Multi-model': multi, 'ECMWF ENS': 'ECMWF ENS ', 'GEFS': 'GEFS '}
     offered = [v for v, p in prefix.items() if any(o.startswith(p) for o in views.options)]
     assert offered[:2] == ['GFS', 'consensus']  # the ensembles are offered when the run published their probabilities
+    # the multi-model consensus comes with the ensembles, right after the Consensus
+    assert ('Multi-model' in offered) == ('ECMWF ENS' in offered)
     for v in offered:
         at.radio(key='_view').set_value(v).run()
         assert not at.exception, (v, [e.value for e in at.exception])
+        if v == 'Multi-model':  # its levels carry P and the number of systems (map tooltip, alert feed)
+            text = ' '.join(m.value for m in at.markdown)
+            assert ('Consenso multimodelo' if lang == 'pt' else 'Multi-model consensus') in text
     at.radio(key='_ix').set_value('EDI').run()
     assert not at.exception, [e.value for e in at.exception]
     for w in ('common', 'all'):

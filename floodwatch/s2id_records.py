@@ -96,7 +96,7 @@ def build(records, units, observed, vframe, archive_start, export_date, prelimin
 
     records: parse_export output; units: codarea, nome, corridors (the 86 corridor municipalities);
     observed: date, codarea, rain_mm, P3, level, level_api (the rule on observed MERGE rainfall);
-    vframe: verification_summary.verification_frame (archived forecasts of the five models);
+    vframe: verification_summary.verification_frame (archived forecasts of the six models);
     preliminary: date, codarea of preliminary reports (count as records for the alarm match);
     period_start: first day of the export's registration period (start of the base-rate period)."""
     units = units.assign(codarea=units.codarea.astype(str))
@@ -170,7 +170,7 @@ def build(records, units, observed, vframe, archive_start, export_date, prelimin
                 if f is None:
                     continue
                 cell = {ix: _lvl(getattr(f, col)) for ix, col in LEVEL_COLS.items()}
-                if model in VS.ENSEMBLES:
+                if model in VS.PROBABILISTIC:
                     cell['p'] = {ix: [_prob(getattr(f, a)), _prob(getattr(f, b))] for ix, (a, b) in PROB_COLS.items()}
                 leads[str(n)] = cell
             if leads:

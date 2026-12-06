@@ -29,13 +29,20 @@ def model_hit_rate():
     return {names.get(m, m): sum(r[m][n]['POD20'] for n in ('1', '2', '3')) / 3 for m in r}
 
 
-VIEWS = {'ECMWF': 'ECMWF', 'GFS': 'GFS', 'consensus': 'Consensus', 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
+VIEWS = {
+    'ECMWF': 'ECMWF',
+    'GFS': 'GFS',
+    'consensus': 'Consensus',
+    VS.MULTI: VS.MULTI,
+    'ECMWF ENS': 'ECMWF ENS',
+    'GEFS': 'GEFS',
+}
 
 
 def view_options(acc30, has_ensemble):
     """Scenario value -> label with the current 30-day event hit rate at D+1..D+3 ('ECMWF · 72% (30 d)').
-    The ensembles are offered only when this run published their probabilities."""
-    views = [v for v in VIEWS if has_ensemble or VIEWS[v] not in VS.ENSEMBLES]
+    The ensembles and the multi-model consensus are offered only when this run published the ensemble probabilities."""
+    views = [v for v in VIEWS if has_ensemble or VIEWS[v] not in VS.PROBABILISTIC]
     return {v: csi_label(VIEWS[v], acc30) for v in views}
 
 
@@ -192,6 +199,7 @@ MODEL_COLOR = {
     'ECMWF': T.C['ECMWF'],
     'GFS': T.C['GFS'],
     'Consensus': '#0F1B2D',
+    VS.MULTI: '#0E8A9A',
     'ECMWF ENS': '#6FA8DC',
     'GEFS': '#B59BD9',
 }
@@ -199,6 +207,8 @@ MODEL_COLOR = {
 
 def model_name(m):
     """Display name of a model in the current language."""
+    if m == VS.MULTI:
+        return T.tr('Consenso multimodelo', 'Multi-model consensus')
     return T.tr('Consenso', 'Consensus') if m == 'Consensus' else m
 
 
@@ -241,8 +251,8 @@ def accuracy_cached(key, ix, window):
 def csi_label(m, acc):
     """'ECMWF 72%' (event hit rate, D+1..D+3, last 30 days) or 'GEFS ⏳' (still accumulating) for the model selector."""
     x = (acc or {}).get('models', {}).get(m)
-    if not x:
-        return model_name(m)
+    if not x:  # no verified day yet (a new model, before its first verification): still accumulating
+        return f'{model_name(m)} ⏳'
     p = x['pooled']
     if p['status'] == 'accumulating' or p['CSI'] is None:
         return f'{model_name(m)} ⏳'
@@ -260,16 +270,16 @@ def best_sentence(daily, ix, acc30):
         if b:
             x = common['models'][b]['pooled']
             return T.tr(
-                f'No período comum aos cinco modelos ({span}, {ndays} dias), o maior acerto em eventos de D+1 a D+3 '
+                f'No período comum aos seis modelos ({span}, {ndays} dias), o maior acerto em eventos de D+1 a D+3 '
                 f'({ix}) foi do <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} dias, {x["events"]} eventos).',
-                f'Over the period common to all five models ({span}, {ndays} days), the best event hit rate at D+1 to '
+                f'Over the period common to all six models ({span}, {ndays} days), the best event hit rate at D+1 to '
                 f'D+3 ({ix}) was <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} days, {x["events"]} events).',
             )
     b = VS.best_model(acc30)
     lead = T.tr(
-        f'O período comum aos cinco modelos ({span}, {ndays} dias) ainda é curto demais para compará-los lado a lado '
+        f'O período comum aos seis modelos ({span}, {ndays} dias) ainda é curto demais para compará-los lado a lado '
         f'(mínimo de {VS.MIN_DAYS} dias). ',
-        f'The period common to all five models ({span}, {ndays} days) is still too short to compare them side by '
+        f'The period common to all six models ({span}, {ndays} days) is still too short to compare them side by '
         f'side (minimum {VS.MIN_DAYS} days). ',
     )
     if not b:
@@ -375,7 +385,7 @@ def sparkline(values, color, width=120, height=26):
 
 
 def accuracy_cards(daily, ix, acc30, selected):
-    """Five compact cards: event hit rate at D+1..D+3 over the last 30 days, verified days and events, daily trend."""
+    """Six compact cards: event hit rate at D+1..D+3 over the last 30 days, verified days and events, daily trend."""
     tr = T.tr
     if daily is None or not acc30:
         st.info(
@@ -451,12 +461,12 @@ def accuracy_notes(acc, daily):
             'Evento = município-dia em atenção ou alerta com a chuva observada. <b>Acerto em eventos</b> (CSI) = '
             'acertos ÷ (acertos + alarmes falsos + perdidos); <b>detecção</b> = eventos previstos ÷ eventos; '
             '<b>alarmes falsos</b> = alarmes sem evento ÷ alarmes; <b>viés da chuva</b> = chuva prevista ÷ observada − 1; '
-            '<b>erro médio da chuva</b> = diferença absoluta média por município-dia; <b>Brier</b> (ensembles) = erro '
+            '<b>erro médio da chuva</b> = diferença absoluta média por município-dia; <b>Brier</b> (ensembles e consenso multimodelo) = erro '
             'quadrático médio da probabilidade (0 = perfeito).',
             'Event = municipality-day at Watch or Warning with observed rainfall. <b>Event hit rate</b> (CSI) = hits ÷ '
             '(hits + false alarms + misses); <b>detection</b> = forecast events ÷ events; <b>false alarm ratio</b> = '
             'alarms without an event ÷ alarms; <b>rain bias</b> = forecast ÷ observed rain − 1; <b>mean rain error</b> '
-            '= mean absolute difference per municipality-day; <b>Brier</b> (ensembles) = mean squared error of the '
+            '= mean absolute difference per municipality-day; <b>Brier</b> (ensembles and multi-model consensus) = mean squared error of the '
             'probability (0 = perfect).',
         ),
         tr(
@@ -470,6 +480,22 @@ def accuracy_notes(acc, daily):
             f'0.5° grid; ECMWF and GFS on 0.25°. Consensus = the lower level of ECMWF and GFS; rain = their mean. This '
             f'is monitoring, not the registered ensemble evaluation '
             f'(<a href="{PROTOCOL_97}" target="_blank">protocol §9.7</a>, after one year of archive).',
+        ),
+        tr(
+            f'<b>Consenso multimodelo</b> (desde 25/11/2026, quando os dois ensembles começaram): os quatro sistemas '
+            f'com o mesmo peso. Para atenção e para alerta, ECMWF e GFS votam 1 se o seu nível chega lá (0 se não) e '
+            f'ECMWF ENS e GEFS votam com a sua probabilidade, no mesmo índice; P = média dos votos; nível = o mais alto '
+            f'com P ≥ {T.num(VS.ENSEMBLE_P, 1)}; chuva = média das quatro previsões. Sistema sem valor num '
+            f'município-dia fica de fora (média dos disponíveis, número registrado); são exigidos pelo menos '
+            f'{VS.MIN_SYSTEMS}, por isso ele vai só até o horizonte dos ensembles (D+7). Regra fixa, não ajustada '
+            f'(registro de decisões, 6/12/2026). O Consenso (ECMWF e GFS) continua igual.',
+            f'<b>Multi-model consensus</b> (since 25 Nov 2026, when both ensembles started): the four systems with '
+            f'equal weight. For Watch and for Warning, ECMWF and GFS vote 1 if their level reaches it (0 otherwise) and '
+            f'ECMWF ENS and GEFS vote their probability, for the same index; P = mean of the votes; level = the highest '
+            f'with P ≥ {T.num(VS.ENSEMBLE_P, 1)}; rain = mean of the four forecasts. A system with no value for a '
+            f'municipality-day is left out (mean of the available ones, their number recorded); at least '
+            f"{VS.MIN_SYSTEMS} are required, so it reaches only the ensembles' horizon (D+7). Fixed rule, not tuned "
+            f'(decision log, 6 Dec 2026). The Consensus (ECMWF and GFS) is unchanged.',
         ),
         tr(
             f'* Amostra pequena (menos de {VS.SMALL_DAYS} dias): os números ainda oscilam. ⏳ = menos de {VS.MIN_DAYS} '
@@ -492,10 +518,11 @@ def accuracy_notes(acc, daily):
 
 
 def brier_table(acc):
-    """Brier score of P(Watch) and P(Warning) for the ensembles, by lead, in the selected window."""
+    """Brier score of P(Watch) and P(Warning) for the ensembles and the multi-model consensus, by lead, in the selected
+    window."""
     tr = T.tr
     rows = ''
-    for m in VS.ENSEMBLES:
+    for m in VS.PROBABILISTIC:
         x = acc['models'].get(m)
         if not x:
             continue
@@ -503,14 +530,14 @@ def brier_table(acc):
             if s['brier_watch'] is None:
                 continue
             rows += (
-                f'<tr><td>{m}</td><td>D+{n}</td><td>{s["days"]}</td>'
+                f'<tr><td>{model_name(m)}</td><td>D+{n}</td><td>{s["days"]}</td>'
                 f'<td>{T.num(s["brier_watch"], 3)}</td><td>{T.num(s["brier_warning"], 3)}</td></tr>'
             )
     if not rows:
         return ''
     head = tr(
-        '<tr><th>Ensemble</th><th>Antec.</th><th>Dias</th><th>Brier P(atenção ou alerta)</th><th>Brier P(alerta)</th></tr>',
-        '<tr><th>Ensemble</th><th>Lead</th><th>Days</th><th>Brier P(Watch or Warning)</th><th>Brier P(Warning)</th></tr>',
+        '<tr><th>Modelo</th><th>Antec.</th><th>Dias</th><th>Brier P(atenção ou alerta)</th><th>Brier P(alerta)</th></tr>',
+        '<tr><th>Model</th><th>Lead</th><th>Days</th><th>Brier P(Watch or Warning)</th><th>Brier P(Warning)</th></tr>',
     )
     return f'<div style="overflow-x:auto;margin-top:8px"><table class="t">{head}{rows}</table></div>'
 
@@ -564,7 +591,7 @@ def accuracy_detail(daily, ix, selected):
 
 
 def last_day_section(ix):
-    """The last verified day (data/processed/forecast/verification.json), for all five models: forecast vs observed
+    """The last verified day (data/processed/forecast/verification.json), for all six models: forecast vs observed
     rain, hits, false alarms and misses by name.
 
     'Observed' = the same index and rule computed later with MERGE rainfall; it verifies the forecast level,
@@ -767,7 +794,7 @@ def official_records_section(ix):
                 'missed': f'<b style="color:{T.C["alerta"]}">{tr("perdido", "missed")}</b>',
             }.get(res, '<span class="muted">–</span>')
             prob = ''
-            p = f[min(f, key=int)].get('p', {}).get(ix) if m in VS.ENSEMBLES else None
+            p = f[min(f, key=int)].get('p', {}).get(ix) if m in VS.PROBABILISTIC else None
             if p and p[0] is not None:
                 prob = f'<br><span class="muted" style="font-size:.72rem">P {T.num(p[0] * 100, 0)}% / {T.num(p[1] * 100, 0)}%</span>'
             cells += f'<td style="white-space:nowrap">{boxes} {res_txt}{prob}</td>'
@@ -948,21 +975,31 @@ def load(run_key):
 def combine(df, view, ens=None, ix='EDI'):
     """Levels of the chosen scenario: forecast days plus the last observed day (usually today: MERGE day D ends
     12 UTC = 09h Brasília of D). Ensembles: highest level reached with P >= VS.ENSEMBLE_P, with that probability
-    ('prob') and the member mean and 90th percentile of the rain; P3 and the index value are not defined for them."""
+    ('prob') and the member mean and 90th percentile of the rain; P3 and the index value are not defined for them.
+    Multi-model consensus: the same, from the four systems (VS.multimodel), with the mean rain of the systems and
+    their number ('n_sys')."""
     last_obs = df.loc[df.source == 'observado', 'date'].max()
     f = df[(df.source == 'previsão') | (df.date == last_obs)]
     cols = ['date', 'codarea', 'nome', 'corridors', 'level', 'P3', 'VAL']
     if view in ('ECMWF', 'GFS'):
         return f[f.model == view][cols].assign(score=lambda x: x.VAL)
-    if view in VS.ENSEMBLES:
+    if view in VS.PROBABILISTIC:
         obs = f[(f.date == last_obs) & (f.model == 'ECMWF')][cols]
-        e = ens[ens.model == view].copy()
         pw, pa = ('p_watch_api', 'p_warning_api') if ix == 'API' else ('p_watch', 'p_warning')
+        if view == VS.MULTI:  # the four systems of this run (decision log 2026-12-06)
+            det = f[f.source == 'previsão'].rename(
+                columns={'level': 'fc_level', 'level_api': 'fc_level_api', 'rain_mm': 'fc_rain'}
+            )
+            m = VS.multimodel(det, ens.rename(columns={'rain_mean': 'fc_rain'}), ['date', 'codarea'])
+            n = 'n_systems_api' if ix == 'API' else 'n_systems'
+            e = m.assign(rain_mean=m.fc_rain, rain_p90=float('nan'), n_sys=m[n])
+        else:
+            e = ens[ens.model == view].assign(n_sys=float('nan'))
         e['level'] = VS.ensemble_level(e[pw], e[pa]).fillna(-1).astype(int)
         e['prob'] = e[pa].where(e.level == 2, e[pw])  # Normal: probability of Watch or above
         names = df[['codarea', 'nome', 'corridors']].drop_duplicates('codarea')
         e = e[e.date > last_obs].merge(names, on='codarea').assign(P3=float('nan'), VAL=float('nan'))
-        out = pd.concat([obs, e[cols + ['prob', 'rain_mean', 'rain_p90']]], ignore_index=True)
+        out = pd.concat([obs, e[cols + ['prob', 'rain_mean', 'rain_p90', 'n_sys']]], ignore_index=True)
         return out.assign(score=out.prob)
     piv = f.pivot_table(index=['date', 'codarea', 'nome', 'corridors'], columns='model', values='level').reset_index()
     agg = piv[['ECMWF', 'GFS']].min(axis=1) if view == 'consensus' else piv[['ECMWF', 'GFS']].max(axis=1)
@@ -982,7 +1019,15 @@ def prob_text(level, p):
 
 
 def ens_rain_text(r):
-    """'chuva média 12 mm (p90 30 mm)' for an ensemble municipality-day."""
+    """'chuva média 12 mm (p90 30 mm)' for an ensemble municipality-day; multi-model consensus: 'chuva média 12 mm
+    (4 de 4 sistemas)'."""
+    n = getattr(r, 'n_sys', float('nan'))
+    if n == n:
+        return (
+            T.tr('chuva média ', 'mean rain ')
+            + f'{T.num(r.rain_mean, 0)} mm '
+            + T.tr(f'({int(n)} de 4 sistemas)', f'({int(n)} of 4 systems)')
+        )
     return T.tr('chuva média ', 'mean rain ') + f'{T.num(r.rain_mean, 0)} mm (p90 {T.num(r.rain_p90, 0)} mm)'
 
 
@@ -1017,7 +1062,7 @@ def corridor_table(levels):
 
 
 def deck(units, roads, levels_day, nodes, ix='EDI', refs=None):
-    extra = [c for c in ('prob', 'rain_mean', 'rain_p90') if c in levels_day]
+    extra = [c for c in ('prob', 'rain_mean', 'rain_p90', 'n_sys') if c in levels_day]
     u = units.merge(levels_day[['codarea', 'level', 'P3', 'VAL'] + extra], on='codarea', how='left')
     u['level'] = u.level.fillna(-1).astype(int)
     u['fill'] = u.level.map(lambda l: T.LEVEL_RGB[l] + [165] if l >= 0 else [184, 194, 206, 90])
@@ -1146,14 +1191,14 @@ def briefing_accuracy(daily, ix, acc30):
     )
     note = best + (
         T.tr(
-            f'Comparação no período comum aos cinco modelos ({span}).',
-            f'Compared over the period common to all five models ({span}).',
+            f'Comparação no período comum aos seis modelos ({span}).',
+            f'Compared over the period common to all six models ({span}).',
         )
         if ready
         else T.tr(
-            f'Período comum aos cinco modelos ({span}) ainda curto demais para compará-los lado a lado; '
+            f'Período comum aos seis modelos ({span}) ainda curto demais para compará-los lado a lado; '
             f'acima, os modelos com pelo menos {VS.MIN_DAYS} dias nos últimos 30 dias.',
-            f'The period common to all five models ({span}) is still too short to compare them side by side; '
+            f'The period common to all six models ({span}) is still too short to compare them side by side; '
             f'above, the models with at least {VS.MIN_DAYS} days in the last 30 days.',
         )
     )
@@ -1240,7 +1285,7 @@ def render():
         unsafe_allow_html=True,
     )
 
-    # one filter bar (index · model with its 30-day hit rate · day), then the five accuracy cards, then the map
+    # one filter bar (index · model with its 30-day hit rate · day), then the six accuracy cards, then the map
     daily = load_daily(daily_key())
     acc30 = accuracy_cached(daily_key(), ix, '30d') if daily is not None else None
     ens = load_ensemble(str((FC / 'latest.json').stat().st_mtime))
@@ -1288,13 +1333,15 @@ def render():
         horizontal=True,
         help=T.tr(
             'ECMWF IFS (centro europeu) e NOAA GFS (EUA): modelos globais determinísticos, rodada das 12 UTC, via Open-Meteo, '
-            'grade de 0,25°. Consenso = menor nível entre os dois (só alerta se ambos indicarem). ECMWF ENS (51 membros) e '
+            'grade de 0,25°. Consenso = menor nível entre os dois (só alerta se ambos indicarem). Consenso multimodelo = os '
+            'quatro sistemas com o mesmo peso (nível com P ≥ 0,5; até D+7). ECMWF ENS (51 membros) e '
             f'GEFS (31): ensembles na grade de 0,5°; nível = o mais alto atingido com probabilidade ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'A chuva é somada na janela de 12 a 12 UTC e agregada na bacia a montante de cada município. '
             'O % é o acerto em eventos dos últimos 30 dias, D+1 a D+3; ⏳ = ainda acumulando dias (cartões abaixo).'
             + hist,
             'ECMWF IFS (European centre) and NOAA GFS (USA): deterministic global models, 12 UTC run, via Open-Meteo, '
-            '0.25° grid. Consensus = the lower level of the two (warns only if both agree). ECMWF ENS (51 members) and '
+            '0.25° grid. Consensus = the lower level of the two (warns only if both agree). Multi-model consensus = the four '
+            'systems with equal weight (level with P ≥ 0.5; to D+7). ECMWF ENS (51 members) and '
             f'GEFS (31): ensembles on the 0.5° grid; level = the highest level reached with probability ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'Rainfall is summed over the 12-12 UTC window and aggregated over each municipality’s upstream basin. '
             'The % is the event hit rate over the last 30 days, D+1 to D+3; ⏳ = still accumulating days (cards below).'
@@ -1302,19 +1349,20 @@ def render():
         ),
     )
     view_label = model_name(VIEWS[view])
-    is_ens = view in VS.ENSEMBLES
+    is_ens = view in VS.PROBABILISTIC  # level with its probability (ensembles and the multi-model consensus)
     with cards:
         accuracy_cards(daily, ix, acc30, view)
     levels = combine(df, view, ens, ix)
     if is_ens:
         det_end = df.loc[df.source == 'previsão', 'date'].max()
         ens_end = levels.date.max()
+        lead_end = int((ens_end - df.loc[df.source == 'observado', 'date'].max()).days)
         if ens_end < det_end:
             c1.caption(
                 T.tr(
-                    f'Horizonte do {view}: até {dm(ens_end)} (D+{int(ens[ens.model == view].lead_days.max())}); '
+                    f'Horizonte do {view_label}: até {dm(ens_end)} (D+{lead_end}); '
                     f'os modelos determinísticos vão até {dm(det_end)}.',
-                    f'{view} horizon: to {dm(ens_end)} (D+{int(ens[ens.model == view].lead_days.max())}); '
+                    f'{view_label} horizon: to {dm(ens_end)} (D+{lead_end}); '
                     f'the deterministic models reach {dm(det_end)}.',
                 )
             )

@@ -197,12 +197,12 @@ def test_trend_is_the_daily_csi_pooled_over_leads():
     assert len(t) == 3 and t.CSI.tolist() == pytest.approx([0.5] * 3)
 
 
-def test_summary_reports_all_five_models_in_the_same_tables_with_brier_for_ensembles(con):
+def test_summary_reports_all_six_models_in_the_same_tables_with_brier_for_probabilistic_ones(con):
     s = forecast_db.summary(con)
     assert set(s['by_lead']) == set(VS.MODELS)
     assert set(s['latest']['models']) == set(VS.MODELS)
     for m in VS.MODELS:
         x = s['by_lead'][m]['1']
         assert x['days'] == 1 and {'EDI', 'API'} <= set(x)
-        assert ('brier' in x) == (m in VS.ENSEMBLES)
+        assert ('brier' in x) == (m in VS.PROBABILISTIC)  # ensembles and the multi-model consensus
     assert s['by_lead']['GEFS']['1']['brier']['API']['n'] == 2
