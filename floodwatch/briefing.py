@@ -281,7 +281,8 @@ def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, 
     y = 0.885
     if accuracy:
         y = heading(y, accuracy['title'])
-        text(0.05, y, accuracy['line'], 8.2, 'bold', color=NAVY)
+        # one line across the column: smaller type only when models are still accumulating (longer labels)
+        text(0.05, y, accuracy['line'], min(8.2, 8.2 * 98 / len(accuracy['line'])), 'bold', color=NAVY)
         y = para(0.05, y - 0.016, accuracy['note'], 132, 6.9, color=MUTED, step=0.0112) - 0.006
 
     # bottom line: one card per corridor
