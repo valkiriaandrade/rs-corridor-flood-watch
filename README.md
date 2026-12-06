@@ -207,9 +207,11 @@ From top to bottom:
 
 - **Header badges:** model run times, last observed day and the rule in force (Watch / Warning thresholds and 3-day
   trigger).
-- **One filter bar:** flood-potential index (API first and default; EDI), weather model and day. The models are ECMWF,
-  GFS, Consensus (the lower level of the two), ECMWF ENS and GEFS, by name only (their accuracy is on the cards
-  below); the 2024–2026 heavy-rain hit rate is in the help tooltip. Each day is the 24 h window ending at 09:00 Brasília time (12 UTC).
+- **One filter bar:** flood-potential index (API first and default; EDI), weather model and day. The models are
+  Consensus (first and selected when the page opens, also in the PDF briefing; the lower level of ECMWF and GFS, with
+  its definition in a "?" tooltip, as on its card), ECMWF, GFS, ECMWF ENS and GEFS, in that order everywhere (cards,
+  tables, chart legend), by name only (their accuracy is on the cards below); `?cen=` opens another model; the
+  2024–2026 heavy-rain hit rate is in the help tooltip. Each day is the 24 h window ending at 09:00 Brasília time (12 UTC).
 - **Five accuracy cards** (the focus), under one line stating their window once ("Last 30 days · forecasts 1 to 3
   days ahead"): per model, the **overall hit rate** (CSI) named next to the number, with its formula as a "?" tooltip
   (hits ÷ (hits + false alarms + missed events)); **Detected** (of the observed events, how many were forecast) and
