@@ -5,6 +5,7 @@ import json
 import shutil
 import socket
 import sqlite3
+import textwrap
 from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
@@ -557,8 +558,9 @@ def test_dashboard_page_renders_without_errors(page, lang):
 
 @pytest.mark.parametrize('lang', ['pt', 'en'])
 def test_forecast_page_models_indices_and_windows(lang):
-    """API is the default index, under its full label; every offered model and both indices render; selector labels carry the 30-day
-    event hit rate or the 'accumulating' mark; the accuracy cards and the detail section are drawn."""
+    """API is the default index, under its full label; every offered model and both indices render; the selector shows
+    model names only; the accuracy cards (window stated once above them, overall hit rate, detected and false) and the
+    detail section are drawn."""
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_string('from floodwatch import page_forecast\npage_forecast.render()\n', default_timeout=300)
@@ -570,14 +572,38 @@ def test_forecast_page_models_indices_and_windows(lang):
         'Índice de potencial de inundação' if lang == 'pt' else 'Flood-potential index'
     )
     views = at.radio(key='_view')
-    assert views.value == 'ECMWF' and views.options[:3][0].startswith('ECMWF')
-    assert all(o.endswith('%') or o.endswith('⏳') for o in views.options)  # 30-day event hit rate, or accumulating
+    names = ['ECMWF', 'GFS', 'Consenso' if lang == 'pt' else 'Consensus', 'ECMWF ENS', 'GEFS']
+    assert views.value == 'ECMWF' and views.label == ('Modelo de previsão' if lang == 'pt' else 'Forecast model')
+    assert views.options == names[: len(views.options)]  # names only: the accuracy is on the cards
     text = ' '.join(m.value for m in at.markdown)
-    assert ('acerto em eventos · D+1–D+3 · 30 d' if lang == 'pt' else 'event hit rate · D+1–D+3 · 30 d') in text
+    window = (
+        'Últimos 30 dias · previsões para 1 a 3 dias à frente'
+        if lang == 'pt'
+        else 'Last 30 days · forecasts 1 to 3 days ahead'
+    )
+    assert text.count(window) == 1  # stated once, above the cards
+    assert 'D+1–D+3 · 30 d' not in text and 'acerto em eventos' not in text and 'event hit rate' not in text
     assert ('Acerto dos modelos em detalhe' if lang == 'pt' else 'Model accuracy in detail') in text
-    # cards: detection and false alarms under the CSI (same 30-day window)
-    assert ('detecção ' if lang == 'pt' else 'detection ') in text
-    assert ('alarmes falsos ' if lang == 'pt' else 'false alarms ') in text
+    # cards: the overall hit rate named next to it (with its formula as tooltip), detected and false on one line
+    csi = 'Acerto geral' if lang == 'pt' else 'Overall hit rate'
+    formula = (
+        'acertos ÷ (acertos + alarmes falsos + eventos perdidos)'
+        if lang == 'pt'
+        else 'hits ÷ (hits + false alarms + missed events)'
+    )
+    assert text.count(f'{csi} <span title="{formula}"') >= 2
+    assert ('>Detectou <b>' if lang == 'pt' else '>Detected <b>') in text
+    assert ('>Falsos <b>' if lang == 'pt' else '>False <b>') in text
+    assert (
+        'dos eventos observados, quantos foram previstos'
+        if lang == 'pt'
+        else 'of the observed events, how many were forecast'
+    ) in text
+    assert (
+        'dos alertas emitidos, quantos não se confirmaram'
+        if lang == 'pt'
+        else 'of the alerts issued, how many were not confirmed'
+    ) in text
     # official records: context line, registration lag, the rule with observed rain, the alarm caveat
     assert ('(início do arquivo de previsões)' if lang == 'pt' else '(start of the forecast archive)') in text
     assert ('dias depois do evento' if lang == 'pt' else 'days after the event') in text
@@ -587,8 +613,8 @@ def test_forecast_page_models_indices_and_windows(lang):
         ['Último dia verificado', 'Registros oficiais'] if lang == 'pt' else ['Last verified day', 'Official records']
     )
     assert ('Situação atual e histórico' if lang == 'pt' else 'Current status and historical record') in text
-    prefix = {'GFS': 'GFS ', 'consensus': 'Consens', 'ECMWF ENS': 'ECMWF ENS ', 'GEFS': 'GEFS '}
-    offered = [v for v, p in prefix.items() if any(o.startswith(p) for o in views.options)]
+    label = {'GFS': 'GFS', 'consensus': names[2], 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
+    offered = [v for v, n in label.items() if n in views.options]
     assert offered[:2] == ['GFS', 'consensus']  # the ensembles are offered when the run published their probabilities
     for v in offered:
         at.radio(key='_view').set_value(v).run()
@@ -598,3 +624,44 @@ def test_forecast_page_models_indices_and_windows(lang):
     for w in ('common', 'all'):
         at.radio(key='_accwin').set_value(w).run()
         assert not at.exception, (w, [e.value for e in at.exception])
+
+
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_briefing_and_how_we_calculate_use_the_card_wording(monkeypatch, lang):
+    """The PDF briefing block and 'How we calculate' name the scores as the cards do (overall hit rate, detected, false)
+    and state the window (last 30 days, forecasts 1 to 3 days ahead); the old names are gone."""
+    from floodwatch import page_forecast as PF, verification_summary as VS
+
+    monkeypatch.setattr(PF.T, 'tr', lambda pt, en: pt if lang == 'pt' else en)
+    daily = pd.read_csv(PF.FC / 'verification_daily.csv')
+    acc = VS.accuracy(daily, 'API', '30d')
+    brief = PF.briefing_accuracy(daily, 'API', acc)
+    notes = PF.accuracy_notes(acc, daily)
+    pt = lang == 'pt'
+    assert brief['title'].startswith(
+        'Como os modelos estão acertando agora · últimos 30 dias · previsões para 1 a 3 dias à frente'
+        if pt
+        else 'How the models are verifying now · last 30 days · forecasts 1 to 3 days ahead'
+    )
+    assert brief['line'].startswith('Acerto geral:' if pt else 'Overall hit rate:')
+    assert '%' in brief['line'] and '⏳' not in brief['line']
+    formula = (
+        'acertos ÷ (acertos + alarmes falsos + eventos perdidos)'
+        if pt
+        else 'hits ÷ (hits + false alarms + missed events)'
+    )
+    for words in (
+        ['Maior acerto geral:', 'detectou ', '% dos eventos, falsos ', '% dos alertas']
+        if pt
+        else ['Best overall hit rate:', 'detected ', '% of events, false ', '% of alerts']
+    ):
+        assert words in brief['note']
+    assert formula in brief['note'] and formula in notes
+    assert (
+        len(textwrap.wrap(brief['note'], 132)) <= 2
+    )  # the PDF has room for two lines under the scores (briefing.para)
+    assert ('<b>Detectou</b> = dos eventos observados' if pt else '<b>Detected</b> = of the observed events') in notes
+    assert ('<b>Falsos</b> = dos alertas emitidos' if pt else '<b>False</b> = of the alerts issued') in notes
+    assert ('previsões para 1 a 3 dias à frente' if pt else 'forecasts 1 to 3 days ahead') in notes
+    for old in ('acerto em eventos', 'event hit rate', 'detecção', 'alarm ratio', 'D+1–D+3 · 30 d'):
+        assert old not in (brief['title'] + brief['line'] + brief['note'] + notes).lower()

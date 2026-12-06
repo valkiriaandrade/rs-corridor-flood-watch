@@ -32,11 +32,11 @@ def model_hit_rate():
 VIEWS = {'ECMWF': 'ECMWF', 'GFS': 'GFS', 'consensus': 'Consensus', 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
 
 
-def view_options(acc30, has_ensemble):
-    """Scenario value -> label with the current 30-day event hit rate at D+1..D+3 ('ECMWF · 72% (30 d)').
-    The ensembles are offered only when this run published their probabilities."""
+def view_options(has_ensemble):
+    """Scenario value -> model name (the accuracy is on the cards below the selector). The ensembles are offered only
+    when this run published their probabilities."""
     views = [v for v in VIEWS if has_ensemble or VIEWS[v] not in VS.ENSEMBLES]
-    return {v: csi_label(VIEWS[v], acc30) for v in views}
+    return {v: model_name(VIEWS[v]) for v in views}
 
 
 def rule_skill(results, ix):
@@ -238,8 +238,27 @@ def accuracy_cached(key, ix, window):
     return None if daily is None else VS.accuracy(daily, ix, window)
 
 
+# One vocabulary for the cards, the selector help, 'How we calculate', the detail table and the PDF briefing (PT, EN).
+WINDOW_30D = ('Últimos 30 dias · previsões para 1 a 3 dias à frente', 'Last 30 days · forecasts 1 to 3 days ahead')
+CSI_NAME = ('Acerto geral', 'Overall hit rate')
+CSI_HELP = ('acertos ÷ (acertos + alarmes falsos + eventos perdidos)', 'hits ÷ (hits + false alarms + missed events)')
+POD_NAME = ('Detectou', 'Detected')
+POD_HELP = ('dos eventos observados, quantos foram previstos', 'of the observed events, how many were forecast')
+FAR_NAME = ('Falsos', 'False')
+FAR_HELP = ('dos alertas emitidos, quantos não se confirmaram', 'of the alerts issued, how many were not confirmed')
+
+
+def hint(text):
+    """Small circled '?' with `text` as its tooltip."""
+    return (
+        f'<span title="{text}" aria-label="{text}" style="display:inline-block;width:13px;height:13px;'
+        f'border:1px solid {T.C["muted"]};border-radius:50%;font-size:.6rem;line-height:12px;text-align:center;'
+        f'color:{T.C["muted"]};cursor:help;vertical-align:1px">?</span>'
+    )
+
+
 def csi_label(m, acc):
-    """'ECMWF 72%' (event hit rate, D+1..D+3, last 30 days) or 'GEFS ⏳' (still accumulating) for the model selector."""
+    """'ECMWF 72%' (overall hit rate, D+1..D+3, last 30 days) or 'GEFS ⏳' (still accumulating), for the PDF briefing."""
     x = (acc or {}).get('models', {}).get(m)
     if not x:
         return model_name(m)
@@ -260,10 +279,10 @@ def best_sentence(daily, ix, acc30):
         if b:
             x = common['models'][b]['pooled']
             return T.tr(
-                f'No período comum aos cinco modelos ({span}, {ndays} dias), o maior acerto em eventos de D+1 a D+3 '
-                f'({ix}) foi do <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} dias, {x["events"]} eventos).',
-                f'Over the period common to all five models ({span}, {ndays} days), the best event hit rate at D+1 to '
-                f'D+3 ({ix}) was <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} days, {x["events"]} events).',
+                f'No período comum aos cinco modelos ({span}, {ndays} dias), o maior acerto geral nas previsões para 1 '
+                f'a 3 dias à frente ({ix}) foi do <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} dias, {x["events"]} eventos).',
+                f'Over the period common to all five models ({span}, {ndays} days), the best overall hit rate for forecasts 1 '
+                f'to 3 days ahead ({ix}) was <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} days, {x["events"]} events).',
             )
     b = VS.best_model(acc30)
     lead = T.tr(
@@ -276,21 +295,21 @@ def best_sentence(daily, ix, acc30):
         return lead + T.tr('Nenhum modelo tem dias suficientes ainda.', 'No model has enough days yet.')
     x = acc30['models'][b]['pooled']
     return lead + T.tr(
-        f'Nos últimos 30 dias, entre os modelos com pelo menos {VS.MIN_DAYS} dias verificados, o maior acerto em '
-        f'eventos de D+1 a D+3 ({ix}) foi do <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} dias, '
+        f'Nos últimos 30 dias, entre os modelos com pelo menos {VS.MIN_DAYS} dias verificados, o maior acerto '
+        f'geral nas previsões para 1 a 3 dias à frente ({ix}) foi do <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} dias, '
         f'{x["events"]} eventos).',
-        f'Over the last 30 days, among the models with at least {VS.MIN_DAYS} verified days, the best event hit rate '
-        f'at D+1 to D+3 ({ix}) was <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} days, {x["events"]} events).',
+        f'Over the last 30 days, among the models with at least {VS.MIN_DAYS} verified days, the best overall hit rate '
+        f'for forecasts 1 to 3 days ahead ({ix}) was <b>{model_name(b)}</b>: {pct(x["CSI"])} ({x["days"]} days, {x["events"]} events).',
     )
 
 
 def accuracy_table(acc):
-    """One row per model and lead: CSI, detection, false alarm ratio, rain bias, mean rain error, n days and events."""
+    """One row per model and lead: overall hit rate (CSI), detected (POD), false (FAR), rain bias, mean rain error, n days and events."""
     tr = T.tr
     head = tr(
-        '<tr><th>Modelo</th><th>Antec.</th><th>Acerto em eventos</th><th>Detecção</th><th>Alarmes falsos</th>'
+        '<tr><th>Modelo</th><th>Antec.</th><th>Acerto geral</th><th>Detectou</th><th>Falsos</th>'
         '<th>Viés da chuva</th><th>Erro médio da chuva</th><th>Dias · eventos</th></tr>',
-        '<tr><th>Model</th><th>Lead</th><th>Event hit rate</th><th>Detection</th><th>False alarm ratio</th>'
+        '<tr><th>Model</th><th>Lead</th><th>Overall hit rate</th><th>Detected</th><th>False</th>'
         '<th>Rain bias</th><th>Mean rain error</th><th>Days · events</th></tr>',
     )
     body, small = '', False
@@ -316,7 +335,7 @@ def accuracy_table(acc):
 
 
 def trend_chart(daily, ix, window, provisional, highlight=None):
-    """Daily event hit rate per model (pooled D+1..D+3); the selected model in front, the others faded; provisional
+    """Daily overall hit rate per model (pooled D+1..D+3); the selected model in front, the others faded; provisional
     days shaded."""
     t = VS.trend(daily, ix, window).dropna(subset=['CSI'])
     if t.empty:
@@ -330,9 +349,7 @@ def trend_chart(daily, ix, window, provisional, highlight=None):
         .mark_line(point=True)
         .encode(
             x=alt.X('dia:T', title=None, axis=alt.Axis(format='%d/%m', labelColor=T.C['muted'])),
-            y=alt.Y(
-                'pct:Q', title=T.tr('Acerto em eventos (%)', 'Event hit rate (%)'), scale=alt.Scale(domain=[0, 100])
-            ),
+            y=alt.Y('pct:Q', title=T.tr('Acerto geral (%)', 'Overall hit rate (%)'), scale=alt.Scale(domain=[0, 100])),
             color=alt.Color(
                 'modelo:N',
                 scale=alt.Scale(domain=names, range=[MODEL_COLOR[m] for m in VS.MODELS]),
@@ -344,7 +361,7 @@ def trend_chart(daily, ix, window, provisional, highlight=None):
             tooltip=[
                 alt.Tooltip('modelo:N', title=T.tr('Modelo', 'Model')),
                 alt.Tooltip('dia:T', title=T.tr('Dia', 'Day'), format='%d/%m/%Y'),
-                alt.Tooltip('pct:Q', title=T.tr('Acerto em eventos (%)', 'Event hit rate (%)')),
+                alt.Tooltip('pct:Q', title=T.tr('Acerto geral (%)', 'Overall hit rate (%)')),
             ],
         )
     )
@@ -361,7 +378,7 @@ def trend_chart(daily, ix, window, provisional, highlight=None):
 
 
 def sparkline(values, color, width=120, height=26):
-    """Inline SVG line of the daily event hit rate (0-100 %); empty when there are fewer than two points."""
+    """Inline SVG line of the daily overall hit rate (0-100 %); empty when there are fewer than two points."""
     v = [x for x in values if x == x]
     if len(v) < 2:
         return ''
@@ -375,7 +392,9 @@ def sparkline(values, color, width=120, height=26):
 
 
 def accuracy_cards(daily, ix, acc30, selected):
-    """Five compact cards: event hit rate at D+1..D+3 over the last 30 days, verified days and events, daily trend."""
+    """Five compact cards under one line naming the window (last 30 days, D+1..D+3 pooled): the model, the overall hit
+    rate (CSI) next to its name, detected (POD) and false (FAR) on one line, the daily sparkline and the verified days
+    (* = small sample)."""
     tr = T.tr
     if daily is None or not acc30:
         st.info(
@@ -385,44 +404,53 @@ def accuracy_cards(daily, ix, acc30, selected):
             )
         )
         return
+    st.markdown(
+        f'<div class="note" style="font-size:.78rem;margin:0 0 4px 2px">{tr(*WINDOW_30D)}</div>',
+        unsafe_allow_html=True,
+    )
     trend = VS.trend(daily, ix, '30d')
     cols = st.columns(len(acc30['models']))
+    small_note = tr(
+        f'Amostra pequena (menos de {VS.SMALL_DAYS} dias): os números ainda oscilam',
+        f'Small sample (fewer than {VS.SMALL_DAYS} days): the numbers still move',
+    )
     for col, (m, x) in zip(cols, acc30['models'].items()):
         p = x['pooled']
         sel = VIEWS.get(selected) == m
         border = f'border:2px solid {MODEL_COLOR[m]};' if sel else ''
-        pod_far = ''  # same window and n as the CSI; nothing while accumulating
+        events = tr(
+            f'{p["days"]} dias verificados · {p["events"]} eventos', f'{p["days"]} verified days · {p["events"]} events'
+        )
         if p['status'] == 'accumulating' or p['CSI'] is None:
-            big = '⏳'
-            sub = tr(f'acumulando desde {dm(x["first"])}', f'accumulating since {dm(x["first"])}')
-            spark = ''
-        else:
-            small = p['status'] == 'small'
-            big = pct(p['CSI']) + (
-                f'<span title="{tr("Amostra pequena (menos de 30 dias)", "Small sample (fewer than 30 days)")}">*</span>'
-                if small
-                else ''
+            since = tr(f'acumulando desde {dm(x["first"])}', f'accumulating since {dm(x["first"])}')
+            score = (
+                f'<span style="font-size:1.25rem;font-weight:700">⏳</span>'
+                f'<span style="font-size:.74rem;color:{T.C["text"]}">{since}</span>'
             )
-            sub = tr('acerto em eventos', 'event hit rate')
-            pod_far = tr(
-                f'detecção {pct(p["POD"])} · alarmes falsos {pct(p["FAR"])}',
-                f'detection {pct(p["POD"])} · false alarms {pct(p["FAR"])}',
+            pod_far, spark, days = '', '', tr(f'{p["days"]} dias', f'{p["days"]} days')
+        else:
+            score = (
+                f'<span style="font-size:1.25rem;font-weight:700;color:{T.C["text"]}">{pct(p["CSI"])}</span>'
+                f'<span style="font-size:.74rem;color:{T.C["text"]}">{tr(*CSI_NAME)} {hint(tr(*CSI_HELP))}</span>'
+            )
+            pod_far = (
+                f'<div style="font-size:.74rem;line-height:1.3;color:{T.C["text"]}">'
+                f'<span title="{tr(*POD_HELP)}" style="cursor:help">{tr(*POD_NAME)} <b>{pct(p["POD"])}</b></span>'
+                f' · <span title="{tr(*FAR_HELP)}" style="cursor:help">{tr(*FAR_NAME)} <b>{pct(p["FAR"])}</b></span>'
+                f'</div>'
             )
             s = trend[trend.model == m].sort_values('date')
             spark = sparkline((s.CSI.fillna(float('nan'))).tolist(), MODEL_COLOR[m])
-        count = tr(f'{p["days"]} dias · {p["events"]} eventos', f'{p["days"]} days · {p["events"]} events')
+            days = tr(f'{p["days"]} dias', f'{p["days"]} days')
+            if p['status'] == 'small':
+                days += '*'
+                events += f'. * {small_note}.'
         col.markdown(
             f'<div class="card" style="padding:8px 10px;margin-bottom:6px;{border}">'
-            f'<div style="display:flex;justify-content:space-between;align-items:baseline">'
-            f'<span style="font-weight:600;color:{T.C["accent"]};font-size:.82rem">{model_name(m)}</span>'
-            f'<span style="font-size:1.25rem;font-weight:700;color:{T.C["text"]}">{big}</span></div>'
-            + (
-                f'<div style="font-size:.72rem;line-height:1.25;color:{T.C["text"]};text-align:right">{pod_far}</div>'
-                if pod_far
-                else ''
-            )
-            + f'<div class="note" style="font-size:.72rem;line-height:1.25">{sub} · D+1–D+3 · 30 d<br>{count}</div>'
-            f'{spark}</div>',
+            f'<div style="font-weight:600;color:{T.C["accent"]};font-size:.82rem">{model_name(m)}</div>'
+            f'<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">{score}</div>'
+            f'{pod_far}{spark}'
+            f'<div class="note" style="font-size:.68rem;line-height:1.2" title="{events}">{days}</div></div>',
             unsafe_allow_html=True,
         )
 
@@ -448,14 +476,20 @@ def accuracy_notes(acc, daily):
             f'MERGE rainfall, on the same days, with the latest forecast issued before each day.',
         ),
         tr(
-            'Evento = município-dia em atenção ou alerta com a chuva observada. <b>Acerto em eventos</b> (CSI) = '
-            'acertos ÷ (acertos + alarmes falsos + perdidos); <b>detecção</b> = eventos previstos ÷ eventos; '
-            '<b>alarmes falsos</b> = alarmes sem evento ÷ alarmes; <b>viés da chuva</b> = chuva prevista ÷ observada − 1; '
+            'Os cartões e o resumo em PDF usam os últimos 30 dias e as previsões para 1 a 3 dias à frente (D+1 a D+3 '
+            'juntos); a tabela completa separa cada antecedência.',
+            'The cards and the PDF briefing use the last 30 days and the forecasts 1 to 3 days ahead (D+1 to D+3 '
+            'pooled); the full table shows each lead separately.',
+        ),
+        tr(
+            f'Evento = município-dia em atenção ou alerta com a chuva observada. <b>{CSI_NAME[0]}</b> (CSI) = '
+            f'{CSI_HELP[0]}; <b>{POD_NAME[0]}</b> = {POD_HELP[0]} (eventos previstos ÷ eventos); '
+            f'<b>{FAR_NAME[0]}</b> = {FAR_HELP[0]} (alertas sem evento ÷ alertas); <b>viés da chuva</b> = chuva prevista ÷ observada − 1; '
             '<b>erro médio da chuva</b> = diferença absoluta média por município-dia; <b>Brier</b> (ensembles) = erro '
             'quadrático médio da probabilidade (0 = perfeito).',
-            'Event = municipality-day at Watch or Warning with observed rainfall. <b>Event hit rate</b> (CSI) = hits ÷ '
-            '(hits + false alarms + misses); <b>detection</b> = forecast events ÷ events; <b>false alarm ratio</b> = '
-            'alarms without an event ÷ alarms; <b>rain bias</b> = forecast ÷ observed rain − 1; <b>mean rain error</b> '
+            f'Event = municipality-day at Watch or Warning with observed rainfall. <b>{CSI_NAME[1]}</b> (CSI) = '
+            f'{CSI_HELP[1]}; <b>{POD_NAME[1]}</b> = {POD_HELP[1]} (forecast events ÷ events); '
+            f'<b>{FAR_NAME[1]}</b> = {FAR_HELP[1]} (alerts without an event ÷ alerts); <b>rain bias</b> = forecast ÷ observed rain − 1; <b>mean rain error</b> '
             '= mean absolute difference per municipality-day; <b>Brier</b> (ensembles) = mean squared error of the '
             'probability (0 = perfect).',
         ),
@@ -472,9 +506,9 @@ def accuracy_notes(acc, daily):
             f'(<a href="{PROTOCOL_97}" target="_blank">protocol §9.7</a>, after one year of archive).',
         ),
         tr(
-            f'* Amostra pequena (menos de {VS.SMALL_DAYS} dias): os números ainda oscilam. ⏳ = menos de {VS.MIN_DAYS} '
+            f'* ao lado dos dias = amostra pequena (menos de {VS.SMALL_DAYS} dias): os números ainda oscilam. ⏳ = menos de {VS.MIN_DAYS} '
             f'dias verificados: o modelo aparece como "acumulando" e fica fora da comparação.',
-            f'* Small sample (fewer than {VS.SMALL_DAYS} days): the numbers still move. ⏳ = fewer than {VS.MIN_DAYS} '
+            f'* next to the days = small sample (fewer than {VS.SMALL_DAYS} days): the numbers still move. ⏳ = fewer than {VS.MIN_DAYS} '
             f'verified days: the model shows as "accumulating" and is left out of the comparison.',
         ),
     ]
@@ -1125,42 +1159,52 @@ def timeline(ctab_by_model):
 
 
 def briefing_accuracy(daily, ix, acc30):
-    """Top block of the PDF briefing: the 30-day event hit rate of every model and the best-model sentence."""
+    """Top block of the PDF briefing: the 30-day overall hit rate of every model (wording of the cards) and the
+    best-model sentence with its detected and false shares."""
     if daily is None or not acc30:
         return None
     acc_word = ' · ' + T.tr('acumulando', 'accumulating')  # the PDF font has no hourglass glyph
-    line = '   ·   '.join(csi_label(m, acc30).replace(' ⏳', acc_word) for m in acc30['models'])
+    line = f'{T.tr(*CSI_NAME)}:  ' + '  ·  '.join(csi_label(m, acc30).replace(' ⏳', acc_word) for m in acc30['models'])
     common = VS.accuracy(daily, ix, 'common')
     ndays = max((x['pooled']['days'] for x in common['models'].values()), default=0)
     span = f'{dm(common["common_start"])}–{dm(common["end"])}, {ndays} ' + T.tr('dias', 'days')
     ready = common['models'] and all(x['pooled']['status'] != 'accumulating' for x in common['models'].values())
     b = VS.best_model(common if ready else acc30)
     x = (common if ready else acc30)['models'][b]['pooled'] if b else None
-    best = (
+    # at most two lines under the scores (the page has no room for a third): the best model, with detected and false
+    # worded so that they define themselves, where it was compared, and the formula of the overall hit rate
+    pod_far = (
         T.tr(
-            f'Maior acerto em eventos: {model_name(b)}, {pct(x["CSI"])} ({x["days"]} dias, {x["events"]} eventos). ',
-            f'Best event hit rate: {model_name(b)}, {pct(x["CSI"])} ({x["days"]} days, {x["events"]} events). ',
+            f'detectou {pct(x["POD"])} dos eventos, falsos {pct(x["FAR"])} dos alertas',
+            f'detected {pct(x["POD"])} of events, false {pct(x["FAR"])} of alerts',
         )
         if b
         else ''
     )
-    note = best + (
-        T.tr(
-            f'Comparação no período comum aos cinco modelos ({span}).',
-            f'Compared over the period common to all five models ({span}).',
+    if b and ready:
+        best = T.tr(
+            f'Maior acerto geral: {model_name(b)}, {pct(x["CSI"])} ({pod_far}; {x["events"]} eventos), no período comum aos cinco '
+            f'modelos ({span}). ',
+            f'Best overall hit rate: {model_name(b)}, {pct(x["CSI"])} ({pod_far}; {x["events"]} events), over the period common to all '
+            f'five models ({span}). ',
         )
-        if ready
-        else T.tr(
-            f'Período comum aos cinco modelos ({span}) ainda curto demais para compará-los lado a lado; '
-            f'acima, os modelos com pelo menos {VS.MIN_DAYS} dias nos últimos 30 dias.',
-            f'The period common to all five models ({span}) is still too short to compare them side by side; '
-            f'above, the models with at least {VS.MIN_DAYS} days in the last 30 days.',
+    else:
+        best = T.tr(
+            f'Período comum aos modelos ({span}) ainda curto; acima, modelos com ≥ {VS.MIN_DAYS} dias em 30. ',
+            f'Period common to all models ({span}) still short; above, models with ≥ {VS.MIN_DAYS} days in the last 30. ',
+        ) + (
+            T.tr(
+                f'Maior acerto geral: {model_name(b)}, {pct(x["CSI"])} ({pod_far}). ',
+                f'Best overall hit rate: {model_name(b)}, {pct(x["CSI"])} ({pod_far}). ',
+            )
+            if b
+            else ''
         )
-    )
+    note = best + T.tr(f'{CSI_NAME[0]} = {CSI_HELP[0]}.', f'{CSI_NAME[1]} = {CSI_HELP[1]}.')
     return {
         'title': T.tr(
-            f'Como os modelos estão acertando agora · acerto em eventos, D+1 a D+3, 30 dias (acompanhamento) · {ix}',
-            f'How the models are verifying now · event hit rate, D+1 to D+3, 30 days (monitoring) · {ix}',
+            f'Como os modelos estão acertando agora · {WINDOW_30D[0].lower()} · {ix}',
+            f'How the models are verifying now · {WINDOW_30D[1].lower()} · {ix}',
         ),
         'line': line,
         'note': note,
@@ -1240,11 +1284,11 @@ def render():
         unsafe_allow_html=True,
     )
 
-    # one filter bar (index · model with its 30-day hit rate · day), then the five accuracy cards, then the map
+    # one filter bar (index · model · day), then the five accuracy cards, then the map
     daily = load_daily(daily_key())
     acc30 = accuracy_cached(daily_key(), ix, '30d') if daily is not None else None
     ens = load_ensemble(str((FC / 'latest.json').stat().st_mtime))
-    VIEW = view_options(acc30, ens is not None)
+    VIEW = view_options(ens is not None)
     c0, c1, c2 = st.columns([1.2, 3.05, 1.7])
     cards = st.container()
     if '_view' not in st.session_state or st.session_state['_view'] not in VIEW:
@@ -1278,10 +1322,7 @@ def render():
         else ''
     )
     view = c1.radio(
-        T.tr(
-            'Modelo de previsão · acerto em eventos D+1–D+3, 30 dias',
-            'Forecast model · event hit rate D+1–D+3, 30 days',
-        ),
+        T.tr('Modelo de previsão', 'Forecast model'),
         list(VIEW),
         key='_view',
         format_func=VIEW.get,
@@ -1291,14 +1332,13 @@ def render():
             'grade de 0,25°. Consenso = menor nível entre os dois (só alerta se ambos indicarem). ECMWF ENS (51 membros) e '
             f'GEFS (31): ensembles na grade de 0,5°; nível = o mais alto atingido com probabilidade ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'A chuva é somada na janela de 12 a 12 UTC e agregada na bacia a montante de cada município. '
-            'O % é o acerto em eventos dos últimos 30 dias, D+1 a D+3; ⏳ = ainda acumulando dias (cartões abaixo).'
+            'O acerto de cada modelo (últimos 30 dias, previsões para 1 a 3 dias à frente) está nos cartões abaixo.'
             + hist,
             'ECMWF IFS (European centre) and NOAA GFS (USA): deterministic global models, 12 UTC run, via Open-Meteo, '
             '0.25° grid. Consensus = the lower level of the two (warns only if both agree). ECMWF ENS (51 members) and '
             f'GEFS (31): ensembles on the 0.5° grid; level = the highest level reached with probability ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'Rainfall is summed over the 12-12 UTC window and aggregated over each municipality’s upstream basin. '
-            'The % is the event hit rate over the last 30 days, D+1 to D+3; ⏳ = still accumulating days (cards below).'
-            + hist,
+            'Each model’s accuracy (last 30 days, forecasts 1 to 3 days ahead) is on the cards below.' + hist,
         ),
     )
     view_label = model_name(VIEWS[view])
