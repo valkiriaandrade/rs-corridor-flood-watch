@@ -3,8 +3,8 @@
 Criterion, stated before comparing; amended after the archived comparison and before any live run was compared
 (decision log 2026-12-01; thresholds unchanged): over leads 1-7, |relative bias of the
 member-mean basin rain| <= 5 % pooled over every comparison run, and, for P(Watch) and P(Warning) with each index,
-|P Open Data - P Open-Meteo| <= 0.05 on >= 95 % of municipality-day-leads pooled over the live runs (12 UTC of 1, 2 and
-3 Dec 2026); all five must pass, with every planned live run present, before the operational source is switched. The
+|P Open Data - P Open-Meteo| <= 0.05 on >= 95 % of municipality-day-leads pooled over the live runs (12 UTC of 1, 6 and
+7 Dec 2026; 2 and 3 Dec missed and replaced, decision log 2026-12-06); all five must pass, with every planned live run present, before the operational source is switched. The
 archived runs used preliminary MERGE since revised, so their P agreement is descriptive only.
 
 Comparison runs: the archived Open-Meteo ECMWF ENS 12 UTC runs (table `ensemble`; their probabilities as stored),
@@ -31,7 +31,7 @@ RESULTS = CACHE / 'comparisons'
 BIAS_MAX, P_TOL, AGREE_MIN = 0.05, 0.05, 0.95  # criterion, stated in the decision log before comparing
 PCOLS = ['p_watch', 'p_warning', 'p_watch_api', 'p_warning_api']
 LEADS = range(1, OD.HORIZON_DAYS + 1)
-LIVE_RUNS = ('2026120112', '2026120212', '2026120312')  # amendment: the P conditions are evaluated on these
+LIVE_RUNS = ('2026120112', '2026120612', '2026120712')  # the P conditions are evaluated on these (2026-12-06 row)
 
 
 def _save_members(path, members):
