@@ -140,6 +140,20 @@ published, used for that summary). A cloud run takes about 20 min in total.
   Rebuild from the run folders: `python -m floodwatch.forecast_db ingest-all` (the daily task prunes folders older
   than 30 days, so the SQLite file — not the folders — is the long-term archive; back it up before rebuilding). Load official records of a new Atlas
   release: `python -m floodwatch.forecast_db events <atlas.csv>`.
+- **Multi-model consensus vs the current Consensus** (comparison pre-registered in the decision log, 2026-12-06). Run it
+  by hand on the authoritative archive. It is not scheduled and switches nothing:
+
+  ```
+  git fetch origin main archive
+  git show origin/archive:forecasts.sqlite > forecasts-archive.sqlite
+  python -m floodwatch.multimodel_check --db forecasts-archive.sqlite
+  ```
+
+  It reads the merge time of the multi-model PR from `origin/main`; `--merged-at` overrides it. Until 30 live issue
+  days with all four systems exist, and final MERGE covers the last D+3, it only prints progress. Then it appends the
+  result (API, D+1–D+3: CSI and FAR of both models, the verdict, and official records as descriptive) as a row of the
+  decision log in `docs/protocol.md`, once; `--dry-run` prints it without writing. Commit that row in a PR. A switch of
+  the first/default model, if the criterion is met, is a separate PR after review.
 
 ## Reproducibility
 

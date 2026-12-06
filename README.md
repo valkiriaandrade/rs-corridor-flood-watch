@@ -225,7 +225,10 @@ From top to bottom:
   used is recorded and shown, "4 de 4 sistemas"); at least 3 are required, so it reaches D+7 like the ensembles.
   Derived from the archive from 25 Nov 2026 (no download of its own) and verified like the other models; with it
   selected, the map, timeline and alert feed show its level and P. The Consensus (ECMWF and GFS) is unchanged and stays
-  first and default.
+  first and default. Whether the multi-model consensus replaces it is decided by a comparison pre-registered in the
+  decision log (first 30 live issue days with all four systems after the merge, API, D+1–D+3: CSI not lower and false
+  alarm ratio at most 3 points higher), run by hand with `python -m floodwatch.multimodel_check` (runbook) and reviewed
+  before any switch.
 - **Current status and historical record**, right below the accuracy cards and above the map: one compact row of five
   equal-height cards that open on click (corridors at Warning and at Watch, affected municipalities, critical day,
   historical hit rate). The historical card's details start with the record with observed rainfall (S2iD 2013–2024

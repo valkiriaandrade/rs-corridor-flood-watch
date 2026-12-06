@@ -562,14 +562,18 @@ def accuracy_notes(acc, daily):
             f'com P ≥ {T.num(VS.ENSEMBLE_P, 1)}; chuva = média das quatro previsões. Sistema sem valor num '
             f'município-dia fica de fora (média dos disponíveis, número registrado); são exigidos pelo menos '
             f'{VS.MIN_SYSTEMS}, por isso ele vai só até o horizonte dos ensembles (D+7). Regra fixa, não ajustada '
-            f'(registro de decisões, 6/12/2026). O Consenso (ECMWF e GFS) continua igual.',
+            f'(registro de decisões, 6/12/2026). O Consenso (ECMWF e GFS) continua igual e continua o primeiro; uma '
+            f'comparação pré-registrada (30 dias de emissões após a entrada, API, D+1 a D+3) decide se o consenso '
+            f'multimodelo passa a ser o primeiro.',
             f'<b>Multi-model consensus</b> (since 25 Nov 2026, when both ensembles started): the four systems with '
             f'equal weight. For Watch and for Warning, ECMWF and GFS vote 1 if their level reaches it (0 otherwise) and '
             f'ECMWF ENS and GEFS vote their probability, for the same index; P = mean of the votes; level = the highest '
             f'with P ≥ {T.num(VS.ENSEMBLE_P, 1)}; rain = mean of the four forecasts. A system with no value for a '
             f'municipality-day is left out (mean of the available ones, their number recorded); at least '
             f"{VS.MIN_SYSTEMS} are required, so it reaches only the ensembles' horizon (D+7). Fixed rule, not tuned "
-            f'(decision log, 6 Dec 2026). The Consensus (ECMWF and GFS) is unchanged.',
+            f'(decision log, 6 Dec 2026). The Consensus (ECMWF and GFS) is unchanged and stays first; a pre-registered '
+            f'comparison (30 issue days after it goes live, API, D+1 to D+3) decides whether the multi-model consensus '
+            f'becomes the first.',
         ),
         tr(
             f'* ao lado dos dias = amostra pequena (menos de {VS.SMALL_DAYS} dias): os números ainda oscilam. ⏳ = menos de {VS.MIN_DAYS} '
