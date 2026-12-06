@@ -207,34 +207,42 @@ From top to bottom:
 
 - **Header badges:** model run times, last observed day and the rule in force (Watch / Warning thresholds and 3-day
   trigger).
-- **One filter bar:** flood-potential index (API first and default; EDI), weather model and day. The models are ECMWF,
-  GFS, Consensus (the lower level of the two), the multi-model consensus (below), ECMWF ENS and GEFS, each labelled with its event hit rate (CSI) at
-  D+1–D+3 over the last 30 days, e.g. "ECMWF 81%", or ⏳ while it has fewer than 10 verified days; the 2024–2026
-  heavy-rain hit rate is in the help tooltip. Each day is the 24 h window ending at 09:00 Brasília time (12 UTC).
-- **Six accuracy cards** (the focus): event hit rate at D+1–D+3 over the last 30 days for each model, with detection
-  and false alarms on one line (same window and n), verified days, events and a daily sparkline; * marks a small
-  sample (< 30 days), ⏳ "accumulating since <date>".
-- **Multi-model consensus** ("Consenso multimodelo"; decision log 2026-12-06, fixed rule, never tuned): the four
-  systems with equal weight. For Watch and for Warning, ECMWF and GFS vote 1 if their level reaches it, ECMWF ENS and
-  GEFS vote their probability (same index); P = mean of the votes; level = highest with P ≥ 0.5; rain = mean of the
-  four forecasts. A system with no value for a municipality-day is left out (the number used is recorded and shown,
-  "4 de 4 sistemas"); at least 3 are required, so it reaches D+7 like the ensembles. Derived from the archive from
-  25 Nov 2026 (no download of its own) and verified like the other models; with it selected, the map, timeline and
-  alert feed show its level and P. The Consensus (ECMWF and GFS) is unchanged.
+- **One filter bar:** flood-potential index (API first and default; EDI), weather model and day. The models are
+  Consensus (first and selected when the page opens, also in the PDF briefing; the lower level of ECMWF and GFS, with
+  its definition in a "?" tooltip, as on its card), ECMWF, GFS, ECMWF ENS, GEFS and the multi-model consensus (below;
+  its own "?" with the rule), in that order everywhere (cards, tables, chart legend), by name only (their accuracy is on the cards below); `?cen=` opens another model; the
+  2024–2026 heavy-rain hit rate is in the help tooltip. Each day is the 24 h window ending at 09:00 Brasília time (12 UTC).
+- **Six accuracy cards** (the focus), under one line stating their window once ("Last 30 days · forecasts 1 to 3
+  days ahead"): per model, the **overall hit rate** (CSI) named next to the number, with its formula as a "?" tooltip
+  (hits ÷ (hits + false alarms + missed events)); **Detected** (of the observed events, how many were forecast) and
+  **False** (of the alerts issued, how many were not confirmed) on one line; the daily sparkline and the verified days
+  in small text (events in the tooltip; "11 days*" marks a small sample, < 30 days; ⏳ "accumulating since <date>").
+  The PDF briefing and *How we calculate* use the same names.
+- **Multi-model consensus** ("Consenso multimodelo"; decision log 2026-12-06, fixed rule, never tuned): a separate
+  model, after GEFS. The four systems with equal weight: for Watch and for Warning, ECMWF and GFS vote 1 if their level
+  reaches it, ECMWF ENS and GEFS vote their probability (same index); P = mean of the votes; level = highest with
+  P ≥ 0.5; rain = mean of the four forecasts. A system with no value for a municipality-day is left out (the number
+  used is recorded and shown, "4 de 4 sistemas"); at least 3 are required, so it reaches D+7 like the ensembles.
+  Derived from the archive from 25 Nov 2026 (no download of its own) and verified like the other models; with it
+  selected, the map, timeline and alert feed show its level and P. The Consensus (ECMWF and GFS) is unchanged and stays
+  first and default.
+- **Current status and historical record**, right below the accuracy cards and above the map: one compact row of five
+  equal-height cards that open on click (corridors at Warning and at Watch, affected municipalities, critical day,
+  historical hit rate). The historical card's details start with the record with observed rainfall (S2iD 2013–2024
+  out of sample, 2025 test) and add the river floods; on narrow screens the row wraps to three, then two per line, so
+  the top of the map stays on the first screen (at 1920×1080, 437 of its 520 px).
 - **Map** (pydeck) with the municipality levels for the selected day, the three highways and public logistics
   references, next to the **status by corridor** cards (municipalities at Watch or Warning, recommended action). With
   an ensemble selected, the map, timeline and alert feed show the level reached with P ≥ 0.5 and its probability
   ("Watch 70%"), the municipality details show the member mean and 90th percentile of the rain, and a note says where
   the ensemble horizon (D+7) is shorter than the deterministic one.
-- **Current status and historical record:** KPI cards that open on click (corridors at Warning and at Watch, affected
-  municipalities, critical day, historical hit rate) and the record with observed rainfall (S2iD 2013–2024 out of
-  sample, 2025 test, river floods); then the **timeline** (corridor × day, ECMWF, GFS and the selected ensemble) and
-  the **alert feed**, with *How to read* and the executive briefing.
-- **Model accuracy in detail** (continuous monitoring): the daily event hit rate of the six models with the selected
+- **Timeline** (corridor × day, ECMWF, GFS and the selected ensemble) and the **alert feed**, with *How to read* and the
+  executive briefing.
+- **Model accuracy in detail** (continuous monitoring): the daily overall hit rate of the six models with the selected
   model highlighted, a window selector (last 30 days, the period common to all six models, each model's whole
   archive) and one sentence naming the best recent model (on the common period once every model has 10 days there).
   Collapsed below:
-  - *Full table:* CSI, detection, false alarm ratio, rain bias and mean rain error at D+1, D+2 and D+3 with verified
+  - *Full table:* overall hit rate (CSI), detected, false (false alarm ratio), rain bias and mean rain error at D+1, D+2 and D+3 with verified
     days and events; the ensemble Brier scores for P(Watch) and P(Warning); the 2024–2026 heavy-rain verification.
   - *How we calculate:* all six models are verified the same way (the forecast level vs the same rule on observed
     MERGE rainfall, on the same days, with the latest forecast issued before each day); the ensemble level is the

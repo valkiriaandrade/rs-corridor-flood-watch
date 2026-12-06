@@ -27,7 +27,9 @@ import pandas as pd
 
 ENSEMBLE_P = 0.5  # ensemble level = highest level reached by >= 50 % of the members (protocol §9.7; never tuned)
 MULTI = 'Multi-model'
-MODELS = ['ECMWF', 'GFS', 'Consensus', MULTI, 'ECMWF ENS', 'GEFS']
+# display order everywhere: Consensus first (and default); the multi-model consensus last, a separate option until the
+# pre-registered comparison (decision log 2026-12-06) is reviewed
+MODELS = ['Consensus', 'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS', MULTI]
 ENSEMBLES = ['ECMWF ENS', 'GEFS']
 PROBABILISTIC = [
     MULTI,
