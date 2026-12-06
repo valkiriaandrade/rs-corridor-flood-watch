@@ -216,15 +216,18 @@ From top to bottom:
   **False** (of the alerts issued, how many were not confirmed) on one line; the daily sparkline and the verified days
   in small text (events in the tooltip; "11 days*" marks a small sample, < 30 days; ⏳ "accumulating since <date>").
   The PDF briefing and *How we calculate* use the same names.
+- **Current status and historical record**, right below the accuracy cards and above the map: one compact row of five
+  equal-height cards that open on click (corridors at Warning and at Watch, affected municipalities, critical day,
+  historical hit rate). The historical card's details start with the record with observed rainfall (S2iD 2013–2024
+  out of sample, 2025 test) and add the river floods; on narrow screens the row wraps to three, then two per line, so
+  the top of the map stays on the first screen (at 1920×1080, 437 of its 520 px).
 - **Map** (pydeck) with the municipality levels for the selected day, the three highways and public logistics
   references, next to the **status by corridor** cards (municipalities at Watch or Warning, recommended action). With
   an ensemble selected, the map, timeline and alert feed show the level reached with P ≥ 0.5 and its probability
   ("Watch 70%"), the municipality details show the member mean and 90th percentile of the rain, and a note says where
   the ensemble horizon (D+7) is shorter than the deterministic one.
-- **Current status and historical record:** KPI cards that open on click (corridors at Warning and at Watch, affected
-  municipalities, critical day, historical hit rate) and the record with observed rainfall (S2iD 2013–2024 out of
-  sample, 2025 test, river floods); then the **timeline** (corridor × day, ECMWF, GFS and the selected ensemble) and
-  the **alert feed**, with *How to read* and the executive briefing.
+- **Timeline** (corridor × day, ECMWF, GFS and the selected ensemble) and the **alert feed**, with *How to read* and the
+  executive briefing.
 - **Model accuracy in detail** (continuous monitoring): the daily overall hit rate of the five models with the selected
   model highlighted, a window selector (last 30 days, the period common to all five models, each model's whole
   archive) and one sentence naming the best recent model (on the common period once every model has 10 days there).
