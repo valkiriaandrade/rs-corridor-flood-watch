@@ -192,6 +192,25 @@ First evaluation after one full year of archive; nothing is fitted before it.
 > agreement (97.7–98.4 %) is close to the others. One month of data; the grid is not the only difference between
 > ensemble and deterministic levels (member spread, the P ≥ 0.5 rule). `data/processed/study/grid_check.json`.
 
+> **ECMWF ENS source, 2026-12-07 (decision log 2026-12-01, amended 2026-12-01 and 2026-12-06; criterion stated before
+> comparing).** From the daily run after this change the ECMWF ENS is the issue day's 12 UTC run from ECMWF Open Data
+> (data.ecmwf.int, stream `enfo`, `tp`, steps 24–168 h fetched by byte ranges and cropped to Rio Grande do Sul), with
+> its **50 perturbed members** (Open Data has no control forecast). When Open Data has not published that run, or its
+> download fails, Open-Meteo's latest ECMWF ENS run is used with the control member dropped, so the ECMWF ENS has
+> 50 members from either source. GEFS (31 members) still comes from Open-Meteo. Rows archived before the switch keep
+> their 51 members and have no source (`ensemble.source` NULL = Open-Meteo); every new row stores `source`
+> (`ecmwf-opendata` or `open-meteo`) and `members`, and `latest.json` has `sources` and `members`. Leads 1–7 are kept.
+> **Result: all five conditions met.** Rain, pooled over the 8 comparison runs (archived 25–29 Nov, live 1, 6 and
+> 7 Dec 2026 12 UTC; 4,816 municipality-day-leads): relative bias of the member-mean basin rain −0.29 % (limit ±5 %;
+> by run −0.64 % to +0.08 %), mean absolute difference 0.08 mm, r = 0.9999. P, pooled over the three live runs
+> (1,806 municipality-day-leads), share within 0.05 (limit 95 %): P(Watch) EDI 99.8 %, P(Warning) EDI 100 %, P(Watch) API
+> 99.8 %, P(Warning) API 100 %; display level (P ≥ 0.5) the same on 99.7–100 %. Descriptive, archived runs (MERGE
+> revised since they were archived, see the 2026-12-01 amendment): P(Watch) EDI within 0.05 on 80–87 % per run,
+> P(Warning) EDI 99–100 %, P(Watch) API 93–100 %, P(Warning) API 92–100 %. Download per run: 150–175 MB of GRIB byte
+> ranges plus 15 MB of indexes, 155–196 s from the project PC. Publication of the 12 UTC run: Open Data 19:40 UTC
+> (4–7 Dec 2026; AWS mirror 19:44, 28 Nov–7 Dec), Open-Meteo 22:58 and 23:12 UTC (6 and 7 Dec); the daily workflow moved from 20:00 to 20:10 UTC.
+> `data/processed/study/ens_source_check.json`, `python -m floodwatch.ens_source_check evaluate`.
+
 ### 9.8 GloFAS benchmark
 GloFAS v4 reanalysis daily river discharge (Open-Meteo flood API). For each municipality, the GloFAS cell (0.05°)
 inside the municipality with the largest mean discharge 1999–2012 (its main river). Predictor: discharge ÷ the
@@ -285,6 +304,7 @@ For each index (`floodwatch/rules.py`):
 | 2026-12-01 | §9.7 ECMWF ENS source check, amendment of the criterion, made **after** seeing the archived comparison (25 Nov 12 UTC run) and before any live run is compared. Why: the archived Open-Meteo probabilities were computed with preliminary MERGE ("early") for the run's last observed days, since replaced by the final product (up to −21 mm per municipality-day; mean −5 mm on 23 Nov), so the recomputed Open Data probabilities differ from them through the antecedent index, not through the source. Archived comparison, 25 Nov: rain bias −0.3 % (correlation 0.9999, mean absolute difference 0.05 mm); P within 0.05 on 80 % (Watch, EDI), 99 % (Warning, EDI), 93 % (Watch, API) and 92 % (Warning, API) of municipality-day-leads overall, against 100 % for P(Watch, EDI) at lead 1 in the 11 municipalities whose observed rain did not change (87 % in the 75 where it changed). The preliminary MERGE files are not kept and Open-Meteo does not serve past ensemble runs, so the archived runs cannot be recomputed on the same observed series. **Amended:** the rain condition (|relative bias| ≤ 5 %) is evaluated pooled over every run (archived and live); the four P conditions (≥ 95 % of municipality-day-leads within 0.05) pooled over the live runs only (12 UTC runs of 1, 2 and 3 Dec 2026, both sources fetched for the same run and processed with the same observed series); all three live runs required. **Thresholds unchanged**; all five conditions must pass. The archived P agreement is kept in the output and the report as descriptive. | before live results |
 | 2026-12-06 | §9.7 ECMWF ENS source check, replacement of live runs, made before the replacement runs are compared. The 2 and 3 Dec 2026 12 UTC runs were not compared: no job was scheduled to fetch them while Open-Meteo served them, and Open-Meteo serves only its latest ensemble run, so a missed run cannot be fetched later (the 4 and 5 Dec runs were missed the same way). They are replaced by the next 12 UTC runs that can still be fetched live from both sources: **6 and 7 Dec 2026**. If one of these is missed as well, the next day's 12 UTC run replaces it, and that is logged here before it is compared. Live runs for the four P conditions: 1, 6 and 7 Dec 2026. The 1 Dec run had already been compared (each P condition at 100 % on that run alone) and stays in; it was the only live result seen. **Thresholds and conditions unchanged**; all five must pass, with all three live runs present. | before the replacement runs are compared |
 
+| 2026-12-07 | §9.7 ECMWF ENS source check, result (criterion of 2026-12-01 as amended on 2026-12-01 and 2026-12-06, thresholds unchanged). Live runs 1, 6 and 7 Dec 2026 12 UTC all present. Rain, all 8 runs: relative bias −0.29 % (≤ 5 %). P within 0.05, the 3 live runs: P(Watch) EDI 99.8 %, P(Warning) EDI 100 %, P(Watch) API 99.8 %, P(Warning) API 100 % (≥ 95 %). **All five conditions met: the ECMWF ENS source is switched to ECMWF Open Data** (50 perturbed members; fallback Open-Meteo without the control member; source and member count stored per row and in `latest.json`; §9.7 note). The daily workflow moves from 20:00 to 20:10 UTC, 30 min after Open Data publishes the 12 UTC ENS (19:40 UTC, measured 4–7 Dec), the latest of the four inputs. The member count changes from 51 to 50 in the archive from the switch on; the registered one-year evaluation (§9.7) uses the archive as stored. | result |
 ## 12. Known limitations
 
 - An S2iD record depends on the municipality requesting it, often to obtain federal funds: no record does not prove

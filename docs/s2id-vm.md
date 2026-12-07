@@ -8,7 +8,7 @@ S2iD (`s2id.mi.gov.br`) answers only IP addresses located in Brazil. GitHub's ru
 forecast workflow. A small VM in a Brazilian cloud region does only that export:
 
 ```
-VM in São Paulo (cron 06:00 and 18:00 UTC)                GitHub Actions (daily forecast, 20:00 UTC)
+VM in São Paulo (cron 06:00 and 18:00 UTC)                GitHub Actions (daily forecast, 20:10 UTC)
   scripts/s2id_vm/export.sh                                 restores the CSV from branch `s2id`
   python -m floodwatch.official_records export-s2id   ->    FLOODWATCH_S2ID=file: loads it if it is < 36 h old
   force-push CSV + provenance to branch `s2id`              (older: "S2iD export failed: ... h old" in the log)
