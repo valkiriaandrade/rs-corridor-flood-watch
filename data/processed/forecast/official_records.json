@@ -1,10 +1,10 @@
 {
- "export_date": "2026-12-03",
+ "export_date": "2026-12-06",
  "archive_start": "2026-11-04",
- "lag_days_median": 1.5,
- "recent_from": "2026-12-01",
+ "lag_days_median": 2.0,
+ "recent_from": "2026-12-04",
  "since_archive": {
-  "rs": 19,
+  "rs": 26,
   "corridor": 1
  },
  "statewide": [
@@ -17,17 +17,6 @@
    "cobrade": "12100",
    "cobrade_label": "12100 - Inundações",
    "lag_days": 2,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4305603-13214-20261124",
-   "municipio": "Colorado",
-   "codarea": "4305603",
-   "date": "2026-11-24",
-   "registered": "2026-11-25",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
    "in_corridor": false
   },
   {
@@ -61,17 +50,6 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 6,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4312203-13214-20261124",
-   "municipio": "Maximiliano de Almeida",
-   "codarea": "4312203",
-   "date": "2026-11-24",
-   "registered": "2026-12-01",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 7,
    "in_corridor": false
   },
   {
@@ -141,6 +119,50 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4314779-13214-20261106",
+   "municipio": "Pontão",
+   "codarea": "4314779",
+   "date": "2026-11-06",
+   "registered": "2026-11-16",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 10,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4301800-13214-20261104",
+   "municipio": "Barracão",
+   "codarea": "4301800",
+   "date": "2026-11-04",
+   "registered": "2026-11-06",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4303202-13214-20261104",
+   "municipio": "Cacique Doble",
+   "codarea": "4303202",
+   "date": "2026-11-04",
+   "registered": "2026-11-05",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4305132-13214-20261104",
+   "municipio": "Cerro Branco",
+   "codarea": "4305132",
+   "date": "2026-11-04",
+   "registered": "2026-11-06",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4305371-12200-20261104",
    "municipio": "Charrua",
    "codarea": "4305371",
@@ -196,6 +218,28 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4312203-12200-20261104",
+   "municipio": "Maximiliano de Almeida",
+   "codarea": "4312203",
+   "date": "2026-11-04",
+   "registered": "2026-11-11",
+   "cobrade": "12200",
+   "cobrade_label": "12200 - Enxurradas",
+   "lag_days": 7,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4313607-12200-20261104",
+   "municipio": "Paim Filho",
+   "codarea": "4313607",
+   "date": "2026-11-04",
+   "registered": "2026-11-04",
+   "cobrade": "12200",
+   "cobrade_label": "12200 - Enxurradas",
+   "lag_days": 0,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4317756-13214-20261104",
    "municipio": "Santo Antônio do Planalto",
    "codarea": "4317756",
@@ -215,6 +259,39 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 5,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4318606-13214-20261104",
+   "municipio": "São José do Ouro",
+   "codarea": "4318606",
+   "date": "2026-11-04",
+   "registered": "2026-11-10",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 6,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4318424-13214-20261104",
+   "municipio": "São João da Urtiga",
+   "codarea": "4318424",
+   "date": "2026-11-04",
+   "registered": "2026-11-05",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4300059-13214-20261104",
+   "municipio": "Água Santa",
+   "codarea": "4300059",
+   "date": "2026-11-04",
+   "registered": "2026-11-05",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
    "in_corridor": false
   },
   {
@@ -293,28 +370,6 @@
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 6,
    "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4316402-12100-20261005",
-   "municipio": "Rosário do Sul",
-   "codarea": "4316402",
-   "date": "2026-10-05",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 2,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4316402-13214-20261005",
-   "municipio": "Rosário do Sul",
-   "codarea": "4316402",
-   "date": "2026-10-05",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
-   "in_corridor": true
   }
  ],
  "corridor": [
@@ -335,6 +390,12 @@
     "API": 1
    },
    "forecast": {
+    "Consensus": {
+     "1": {
+      "EDI": 1,
+      "API": null
+     }
+    },
     "ECMWF": {
      "1": {
       "EDI": 1,
@@ -342,12 +403,6 @@
      }
     },
     "GFS": {
-     "1": {
-      "EDI": 1,
-      "API": null
-     }
-    },
-    "Consensus": {
      "1": {
       "EDI": 1,
       "API": null
@@ -355,15 +410,15 @@
     }
    },
    "outcome": {
+    "Consensus": {
+     "EDI": "hit",
+     "API": null
+    },
     "ECMWF": {
      "EDI": "hit",
      "API": null
     },
     "GFS": {
-     "EDI": "hit",
-     "API": null
-    },
-    "Consensus": {
      "EDI": "hit",
      "API": null
     }
@@ -406,71 +461,43 @@
    },
    "forecast": {},
    "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4316402-12100-20261005",
-   "codarea": "4316402",
-   "nome": "Rosário do Sul",
-   "corridors": "290",
-   "date": "2026-10-05",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.4,
-    "P3": 25.6,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4316402-13214-20261005",
-   "codarea": "4316402",
-   "nome": "Rosário do Sul",
-   "corridors": "290",
-   "date": "2026-10-05",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.4,
-    "P3": 25.6,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 5,
-   "at_watch": 5
+   "records": 3,
+   "at_watch": 3
   },
   "API": {
-   "records": 5,
-   "at_watch": 5
+   "records": 3,
+   "at_watch": 3
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-04",
-  "to": "2026-12-05",
+  "from": "2026-10-07",
+  "to": "2026-12-06",
   "EDI": {
-   "municipality_days": 5418,
-   "at_watch": 1488,
-   "share": 0.27464008859357697
+   "municipality_days": 5246,
+   "at_watch": 1364,
+   "share": 0.26000762485703394
   },
   "API": {
-   "municipality_days": 5418,
-   "at_watch": 1422,
-   "share": 0.26245847176079734
+   "municipality_days": 5246,
+   "at_watch": 1234,
+   "share": 0.23522683949675943
   }
  },
  "forecast_outcome": {
+  "Consensus": {
+   "EDI": {
+    "records": 1,
+    "hits": 1
+   },
+   "API": {
+    "records": 0,
+    "hits": 0
+   }
+  },
   "ECMWF": {
    "EDI": {
     "records": 1,
@@ -482,16 +509,6 @@
    }
   },
   "GFS": {
-   "EDI": {
-    "records": 1,
-    "hits": 1
-   },
-   "API": {
-    "records": 0,
-    "hits": 0
-   }
-  },
-  "Consensus": {
    "EDI": {
     "records": 1,
     "hits": 1
@@ -525,68 +542,68 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 622,
-    "without_record": 620,
-    "share": 0.9967845659163987
+    "alarms": 681,
+    "without_record": 679,
+    "share": 0.9970631424375918
    },
    "API": {
-    "alarms": 565,
-    "without_record": 564,
-    "share": 0.9982300884955753
+    "alarms": 587,
+    "without_record": 586,
+    "share": 0.9982964224872232
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 659,
-    "without_record": 657,
-    "share": 0.9969650986342944
+    "alarms": 718,
+    "without_record": 716,
+    "share": 0.9972144846796658
    },
    "API": {
-    "alarms": 605,
-    "without_record": 604,
-    "share": 0.9983471074380166
+    "alarms": 627,
+    "without_record": 626,
+    "share": 0.9984051036682615
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 238,
-    "without_record": 238,
+    "alarms": 297,
+    "without_record": 297,
     "share": 1.0
    },
    "API": {
-    "alarms": 251,
-    "without_record": 251,
+    "alarms": 273,
+    "without_record": 273,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 230,
-    "without_record": 230,
+    "alarms": 289,
+    "without_record": 289,
     "share": 1.0
    },
    "API": {
-    "alarms": 262,
-    "without_record": 262,
+    "alarms": 284,
+    "without_record": 284,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 643,
-    "without_record": 641,
-    "share": 0.9968895800933126
+    "alarms": 702,
+    "without_record": 700,
+    "share": 0.9971509971509972
    },
    "API": {
-    "alarms": 581,
-    "without_record": 580,
-    "share": 0.9982788296041308
+    "alarms": 603,
+    "without_record": 602,
+    "share": 0.9983416252072969
    }
   }
  },
  "registration_period": [
-  "2026-10-04",
-  "2026-12-03"
+  "2026-10-07",
+  "2026-12-06"
  ],
- "downloaded_utc": "2026-12-03T15:00:40.876554+00:00"
+ "downloaded_utc": "2026-12-06T13:57:17.640344+00:00"
 }
