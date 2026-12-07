@@ -133,12 +133,20 @@ def write_latest(run_dir, check):
 
 
 def publish_inits(run_dir, ensembles):
-    """After the ensembles are archived: latest.json with the initialisations of all four models; a warning when an
-    ensemble comes from another day (a deterministic mix was already reported by run())."""
+    """After the ensembles are archived: latest.json with the initialisations of all four models, the source of each
+    and the ensembles' member counts; a warning when an ensemble comes from another day (a deterministic mix was
+    already reported by run()). ensembles = ensemble.archive(): {model: {'init', 'source', 'members'}} (or, as
+    before the source switch, {model: init})."""
     meta = json.loads((run_dir / 'metadata.json').read_text(encoding='utf-8'))
-    check = init_check(meta['runs'], ensembles)
+    info = {m: e if isinstance(e, dict) else {'init': e} for m, e in (ensembles or {}).items()}
+    check = init_check(meta['runs'], {m: e.get('init') for m, e in info.items()})
     if any(m not in MODELS for m in check['off_day']):
         report_mixed(check)
+    check['sources'] = {
+        **{m: 'open-meteo' for m in meta['runs']},
+        **{m: e['source'] for m, e in info.items() if 'source' in e},
+    }
+    check['members'] = {m: e['members'] for m, e in info.items() if 'members' in e}
     write_latest(run_dir, check)
     return check
 

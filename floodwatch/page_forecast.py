@@ -460,12 +460,14 @@ def accuracy_notes(acc, daily):
             'probability (0 = perfect).',
         ),
         tr(
-            f'Ensembles (ECMWF ENS, 51 membros; GEFS, 31): nível = o mais alto atingido por pelo menos metade dos '
+            f'Ensembles (ECMWF ENS, 50 membros, do ECMWF Open Data; 51 via Open-Meteo antes da troca de fonte; '
+            f'GEFS, 31): nível = o mais alto atingido por pelo menos metade dos '
             f'membros (P ≥ {T.num(VS.ENSEMBLE_P, 1)}, regra fixa, não ajustada); chuva = média dos membros. Rodam na '
             f'grade de 0,5°; ECMWF e GFS, na de 0,25°. Consenso = menor nível entre ECMWF e GFS; chuva = média dos dois. '
             f'Isto é acompanhamento, não a avaliação registrada dos ensembles '
             f'(<a href="{PROTOCOL_97}" target="_blank">protocolo §9.7</a>, após um ano de arquivo).',
-            f'Ensembles (ECMWF ENS, 51 members; GEFS, 31): level = the highest level reached by at least half of the '
+            f'Ensembles (ECMWF ENS, 50 members, from ECMWF Open Data; 51 via Open-Meteo before the source switch; '
+            f'GEFS, 31): level = the highest level reached by at least half of the '
             f'members (P ≥ {T.num(VS.ENSEMBLE_P, 1)}, a fixed rule, not tuned); rain = member mean. They run on the '
             f'0.5° grid; ECMWF and GFS on 0.25°. Consensus = the lower level of ECMWF and GFS; rain = their mean. This '
             f'is monitoring, not the registered ensemble evaluation '
@@ -1288,14 +1290,14 @@ def render():
         horizontal=True,
         help=T.tr(
             'ECMWF IFS (centro europeu) e NOAA GFS (EUA): modelos globais determinísticos, rodada das 12 UTC, via Open-Meteo, '
-            'grade de 0,25°. Consenso = menor nível entre os dois (só alerta se ambos indicarem). ECMWF ENS (51 membros) e '
-            f'GEFS (31): ensembles na grade de 0,5°; nível = o mais alto atingido com probabilidade ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
+            'grade de 0,25°. Consenso = menor nível entre os dois (só alerta se ambos indicarem). ECMWF ENS (50 membros, ECMWF Open Data) e '
+            f'GEFS (31, Open-Meteo): ensembles na grade de 0,5°; nível = o mais alto atingido com probabilidade ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'A chuva é somada na janela de 12 a 12 UTC e agregada na bacia a montante de cada município. '
             'O % é o acerto em eventos dos últimos 30 dias, D+1 a D+3; ⏳ = ainda acumulando dias (cartões abaixo).'
             + hist,
             'ECMWF IFS (European centre) and NOAA GFS (USA): deterministic global models, 12 UTC run, via Open-Meteo, '
-            '0.25° grid. Consensus = the lower level of the two (warns only if both agree). ECMWF ENS (51 members) and '
-            f'GEFS (31): ensembles on the 0.5° grid; level = the highest level reached with probability ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
+            '0.25° grid. Consensus = the lower level of the two (warns only if both agree). ECMWF ENS (50 members, ECMWF Open Data) and '
+            f'GEFS (31, Open-Meteo): ensembles on the 0.5° grid; level = the highest level reached with probability ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'Rainfall is summed over the 12-12 UTC window and aggregated over each municipality’s upstream basin. '
             'The % is the event hit rate over the last 30 days, D+1 to D+3; ⏳ = still accumulating days (cards below).'
             + hist,
