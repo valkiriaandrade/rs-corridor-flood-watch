@@ -63,6 +63,17 @@ details.more .hint {{ display:inline-block; margin-top:6px; font-size:.72rem; fo
 details.more .hint::after {{ content:' ▾'; }}
 details.more[open] .hint::after {{ content:' ▴'; }}
 details.more[open] .hint {{ color:{C['muted']}; }}
+/* compact KPI row (current status, above the map): one row of five on desktop, equal heights, 3 then 2 per row on
+   narrower screens; label on one line and subtitle on at most two (full text in the tooltip and in "view details") */
+.kpis.compact {{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-bottom:10px; }}
+.kpis.compact .kpi {{ padding:7px 11px; }}
+.kpis.compact .kpi > summary, .kpis.compact div.kpi {{ display:flex; flex-direction:column; min-height:93px; }}
+.kpis.compact .kpi .k {{ font-size:.66rem; letter-spacing:.4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+.kpis.compact .kpi .v {{ font-size:1.3rem; margin-top:1px; }}
+.kpis.compact .kpi .s {{ font-size:.72rem; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }}
+.kpis.compact details.more .hint {{ margin-top:auto; padding-top:3px; }}
+@media (max-width: 1100px) {{ .kpis.compact {{ grid-template-columns:repeat(3,minmax(0,1fr)); }} }}
+@media (max-width: 700px) {{ .kpis.compact {{ grid-template-columns:repeat(2,minmax(0,1fr)); }} }}
 details.more .d {{ border-top:1px solid {C['border']}; margin-top:8px; padding-top:8px; font-size:.8rem; color:{C['text']}; }}
 details.more .d p {{ margin:0 0 6px 0; font-size:.8rem !important; line-height:1.45; color:{C['muted']}; }}
 details.more .d p b {{ color:{C['text']}; }}
@@ -183,12 +194,16 @@ def num(x, digits=1, sign=False):
     return s.replace(',', '§').replace('.', ',').replace('§', '.')
 
 
-def kpis(items):
-    """items: list of (label, value, sub) or (label, value, sub, detail_html); with detail the card opens on click."""
+def kpis(items, compact=False):
+    """items: list of (label, value, sub) or (label, value, sub, detail_html); with detail the card opens on click.
+    compact: one row of equal-height cards (label on one line, subtitle on two; full text as tooltip)."""
     cells = ''
     for it in items:
         k, v, s = it[:3]
-        body = f'<div class="k">{esc(k)}</div><div class="v">{v}</div><div class="s">{esc(s)}</div>'
+        body = (
+            f'<div class="k" title="{esc(k)}">{esc(k)}</div><div class="v">{v}</div>'
+            f'<div class="s" title="{esc(s)}">{esc(s)}</div>'
+        )
         if len(it) > 3 and it[3]:
             cells += (
                 f'<details class="kpi more"><summary>{body}<span class="hint">{tr("ver detalhes", "view details")}</span></summary>'
@@ -196,7 +211,7 @@ def kpis(items):
             )
         else:
             cells += f'<div class="kpi">{body}</div>'
-    st.markdown(f'<div class="kpis">{cells}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="kpis{" compact" if compact else ""}">{cells}</div>', unsafe_allow_html=True)
 
 
 def detail_rows(pairs):

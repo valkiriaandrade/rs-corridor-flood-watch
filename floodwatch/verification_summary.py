@@ -24,7 +24,7 @@ import json
 import pandas as pd
 
 ENSEMBLE_P = 0.5  # ensemble level = highest level reached by >= 50 % of the members (protocol §9.7; never tuned)
-MODELS = ['ECMWF', 'GFS', 'Consensus', 'ECMWF ENS', 'GEFS']
+MODELS = ['Consensus', 'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS']  # display order everywhere: Consensus first
 ENSEMBLES = ['ECMWF ENS', 'GEFS']
 LEADS = (1, 2, 3)
 WINDOW_DAYS = 30

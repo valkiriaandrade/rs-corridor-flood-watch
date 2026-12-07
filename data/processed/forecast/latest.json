@@ -1,1 +1,12 @@
-{"run": "data/processed/forecast/runs/20261201T091233Z"}
+{
+ "run": "data/processed/forecast/runs/20261207T014129Z",
+ "issue_date": "2026-12-06",
+ "mixed_init": false,
+ "off_day": [],
+ "inits": {
+  "ECMWF": "2026-12-06T12:00:00+00:00",
+  "GFS": "2026-12-06T12:00:00+00:00",
+  "ECMWF ENS": "2026-12-06T12:00:00+00:00",
+  "GEFS": "2026-12-06T18:00:00+00:00"
+ }
+}

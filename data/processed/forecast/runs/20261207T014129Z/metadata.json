@@ -1,14 +1,14 @@
 {
- "created_utc": "20261201T091233Z",
+ "created_utc": "20261207T014129Z",
  "runs": {
-  "ECMWF": "2026-11-30T12:00:00+00:00",
-  "GFS": "2026-11-30T12:00:00+00:00"
+  "ECMWF": "2026-12-06T12:00:00+00:00",
+  "GFS": "2026-12-06T12:00:00+00:00"
  },
- "observed_cutoff": "2026-11-30",
+ "observed_cutoff": "2026-12-06",
  "rainfall": "upstream-basin mean (ANA ottobacias); forecast on a 0.25-degree grid of 632 points",
  "antecedent_product_last_30d": {
-  "late": 29,
-  "early": 1
+  "late": 28,
+  "early": 2
  },
  "rules": {
   "EDI": {
@@ -27,5 +27,8 @@
  "api_k": 0.9,
  "units": 86,
  "backfill": false,
+ "issue_date": "2026-12-06",
+ "mixed_init": false,
+ "off_day": [],
  "note": "Regras validadas com chuva observada (MERGE V07B final, 2013-2024); na previs\u00e3o herdam o erro do modelo."
 }
