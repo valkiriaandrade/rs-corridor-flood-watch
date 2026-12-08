@@ -33,6 +33,7 @@ MIGRATIONS = {
     'runs': ['thr_api_attention REAL', 'thr_api_alert REAL', 'trigger_p3_edi REAL', 'trigger_p3_api REAL'],
     'municipal': ['API REAL', 'level_api INTEGER', 'rain_mm REAL'],
     'corridor': ['level_api INTEGER', 'n_att_api INTEGER', 'n_alert_api INTEGER'],
+    'ensemble': ['source TEXT'],  # rows before the ECMWF Open Data switch: NULL (all Open-Meteo)
 }
 
 

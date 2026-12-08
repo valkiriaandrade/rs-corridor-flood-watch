@@ -9,7 +9,7 @@ against gauged river floods, then applied every day to ECMWF and GFS forecasts.*
 
 ### ▶ Interactive dashboard: **[rs-corridor-flood-watch.streamlit.app](https://rs-corridor-flood-watch.streamlit.app/)**
 
-Updated every day at about 17:00 Brasília time. Portuguese by default, English at
+Updated every day at about 17:10 Brasília time. Portuguese by default, English at
 [?lang=en](https://rs-corridor-flood-watch.streamlit.app/?lang=en).
 
 [![Corridor forecast page](docs/img/forecast.png)](https://rs-corridor-flood-watch.streamlit.app/)
@@ -193,7 +193,7 @@ GloFAS v4.0 reanalysis daily river discharge 1999–2025 (Copernicus EWDS), at e
 
 | § | Question | Status |
 |---|---|---|
-| 9.7 | **Ensemble probabilities:** are P(Watch) and P(Warning) from ECMWF ENS (51 members) and GEFS (31) reliable? | archived every day since 2026-11-25 (no back-fill: Open-Meteo serves no past ensemble runs); monitored on the dashboard; evaluated after one year |
+| 9.7 | **Ensemble probabilities:** are P(Watch) and P(Warning) from ECMWF ENS (50 members from ECMWF Open Data since 2026-12-07; 51 from Open-Meteo before) and GEFS (31) reliable? | archived every day since 2026-11-25 (no back-fill: Open-Meteo serves no past ensemble runs); monitored on the dashboard; evaluated after one year |
 
 ---
 
@@ -301,7 +301,7 @@ The full, consolidated protocol with the decision log is in [docs/protocol.md](d
 | River stages | ANA HidroWeb | Independent validation and river-state predictor |
 | Roads, municipalities | DNIT SNV 2024, IBGE | Corridor municipalities (≥ 0.5 km of road) |
 | Forecast | ECMWF IFS and NOAA GFS 12 UTC deterministic runs via Open-Meteo (CC BY 4.0); 06/00 UTC run if 12 UTC is missing | Daily forecast |
-| Ensemble forecast | ECMWF ENS (51 members) and NOAA GEFS (31) via Open-Meteo | Archived probabilities (§9.7) |
+| Ensemble forecast | ECMWF ENS (50 members) from ECMWF Open Data (Open-Meteo as fallback; 51 members from Open-Meteo before 2026-12-07) and NOAA GEFS (31) via Open-Meteo | Archived probabilities (§9.7) |
 | Recent flood reports | S2iD "Danos informados" report (exported weekly from Brazil) | Forecast verification |
 | Road accidents | PRF open data, accidents with water on the road 2021–2025 | Independent check (§9.9) |
 | Satellite flood maps | Copernicus EMS rapid mapping EMSR720 | Independent check (§9.9) |
@@ -380,7 +380,8 @@ flowchart LR
     S2ID[S2iD records<br/>Atlas Digital]
     BHO[ANA BHO basins]
     HW[ANA HidroWeb stages]
-    OM[Open-Meteo<br/>ECMWF / GFS + ensembles]
+    OM[Open-Meteo<br/>ECMWF / GFS + GEFS]
+    EOD[ECMWF Open Data<br/>ECMWF ENS]
     S2PC[S2iD export<br/>PC in Brazil, branch s2id]
     COP[Copernicus CDS / EWDS<br/>ERA5-Land, GloFAS]
   end
@@ -415,6 +416,7 @@ flowchart LR
   OM --> FC
   OM --> SKILL
   OM --> ENS
+  EOD --> ENS
   OM --> SUP
   S2PC --> OR
   COP --> SUP
@@ -520,7 +522,7 @@ streamlit run app.py                                # uses the bundled processed
   updates MERGE for the last 14 days, fetches the latest ECMWF/GFS runs and applies the frozen rules.
 - **Rebuild everything from raw data:** 18 steps, listed in [docs/runbook.md](docs/runbook.md).
 - **Daily operation:** the GitHub Actions workflow `.github/workflows/daily-forecast.yml` runs the forecast every day
-  (scheduled for 17:00 Brasília; GitHub often starts it hours later) and pushes the new run to `main`. The verification
+  (scheduled for 17:10 Brasília, 30 min after the last input is published; GitHub often starts it hours later) and pushes the new run to `main`. The verification
   archive `forecasts.sqlite` lives on the branch `archive` (one force-pushed commit), not in the local folder; before
   each push it must pass `python -m floodwatch.forecast_db check` (SQLite integrity, no table loses rows), and the
   previous copy is kept for 30 days as a workflow artifact. Each run
