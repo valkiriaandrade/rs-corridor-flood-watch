@@ -9,7 +9,7 @@ against gauged river floods, then applied every day to ECMWF and GFS forecasts.*
 
 ### ▶ Interactive dashboard: **[rs-corridor-flood-watch.streamlit.app](https://rs-corridor-flood-watch.streamlit.app/)**
 
-Updated every day at about 17:00 Brasília time. Portuguese by default, English at
+Updated every day at about 17:10 Brasília time. Portuguese by default, English at
 [?lang=en](https://rs-corridor-flood-watch.streamlit.app/?lang=en).
 
 [![Corridor forecast page](docs/img/forecast.png)](https://rs-corridor-flood-watch.streamlit.app/)
@@ -196,7 +196,7 @@ GloFAS v4.0 reanalysis daily river discharge 1999–2025 (Copernicus EWDS), at e
 
 | § | Question | Status |
 |---|---|---|
-| 9.7 | **Ensemble probabilities:** are P(Watch) and P(Warning) from ECMWF ENS (51 members) and GEFS (31) reliable? | archived every day since 2026-11-25 (no back-fill: Open-Meteo serves no past ensemble runs); monitored on the dashboard; evaluated after one year |
+| 9.7 | **Ensemble probabilities:** are P(Watch) and P(Warning) from ECMWF ENS (50 members from ECMWF Open Data since 2026-12-07; 51 from Open-Meteo before) and GEFS (31) reliable? | archived every day since 2026-11-25 (no back-fill: Open-Meteo serves no past ensemble runs); monitored on the dashboard; evaluated after one year |
 
 ---
 
@@ -210,27 +210,34 @@ From top to bottom:
 
 - **Header badges:** model run times, last observed day and the rule in force (Watch / Warning thresholds and 3-day
   trigger).
-- **One filter bar:** flood-potential index (API first and default; EDI), weather model and day. The models are ECMWF,
-  GFS, Consensus (the lower level of the two), ECMWF ENS and GEFS, each labelled with its event hit rate (CSI) at
-  D+1–D+3 over the last 30 days, e.g. "ECMWF 81%", or ⏳ while it has fewer than 10 verified days; the 2024–2026
-  heavy-rain hit rate is in the help tooltip. Each day is the 24 h window ending at 09:00 Brasília time (12 UTC).
-- **Five accuracy cards** (the focus): event hit rate at D+1–D+3 over the last 30 days for each model, with detection
-  and false alarms on one line (same window and n), verified days, events and a daily sparkline; * marks a small
-  sample (< 30 days), ⏳ "accumulating since <date>".
+- **One filter bar:** flood-potential index (API first and default; EDI), weather model and day. The models are
+  Consensus (first and selected when the page opens, also in the PDF briefing; the lower level of ECMWF and GFS, with
+  its definition in a "?" tooltip, as on its card), ECMWF, GFS, ECMWF ENS and GEFS, in that order everywhere (cards,
+  tables, chart legend), by name only (their accuracy is on the cards below); `?cen=` opens another model; the
+  2024–2026 heavy-rain hit rate is in the help tooltip. Each day is the 24 h window ending at 09:00 Brasília time (12 UTC).
+- **Five accuracy cards** (the focus), under one line stating their window once ("Last 30 days · forecasts 1 to 3
+  days ahead"): per model, the **overall hit rate** (CSI) named next to the number, with its formula as a "?" tooltip
+  (hits ÷ (hits + false alarms + missed events)); **Detected** (of the observed events, how many were forecast) and
+  **False** (of the alerts issued, how many were not confirmed) on one line; the daily sparkline and the verified days
+  in small text (events in the tooltip; "11 days*" marks a small sample, < 30 days; ⏳ "accumulating since <date>").
+  The PDF briefing and *How we calculate* use the same names.
+- **Current status and historical record**, right below the accuracy cards and above the map: one compact row of five
+  equal-height cards that open on click (corridors at Warning and at Watch, affected municipalities, critical day,
+  historical hit rate). The historical card's details start with the record with observed rainfall (S2iD 2013–2024
+  out of sample, 2025 test) and add the river floods; on narrow screens the row wraps to three, then two per line, so
+  the top of the map stays on the first screen (at 1920×1080, 437 of its 520 px).
 - **Map** (pydeck) with the municipality levels for the selected day, the three highways and public logistics
   references, next to the **status by corridor** cards (municipalities at Watch or Warning, recommended action). With
   an ensemble selected, the map, timeline and alert feed show the level reached with P ≥ 0.5 and its probability
   ("Watch 70%"), the municipality details show the member mean and 90th percentile of the rain, and a note says where
   the ensemble horizon (D+7) is shorter than the deterministic one.
-- **Current status and historical record:** KPI cards that open on click (corridors at Warning and at Watch, affected
-  municipalities, critical day, historical hit rate) and the record with observed rainfall (S2iD 2013–2024 out of
-  sample, 2025 test, river floods); then the **timeline** (corridor × day, ECMWF, GFS and the selected ensemble) and
-  the **alert feed**, with *How to read* and the executive briefing.
-- **Model accuracy in detail** (continuous monitoring): the daily event hit rate of the five models with the selected
+- **Timeline** (corridor × day, ECMWF, GFS and the selected ensemble) and the **alert feed**, with *How to read* and the
+  executive briefing.
+- **Model accuracy in detail** (continuous monitoring): the daily overall hit rate of the five models with the selected
   model highlighted, a window selector (last 30 days, the period common to all five models, each model's whole
   archive) and one sentence naming the best recent model (on the common period once every model has 10 days there).
   Collapsed below:
-  - *Full table:* CSI, detection, false alarm ratio, rain bias and mean rain error at D+1, D+2 and D+3 with verified
+  - *Full table:* overall hit rate (CSI), detected, false (false alarm ratio), rain bias and mean rain error at D+1, D+2 and D+3 with verified
     days and events; the ensemble Brier scores for P(Watch) and P(Warning); the 2024–2026 heavy-rain verification.
   - *How we calculate:* all five models are verified the same way (the forecast level vs the same rule on observed
     MERGE rainfall, on the same days, with the latest forecast issued before each day); the ensemble level is the
@@ -286,7 +293,7 @@ The full, consolidated protocol with the decision log is in [docs/protocol.md](d
 | River stages | ANA HidroWeb | Independent validation and river-state predictor |
 | Roads, municipalities | DNIT SNV 2024, IBGE | Corridor municipalities (≥ 0.5 km of road) |
 | Forecast | ECMWF IFS and NOAA GFS 12 UTC deterministic runs via Open-Meteo (CC BY 4.0); 06/00 UTC run if 12 UTC is missing | Daily forecast |
-| Ensemble forecast | ECMWF ENS (51 members) and NOAA GEFS (31) via Open-Meteo | Archived probabilities (§9.7) |
+| Ensemble forecast | ECMWF ENS (50 members) from ECMWF Open Data (Open-Meteo as fallback; 51 members from Open-Meteo before 2026-12-07) and NOAA GEFS (31) via Open-Meteo | Archived probabilities (§9.7) |
 | Recent flood reports | S2iD "Danos informados" report (exported weekly from Brazil) | Forecast verification |
 | Road accidents | PRF open data, accidents with water on the road 2021–2025 | Independent check (§9.9) |
 | Satellite flood maps | Copernicus EMS rapid mapping EMSR720 | Independent check (§9.9) |
@@ -365,7 +372,8 @@ flowchart LR
     S2ID[S2iD records<br/>Atlas Digital]
     BHO[ANA BHO basins]
     HW[ANA HidroWeb stages]
-    OM[Open-Meteo<br/>ECMWF / GFS + ensembles]
+    OM[Open-Meteo<br/>ECMWF / GFS + GEFS]
+    EOD[ECMWF Open Data<br/>ECMWF ENS]
     S2PC[S2iD export<br/>PC in Brazil, branch s2id]
     COP[Copernicus CDS / EWDS<br/>ERA5-Land, GloFAS]
   end
@@ -402,6 +410,7 @@ flowchart LR
   OM --> FC
   OM --> SKILL
   OM --> ENS
+  EOD --> ENS
   OM --> SUP
   S2PC --> OR
   COP --> SUP
@@ -480,12 +489,13 @@ the levels computed from forecast rainfall are verified prospectively, from Nove
 
 ### Quality
 
-- `pytest -q`: 60 tests, covering block bootstrap and scores, event chaining, the 12 UTC window, the rule and trigger,
+- `pytest -q`: 78 tests, covering block bootstrap and scores, event chaining, the 12 UTC window, the rule and trigger,
   rule compatibility with older runs, the Pfafstetter upstream rule, basin means, GRIB cropping, EDI calibration, API
   recursion and missing days, forecast-verification counts, preliminary-report filtering, module reachability, the
   ensemble's shortened API series (identical to the full one), quantile mapping, the GloFAS day and longitude alignment,
   the grid-check statistics; plus the operational paths of the daily job: Open-Meteo run selection and its 06/00 UTC
-  fallback (fake responses), the catch-up dates, the SQLite archive writes, the verification pairing, the archive check,
+  fallback (fake responses), the catch-up dates keyed on the issue day, the mixed-initialisation flag (log,
+  `latest.json`, dashboard chip, PDF note), the SQLite archive writes, the verification pairing, the archive check,
   the continuous verification of the five models (windows, counts, provisional days, best model, sample notes, ensemble
   levels with API and EDI probabilities, Brier scores), the S2iD records (protocol date, registration lag, corridor
   membership, pre-archive records, archived forecasts per model and lead, preliminary reports, alarms without a
@@ -510,12 +520,14 @@ streamlit run app.py                                # uses the bundled processed
   updates MERGE for the last 14 days, fetches the latest ECMWF/GFS runs and applies the frozen rules.
 - **Rebuild everything from raw data:** 18 steps, listed in [docs/runbook.md](docs/runbook.md).
 - **Daily operation:** the GitHub Actions workflow `.github/workflows/daily-forecast.yml` runs the forecast every day
-  (scheduled for 17:00 Brasília; GitHub often starts it hours later) and pushes the new run to `main`. The verification
+  (scheduled for 17:10 Brasília, 30 min after the last input is published; GitHub often starts it hours later) and pushes the new run to `main`. The verification
   archive `forecasts.sqlite` lives on the branch `archive` (one force-pushed commit), not in the local folder; before
   each push it must pass `python -m floodwatch.forecast_db check` (SQLite integrity, no table loses rows), and the
   previous copy is kept for 30 days as a workflow artifact. Each run
   first reconstructs every missing day (up to 14), each from that day's 12 UTC model runs and the rainfall observed up
-  to that day, so the verification has no gaps. It then archives the ensemble probabilities (about 20 min; a failure
+  to that day, so the verification has no gaps. An issuance counts only when its ECMWF and GFS runs were initialised
+  on the same day: a run that had to take one model's previous run is flagged (`mixed_init` in `latest.json`, a chip on
+  the dashboard) and reconstructed later, so a late model run cannot shift the archive by a day. It then archives the ensemble probabilities (about 20 min; a failure
   there never blocks the forecast). `scripts/install_daily_task.ps1` (Windows scheduled task) is the former local
   alternative; never run it alongside the workflow, since both would push to `main`.
 - **S2iD reports:** S2iD blocks IP addresses outside Brazil, so the cloud runner cannot export them. A scheduled task on

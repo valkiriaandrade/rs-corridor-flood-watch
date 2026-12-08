@@ -2,9 +2,11 @@
 and the dashboard pages. Open-Meteo is replaced by recorded-style fake responses; nothing is downloaded."""
 
 import json
+import re
 import shutil
 import socket
 import sqlite3
+import textwrap
 from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
@@ -141,10 +143,13 @@ def archive(monkeypatch, tmp_path):
     return path
 
 
-def _add_runs(path, ecmwf_runs):
+def _add_runs(path, ecmwf_runs, gfs_runs=None):
+    """Archived runs; gfs_runs=None leaves GFS empty (counts as the ECMWF day, like older rows)."""
+    gfs_runs = gfs_runs or [None] * len(ecmwf_runs)
     con = forecast_db.connect(path)
     con.executemany(
-        'INSERT INTO runs (run_id, ecmwf_run) VALUES (?, ?)', [(f'r{i}', r) for i, r in enumerate(ecmwf_runs)]
+        'INSERT INTO runs (run_id, ecmwf_run, gfs_run) VALUES (?, ?, ?)',
+        [(f'r{i}', e, g) for i, (e, g) in enumerate(zip(ecmwf_runs, gfs_runs))],
     )
     con.commit()
     con.close()
@@ -169,6 +174,261 @@ def test_missing_issues_never_goes_back_more_than_backfill_days(archive):
         and todo[0] == pd.Timestamp('2026-11-09')
         and todo[-1] == pd.Timestamp('2026-11-22')
     )
+
+
+# ---------------------------------------------------------------- issue date and mixed initialisations
+def test_init_check_flags_runs_initialised_on_different_days():
+    same = forecast.init_check({'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00+00:00'})
+    assert same == {
+        'issue_date': '2026-11-20',
+        'mixed_init': False,  # a 06 UTC fallback of the same day is the same issuance
+        'off_day': [],
+        'inits': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00+00:00'},
+    }
+    mixed = forecast.init_check({'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'})
+    assert mixed['mixed_init'] is True and mixed['issue_date'] == '2026-11-20' and mixed['off_day'] == ['ECMWF']
+    assert mixed['inits']['ECMWF'] == '2026-11-19T12:00:00+00:00'
+    line = forecast.mixed_warning(mixed)
+    assert line.startswith('WARNING mixed initialisation days')
+    assert 'ECMWF 2026-11-19T12Z' in line and 'GFS 2026-11-20T12Z' in line and 'issuance of 2026-11-20' in line
+
+
+def test_init_check_covers_the_ensembles():
+    det = {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
+    ok = forecast.init_check(det, {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-20T18:00:00+00:00'})
+    assert ok['mixed_init'] is False and len(ok['inits']) == 4  # another hour of the same day: same day
+    late = forecast.init_check(det, {'ECMWF ENS': '2026-11-19T18:00:00+00:00', 'GEFS': '2026-11-21T00:00:00+00:00'})
+    assert (
+        late['mixed_init'] is True and late['issue_date'] == '2026-11-20'
+    )  # the issue day stays the deterministic one
+    assert late['off_day'] == ['ECMWF ENS', 'GEFS'] and late['inits']['GEFS'] == '2026-11-21T00:00:00+00:00'
+    line = forecast.mixed_warning(late)
+    assert 'ECMWF ENS 2026-11-19T18Z' in line and 'GEFS 2026-11-21T00Z' in line
+    assert 'cannot be reconstructed' in line and 'issuance of' not in line  # ensembles never trigger a reconstruction
+    assert forecast.init_check(det, {'GEFS': None})['inits'] == det  # a failed ensemble is left out
+
+
+def test_publish_inits_writes_all_four_models(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(forecast, 'OUT', tmp_path)
+    monkeypatch.setattr(forecast, 'ROOT', tmp_path)
+    run_dir = tmp_path / 'runs' / '20261120T232700Z'
+    run_dir.mkdir(parents=True)
+    runs = {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
+    (run_dir / 'metadata.json').write_text(json.dumps({'runs': runs}), encoding='utf-8')
+    forecast.publish_inits(run_dir, {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-21T00:00:00+00:00'})
+    latest = json.loads((tmp_path / 'latest.json').read_text(encoding='utf-8'))
+    assert latest['run'] == 'runs/20261120T232700Z' and latest['mixed_init'] is True and latest['off_day'] == ['GEFS']
+    assert set(latest['inits']) == {'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS'}
+    assert 'WARNING mixed initialisation days' in capsys.readouterr().out
+    forecast.publish_inits(run_dir, {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-20T12:00:00+00:00'})
+    assert json.loads((tmp_path / 'latest.json').read_text(encoding='utf-8'))['mixed_init'] is False
+    assert capsys.readouterr().out == ''  # all four of the same day: no warning
+
+
+def test_issue_day_of_archived_runs():
+    day = pd.Timestamp('2026-11-20')
+    assert forecast.issue_day('2026-11-20T12:00:00+00:00', '2026-11-20T06:00:00+00:00') == day
+    assert forecast.issue_day('2026-11-20T12:00:00', None) == day  # naive time, no GFS (older rows)
+    assert forecast.issue_day('2026-11-19T12:00:00+00:00', '2026-11-20T12:00:00+00:00') is None  # mixed
+    assert forecast.issue_day(None, '2026-11-20T12:00:00+00:00') is None
+
+
+def test_intended_issue_is_the_newest_12utc_run_of_either_model(monkeypatch):
+    latest = {'ecmwf_ifs': RUN_12Z - pd.Timedelta(days=1), 'ncep_gfs013': RUN_12Z}  # ECMWF not published yet
+    monkeypatch.setattr(forecast, 'latest_run', latest.get)
+    assert forecast.intended_issue() == RUN_12Z
+
+
+def test_write_latest_carries_the_mixed_flag(monkeypatch, tmp_path):
+    monkeypatch.setattr(forecast, 'OUT', tmp_path)
+    monkeypatch.setattr(forecast, 'ROOT', tmp_path)
+    check = forecast.init_check({'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'})
+    forecast.write_latest(tmp_path / 'runs' / '20261120T203700Z', check)
+    latest = json.loads((tmp_path / 'latest.json').read_text(encoding='utf-8'))
+    assert latest['run'] == 'runs/20261120T203700Z'
+    assert latest['mixed_init'] is True and latest['issue_date'] == '2026-11-20'
+    assert latest['inits'] == {'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
+
+
+def test_a_mixed_run_is_reconstructed_by_the_next_run(archive):
+    # 19 Nov complete; the 20 Nov run started before ECMWF's 12 UTC run was published (ECMWF 19 Nov, GFS 20 Nov)
+    _add_runs(archive, ['2026-11-19T12:00:00+00:00'] * 2, ['2026-11-19T12:00:00+00:00', '2026-11-20T12:00:00+00:00'])
+    assert forecast.missing_issues(pd.Timestamp('2026-11-20T12:00Z')) == []  # same day: nothing before it is missing
+    assert forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z')) == [pd.Timestamp('2026-11-20')]
+
+
+def test_a_mixed_run_does_not_hide_a_day_without_run(archive):
+    # 19 Nov never ran (computer off); the 20 Nov run took ECMWF 19 Nov. Keyed on ECMWF, 19 Nov looked archived.
+    _add_runs(
+        archive,
+        ['2026-11-18T12:00:00+00:00', '2026-11-19T12:00:00+00:00'],
+        ['2026-11-18T12:00:00+00:00', '2026-11-20T12:00:00+00:00'],
+    )
+    todo = forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z'))
+    assert todo == [pd.Timestamp('2026-11-19'), pd.Timestamp('2026-11-20')]
+
+
+def test_a_failed_reconstruction_is_retried_after_a_complete_day(archive):
+    # 20 Nov mixed; its reconstruction failed on 21 Nov, whose own run was complete: 20 Nov is still to be redone
+    _add_runs(
+        archive,
+        ['2026-11-19T12:00:00+00:00', '2026-11-19T12:00:00+00:00', '2026-11-21T12:00:00+00:00'],
+        ['2026-11-19T12:00:00+00:00', '2026-11-20T12:00:00+00:00', '2026-11-21T12:00:00+00:00'],
+    )
+    assert forecast.missing_issues(pd.Timestamp('2026-11-22T12:00Z')) == [pd.Timestamp('2026-11-20')]
+    # outside the catch-up window it is given up
+    assert forecast.missing_issues(pd.Timestamp('2026-12-10T12:00Z'))[0] > pd.Timestamp('2026-11-20')
+
+
+def test_catchup_waits_until_both_models_published_the_12utc_run(archive):
+    # ECMWF stalled after 19 Nov 12Z, GFS reached 21 Nov: 20 Nov is not rebuilt yet (it would fall back to 06Z)
+    _add_runs(archive, ['2026-11-18T12:00:00+00:00'], ['2026-11-18T12:00:00+00:00'])
+    latest = {'ECMWF': RUN_12Z - pd.Timedelta(days=1), 'GFS': RUN_12Z + pd.Timedelta(days=1)}
+    assert forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z')) == [
+        pd.Timestamp('2026-11-19'),
+        pd.Timestamp('2026-11-20'),
+    ]
+    assert forecast.catchup_days(latest) == [pd.Timestamp('2026-11-19')]
+
+
+def test_daily_keys_the_catchup_on_the_intended_issue(monkeypatch):
+    # ECMWF's 12 UTC run of 20 Nov not published yet, GFS's is: catch-up runs up to 20 Nov, not to the ECMWF run
+    import floodwatch.ensemble
+    import floodwatch.official_records
+
+    latest = {'ecmwf_ifs': RUN_12Z - pd.Timedelta(days=1), 'ncep_gfs013': RUN_12Z}
+    monkeypatch.setattr(forecast, 'latest_run', latest.get)
+    seen, runs, published = [], [], []
+    ens = {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-20T12:00:00+00:00'}
+    monkeypatch.setattr(forecast, 'missing_issues', lambda t: seen.append(t) or [])
+    monkeypatch.setattr(forecast, 'refresh_merge', lambda days: None)
+    monkeypatch.setattr(forecast, 'observed_rain', lambda: (None, None))
+    monkeypatch.setattr(forecast, 'run', lambda **kw: runs.append(kw) or 'run_dir')
+    monkeypatch.setattr(forecast, 'publish_inits', lambda run_dir, e: published.append((run_dir, e)))
+    monkeypatch.setattr(floodwatch.ensemble, 'archive', lambda **kw: ens)
+    monkeypatch.setattr(floodwatch.official_records, 'update', lambda: None)
+    monkeypatch.setattr(floodwatch.official_records, 'update_s2id', lambda: None)
+    monkeypatch.setattr(forecast_db, 'write_summary', lambda: None)
+    forecast.daily()
+    assert seen == [RUN_12Z] and len(runs) == 1 and 'issue' not in runs[0]
+    assert published == [('run_dir', ens)]  # latest.json gets the ensembles' initialisations too
+
+
+def test_run_flags_mixed_initialisations(monkeypatch, tmp_path, capsys):
+    """run() itself: the warning in the log (and as a GitHub annotation), the flag in metadata.json and latest.json."""
+    inits = {'ECMWF': RUN_12Z - pd.Timedelta(days=1), 'GFS': RUN_12Z}
+    code = '4300001'
+    monkeypatch.setattr(forecast, 'OUT', tmp_path)
+    monkeypatch.setattr(forecast, 'ROOT', tmp_path)
+    monkeypatch.setattr(
+        forecast.gpd,
+        'read_file',
+        lambda path: pd.DataFrame({'codarea': [code], 'nome': ['Alfa'], 'corridors': ['116']}),
+    )
+    monkeypatch.setattr(
+        forecast.upstream,
+        'forecast_grid',
+        lambda: (
+            pd.DataFrame({'point': ['p1'], 'lat': [-29.0], 'lon': [-51.0]}),
+            pd.DataFrame({'codarea': [code], 'point': ['p1'], 'area': [1.0]}),
+        ),
+    )
+    days = pd.date_range('2026-11-21', periods=3)
+    monkeypatch.setattr(
+        forecast,
+        'forecast_daily',
+        lambda points, model, stamp, run=None: (pd.DataFrame({'p1': 1.0}, index=days), inits[model]),
+    )
+
+    def index_table(series):
+        t = series.stack(future_stack=True).reset_index()
+        t.columns = ['date', 'codarea', 'P1']
+        return t.assign(P3=0.0, EDI=0.0, API=0.0)
+
+    monkeypatch.setattr(forecast, 'index_table', index_table)
+    monkeypatch.setattr(forecast_db, 'ingest', lambda run_dir: None)
+    monkeypatch.setenv('GITHUB_ACTIONS', 'true')
+    observed = pd.DataFrame({code: [2.0, 3.0]}, index=pd.date_range('2026-11-19', periods=2))
+    run_dir = forecast.run(observed=observed, states={'2026-11-19': 'late', '2026-11-20': 'early'})
+    out = capsys.readouterr().out
+    assert 'WARNING mixed initialisation days (ECMWF 2026-11-19T12Z, GFS 2026-11-20T12Z)' in out
+    assert '::warning title=Mixed initialisation days::' in out
+    latest = json.loads((tmp_path / 'latest.json').read_text(encoding='utf-8'))
+    meta = json.loads((run_dir / 'metadata.json').read_text(encoding='utf-8'))
+    assert latest['mixed_init'] is True and latest['issue_date'] == '2026-11-20'
+    assert latest['run'] == run_dir.relative_to(tmp_path).as_posix()
+    assert meta['mixed_init'] is True and meta['issue_date'] == '2026-11-20' and 'inits' not in meta
+
+
+def test_runs_that_start_too_early_every_day_never_shift_the_archive(archive):
+    # Each day's run took the previous day's ECMWF: keyed on the ECMWF run (as before) every day looked complete
+    _add_runs(
+        archive,
+        ['2026-11-17T12:00:00+00:00', '2026-11-17T12:00:00+00:00', '2026-11-18T12:00:00+00:00'],
+        ['2026-11-17T12:00:00+00:00', '2026-11-18T12:00:00+00:00', '2026-11-19T12:00:00+00:00'],
+    )
+    todo = forecast.missing_issues(pd.Timestamp('2026-11-20T12:00Z'))
+    assert todo == [pd.Timestamp('2026-11-18'), pd.Timestamp('2026-11-19')]
+
+
+def test_an_archive_of_mixed_runs_only_is_not_a_fresh_archive(archive):
+    _add_runs(archive, ['2026-11-19T12:00:00+00:00'], ['2026-11-20T12:00:00+00:00'])
+    todo = forecast.missing_issues(pd.Timestamp('2026-11-21T12:00Z'))
+    assert todo[-1] == pd.Timestamp('2026-11-20') and len(todo) == forecast.BACKFILL_DAYS
+
+
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_dashboard_header_shows_mixed_runs(lang):
+    from streamlit.testing.v1 import AppTest
+
+    script = (
+        'import streamlit as st\n'
+        'from floodwatch import page_forecast as P\n'
+        "mixed = {'runs': {'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}}\n"
+        "same = {'runs': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00+00:00'}}\n"
+        "st.markdown(P.mixed_notice(mixed) or 'none', unsafe_allow_html=True)\n"
+        "st.markdown(P.mixed_notice(same) or 'none', unsafe_allow_html=True)\n"
+        "st.markdown(P.mixed_notice({**same, 'mixed_init': True}) or 'none', unsafe_allow_html=True)\n"
+    )
+    at = AppTest.from_string(script, default_timeout=120)
+    at.session_state['lang'] = lang
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    mixed, same, flagged = (m.value for m in at.markdown)
+    assert ('rodadas de dias diferentes' if lang == 'pt' else 'runs from different days') in mixed
+    assert ('ECMWF 19/11' if lang == 'pt' else 'ECMWF 19 Nov') in mixed  # the late model and the run it used
+    assert same == 'none'  # 06 UTC fallback of the same day: not mixed
+    assert flagged == 'none'  # decided from the initialisations themselves
+
+
+def test_forecast_page_header_carries_the_mixed_runs_chip():
+    """The chip is in the rendered header (the published run is made mixed by wrapping the page's loader)."""
+    from streamlit.testing.v1 import AppTest
+
+    script = (
+        'from floodwatch import page_forecast as P\n'
+        'real = P.load\n'
+        "runs = {'ECMWF': '2026-11-29T12:00:00+00:00', 'GFS': '2026-11-29T12:00:00+00:00'}\n"
+        "inits = {**runs, 'ECMWF ENS': '2026-11-28T18:00:00+00:00', 'GEFS': '2026-11-29T12:00:00+00:00'}\n"
+        "P.load = lambda key: ({**real(key)[0], 'runs': runs, 'latest_inits': inits}, *real(key)[1:])\n"
+        'P.render()\n'
+    )
+    at = AppTest.from_string(script, default_timeout=300)
+    at.session_state['lang'] = 'pt'
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    header = next(m.value for m in at.markdown if 'class="topbar"' in m.value)
+    assert 'rodadas de dias diferentes' in header and 'ECMWF ENS 28/11' in header  # an ensemble from another day
+
+
+def test_briefing_marks_mixed_runs():
+    from floodwatch import briefing
+
+    assert briefing.mixed_runs({'runs': {'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}})
+    assert not briefing.mixed_runs({'runs': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00'}})
+    assert not briefing.mixed_runs({})
+    same = {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
+    assert briefing.mixed_runs({'runs': same, 'latest_inits': {**same, 'GEFS': '2026-11-21T00:00:00+00:00'}})
 
 
 # ---------------------------------------------------------------- SQLite archive
@@ -299,9 +559,12 @@ def test_dashboard_page_renders_without_errors(page, lang):
 
 @pytest.mark.parametrize('lang', ['pt', 'en'])
 def test_forecast_page_models_indices_and_windows(lang):
-    """API is the default index, under its full label; every offered model and both indices render; selector labels carry the 30-day
-    event hit rate or the 'accumulating' mark; the accuracy cards and the detail section are drawn."""
+    """API is the default index, under its full label; every offered model and both indices render; the selector shows
+    model names only; the accuracy cards (window stated once above them, overall hit rate, detected and false) and the
+    detail section are drawn."""
     from streamlit.testing.v1 import AppTest
+
+    from floodwatch import page_forecast as PF
 
     at = AppTest.from_string('from floodwatch import page_forecast\npage_forecast.render()\n', default_timeout=300)
     at.session_state['lang'] = lang
@@ -312,14 +575,44 @@ def test_forecast_page_models_indices_and_windows(lang):
         'Índice de potencial de inundação' if lang == 'pt' else 'Flood-potential index'
     )
     views = at.radio(key='_view')
-    assert views.value == 'ECMWF' and views.options[:3][0].startswith('ECMWF')
-    assert all(o.endswith('%') or o.endswith('⏳') for o in views.options)  # 30-day event hit rate, or accumulating
+    names = ['Consenso' if lang == 'pt' else 'Consensus', 'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS']
+    # Consensus first and selected when the page opens
+    assert views.value == 'consensus' and views.label == ('Modelo de previsão' if lang == 'pt' else 'Forecast model')
+    assert views.options == names[: len(views.options)]  # names only: the accuracy is on the cards
     text = ' '.join(m.value for m in at.markdown)
-    assert ('acerto em eventos · D+1–D+3 · 30 d' if lang == 'pt' else 'event hit rate · D+1–D+3 · 30 d') in text
+    # Consensus is the first accuracy card, with its '?' (the same definition as the '?' in the selector)
+    help_ = PF.CONSENSUS_HELP[0 if lang == 'pt' else 1]
+    card_names = re.findall(r'font-size:\.82rem">([^<]+?)(?: <span title="([^"]*)"[^>]*>\?</span>)?</div>', text)
+    assert [n for n, _ in card_names][:3] == names[:3] and card_names[0][1] == help_
+    assert not any(h for _, h in card_names[1:])  # the other models have no '?' next to their name
+    window = (
+        'Últimos 30 dias · previsões para 1 a 3 dias à frente'
+        if lang == 'pt'
+        else 'Last 30 days · forecasts 1 to 3 days ahead'
+    )
+    assert text.count(window) == 1  # stated once, above the cards
+    assert 'D+1–D+3 · 30 d' not in text and 'acerto em eventos' not in text and 'event hit rate' not in text
     assert ('Acerto dos modelos em detalhe' if lang == 'pt' else 'Model accuracy in detail') in text
-    # cards: detection and false alarms under the CSI (same 30-day window)
-    assert ('detecção ' if lang == 'pt' else 'detection ') in text
-    assert ('alarmes falsos ' if lang == 'pt' else 'false alarms ') in text
+    # cards: the overall hit rate named next to it (with its formula as tooltip), detected and false on one line
+    csi = 'Acerto geral' if lang == 'pt' else 'Overall hit rate'
+    formula = (
+        'acertos ÷ (acertos + alarmes falsos + eventos perdidos)'
+        if lang == 'pt'
+        else 'hits ÷ (hits + false alarms + missed events)'
+    )
+    assert text.count(f'{csi} <span title="{formula}"') >= 2
+    assert ('>Detectou <b>' if lang == 'pt' else '>Detected <b>') in text
+    assert ('>Falsos <b>' if lang == 'pt' else '>False <b>') in text
+    assert (
+        'dos eventos observados, quantos foram previstos'
+        if lang == 'pt'
+        else 'of the observed events, how many were forecast'
+    ) in text
+    assert (
+        'dos alertas emitidos, quantos não se confirmaram'
+        if lang == 'pt'
+        else 'of the alerts issued, how many were not confirmed'
+    ) in text
     # official records: context line, registration lag, the rule with observed rain, the alarm caveat
     assert ('(início do arquivo de previsões)' if lang == 'pt' else '(start of the forecast archive)') in text
     assert ('dias depois do evento' if lang == 'pt' else 'days after the event') in text
@@ -329,9 +622,27 @@ def test_forecast_page_models_indices_and_windows(lang):
         ['Último dia verificado', 'Registros oficiais'] if lang == 'pt' else ['Last verified day', 'Official records']
     )
     assert ('Situação atual e histórico' if lang == 'pt' else 'Current status and historical record') in text
-    prefix = {'GFS': 'GFS ', 'consensus': 'Consens', 'ECMWF ENS': 'ECMWF ENS ', 'GEFS': 'GEFS '}
-    offered = [v for v, p in prefix.items() if any(o.startswith(p) for o in views.options)]
-    assert offered[:2] == ['GFS', 'consensus']  # the ensembles are offered when the run published their probabilities
+    # layout: model accuracy cards -> current status cards (compact row) -> map and corridors -> timeline
+    md = [m.value for m in at.markdown]
+
+    def first(s):
+        return next(k for k, v in enumerate(md) if s in v)
+
+    pt = lang == 'pt'
+    order = [
+        'Últimos 30 dias · previsões para 1 a 3 dias à frente' if pt else 'Last 30 days · forecasts 1 to 3 days ahead',
+        'Situação atual e histórico' if pt else 'Current status and historical record',
+        '<div class="kpis compact">',
+        'Situação por corredor' if pt else 'Status by corridor',
+        'Linha do tempo' if pt else 'Timeline',
+    ]
+    assert [first(s) for s in order] == sorted(first(s) for s in order)
+    # the record sentence is no longer under the cards: it opens with the historical hit-rate card
+    record = 'Histórico com chuva <b>observada</b>' if pt else 'Record with <b>observed</b> rainfall'
+    assert [v for v in md if record in v] == [md[first('<div class="kpis compact">')]]
+    label = {'ECMWF': 'ECMWF', 'GFS': 'GFS', 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
+    offered = [v for v, n in label.items() if n in views.options]
+    assert offered[:2] == ['ECMWF', 'GFS']  # the ensembles are offered when the run published their probabilities
     for v in offered:
         at.radio(key='_view').set_value(v).run()
         assert not at.exception, (v, [e.value for e in at.exception])
@@ -340,3 +651,66 @@ def test_forecast_page_models_indices_and_windows(lang):
     for w in ('common', 'all'):
         at.radio(key='_accwin').set_value(w).run()
         assert not at.exception, (w, [e.value for e in at.exception])
+
+
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_consensus_question_mark_in_the_selector_and_query_default(lang):
+    """The selector draws a '?' after Consensus (its first option) with the card's definition on hover; the definition
+    does not say "merge" (MERGE is the observed-rainfall dataset); ?cen= still opens another model."""
+    from streamlit.testing.v1 import AppTest
+
+    from floodwatch import page_forecast as PF
+
+    assert list(PF.VIEWS)[0] == 'consensus' and PF.DEFAULT_VIEW == 'consensus'
+    help_ = PF.CONSENSUS_HELP[0 if lang == 'pt' else 1]
+    assert 'merge' not in help_.lower() and '"' not in help_  # the text sits inside a CSS string
+    css = PF.consensus_mark_css(1)
+    assert css.count('.st-key-_view [role="radiogroup"] > div:nth-child(1) ') == 3 and 'content:"?"' in css
+    at = AppTest.from_string('from floodwatch import page_forecast\npage_forecast.render()\n', default_timeout=300)
+    at.session_state['lang'] = lang
+    at.query_params['cen'] = 'GFS'
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.radio(key='_view').value == 'GFS'
+    assert at.radio(key='_view').options[0] == ('Consenso' if lang == 'pt' else 'Consensus')
+
+
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_briefing_and_how_we_calculate_use_the_card_wording(monkeypatch, lang):
+    """The PDF briefing block and 'How we calculate' name the scores as the cards do (overall hit rate, detected, false)
+    and state the window (last 30 days, forecasts 1 to 3 days ahead); the old names are gone."""
+    from floodwatch import page_forecast as PF, verification_summary as VS
+
+    monkeypatch.setattr(PF.T, 'tr', lambda pt, en: pt if lang == 'pt' else en)
+    daily = pd.read_csv(PF.FC / 'verification_daily.csv')
+    acc = VS.accuracy(daily, 'API', '30d')
+    brief = PF.briefing_accuracy(daily, 'API', acc)
+    notes = PF.accuracy_notes(acc, daily)
+    pt = lang == 'pt'
+    assert brief['title'].startswith(
+        'Como os modelos estão acertando agora · últimos 30 dias · previsões para 1 a 3 dias à frente'
+        if pt
+        else 'How the models are verifying now · last 30 days · forecasts 1 to 3 days ahead'
+    )
+    assert brief['line'].startswith('Acerto geral:' if pt else 'Overall hit rate:')
+    assert '%' in brief['line'] and '⏳' not in brief['line']
+    formula = (
+        'acertos ÷ (acertos + alarmes falsos + eventos perdidos)'
+        if pt
+        else 'hits ÷ (hits + false alarms + missed events)'
+    )
+    for words in (
+        ['Maior acerto geral:', 'detectou ', '% dos eventos, falsos ', '% dos alertas']
+        if pt
+        else ['Best overall hit rate:', 'detected ', '% of events, false ', '% of alerts']
+    ):
+        assert words in brief['note']
+    assert formula in brief['note'] and formula in notes
+    assert (
+        len(textwrap.wrap(brief['note'], 132)) <= 2
+    )  # the PDF has room for two lines under the scores (briefing.para)
+    assert ('<b>Detectou</b> = dos eventos observados' if pt else '<b>Detected</b> = of the observed events') in notes
+    assert ('<b>Falsos</b> = dos alertas emitidos' if pt else '<b>False</b> = of the alerts issued') in notes
+    assert ('previsões para 1 a 3 dias à frente' if pt else 'forecasts 1 to 3 days ahead') in notes
+    for old in ('acerto em eventos', 'event hit rate', 'detecção', 'alarm ratio', 'D+1–D+3 · 30 d'):
+        assert old not in (brief['title'] + brief['line'] + brief['note'] + notes).lower()

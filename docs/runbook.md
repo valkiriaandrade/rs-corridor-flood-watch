@@ -31,7 +31,7 @@ export FLOODWATCH_MERGE_ARCHIVE=data/raw/merge        # folder holding the 1998-
 | 16 | `python -m floodwatch.forecast_skill download` then `evaluate` | ECMWF × GFS verification (paced; can take hours) | hours |
 | 17 | `python -m floodwatch.forecast` | `data/processed/forecast/runs/<utc>/` + SQLite archive | ~3 min |
 | 18 | `streamlit run app.py` | http://localhost:8501 | – |
-| – | `pytest -q` | 60 tests (no network) | ~1 min |
+| – | `pytest -q` | 78 tests (no network) | ~1 min |
 
 ### Supplementary analyses (protocol §§9.5–9.11)
 
@@ -59,7 +59,7 @@ from 2025 onwards, fetches the latest 12 UTC ECMWF and GFS runs on the 632-point
 honoured; if a 12 UTC run is not available yet, the 06 and then the 00 UTC run is used) and applies the frozen rules.
 If CPTEC is unreachable the local MERGE files are kept; Open-Meteo is required. It then archives the ensemble
 probabilities (ECMWF ENS and GEFS on the 180-point 0.5° grid, table `ensemble`, protocol §9.7; about 20 min, and a
-failure is printed but never blocks the forecast); this run's probabilities also go to
+failure is printed but never blocks the forecast; ECMWF ENS from ECMWF Open Data, see *ECMWF ENS source* below); this run's probabilities also go to
 `runs/<utc>/ensemble_levels.csv` for the dashboard. Last, `forecast_db.write_summary` writes `verification.json`
 and `verification_daily.csv` (the same verification for ECMWF, GFS, Consensus, ECMWF ENS and GEFS, per day, model,
 lead and index), and `official_records.json` (the S2iD export vs the rule on observed rainfall and the archived
@@ -67,8 +67,8 @@ forecasts, `floodwatch.s2id_records`), all published with the run. Today's run a
 `data/processed/forecast/observed_levels.csv` (the frozen rule on observed MERGE rainfall for the last 75 days; not
 published, used for that summary). A cloud run takes about 20 min in total.
 
-- **Where it runs (since 2026-11-07).** `.github/workflows/daily-forecast.yml` (windows-latest, cron 20:00 UTC = 17:00
-  Brasília, also `workflow_dispatch`) runs `scripts/daily_update.ps1` in the cloud. State between runs: MERGE files in
+- **Where it runs (since 2026-11-07).** `.github/workflows/daily-forecast.yml` (windows-latest, cron 20:10 UTC = 17:10
+  Brasília since 2026-12-07, 20:00 UTC before; also `workflow_dispatch`) runs `scripts/daily_update.ps1` in the cloud. State between runs: MERGE files in
   the Actions cache (`merge-v1-*`, re-downloadable) and `forecasts.sqlite` on the branch `archive` (restored before the
   run, force-pushed as a single commit after it; this is the authoritative archive, a local copy is stale). The push
   only happens if `python -m floodwatch.forecast_db check` passes (SQLite integrity, no table has fewer rows than
@@ -90,6 +90,39 @@ published, used for that summary). A cloud run takes about 20 min in total.
 - **Catch-up.** `python -m floodwatch.forecast` first reconstructs the issuances of days without a run (computer off),
   up to 14 days back, from each day's 12 UTC runs (Open-Meteo keeps past runs) and the rainfall observed up to that day
   (`backfill: true` in the run metadata), then makes today's run. `--no-catchup` skips the reconstruction.
+  - *Issue date.* Today's issue date is the newest 12 UTC run published by ECMWF or GFS. An archived run counts as the
+    issuance of a day only when its ECMWF and GFS runs were initialised that day (a 06/00 UTC fallback counts for its
+    day). A day is reconstructed only once both models have published its 12 UTC run, so a 12 UTC run that is merely
+    late is never replaced by its 06/00 UTC fallback. A day whose only run is mixed (below) is retried while it is
+    within the 14 days, even after later days were archived.
+  - *Mixed initialisation days.* Each run records the initialisation of the four models it used: ECMWF and GFS in
+    `metadata.json` (`runs`) and the runs table, all four in `latest.json` (`inits`, written after the ensembles are
+    archived). When they are not all from the issue day (another hour of the same day is fine), the run log prints
+    `WARNING mixed initialisation days (ECMWF …, GFS …, ECMWF ENS …, GEFS …)`, which is also a warning annotation on
+    the GitHub run summary; `latest.json` has `mixed_init: true` with `off_day` (the models from another day); the
+    dashboard header shows a chip "rodadas de dias diferentes" / "runs from different days" (details in its tooltip)
+    and the PDF briefing a note.
+  - *What the warning means.* The run started before one model's 12 UTC run reached its source, so that model's
+    previous run was used and its levels are a day older. If it was ECMWF or GFS, the run is not counted as the
+    issuance of its day and a later run reconstructs it from both 12 UTC runs. If it was an ensemble, nothing is
+    redone: the ensemble probabilities of that run stay from another day (Open-Meteo serves no past ensemble run; a
+    late ECMWF ENS from Open Data is not fetched again). An
+    occasional warning after a late GitHub start is harmless; one every day means the schedule is too early.
+  - *Known gap.* A mixed run stays in the verification views. A reconstruction supersedes it there only when both have
+    the same observed cutoff (the usual case); when MERGE was also late, the mixed run keeps its cells. Excluding mixed
+    runs from the verification would change how the prospective verification is defined, so it is left for a decision.
+- **ECMWF ENS source (since 2026-12-07, protocol §9.7 note).** The ECMWF ENS is the issue day's 12 UTC run from
+  ECMWF Open Data (`floodwatch.ens_opendata`: `tp` at steps 24–168 h by HTTP byte ranges from data.ecmwf.int, cropped to
+  RS; 50 perturbed members; about 165 MB and 3 min). Open Data publishes it at 19:40 UTC, the latest of the four
+  inputs; the cron is 30 min later (20:10 UTC), off the full hour. If the run starts before Open Data has it, or the
+  download fails, the log says `not published on ECMWF Open Data yet; using Open-Meteo` or `ECMWF Open Data failed
+  (…); falling back to Open-Meteo`: Open-Meteo's latest ECMWF ENS run is used (usually 00 or 06 UTC of the same day,
+  until about 23:00 UTC), with the control member dropped so the run has 50 members either way. Success prints
+  `ensemble ECMWF ENS from ECMWF Open Data: 350 fields, … MB, … s`. Which source a run used: `latest.json` (`sources`,
+  `members`) or `SELECT run_id, source, members, init_utc FROM ensemble WHERE model = 'ECMWF ENS' GROUP BY run_id`
+  (NULL source = Open-Meteo, before the switch). The comparison that justified the switch is rerun with
+  `python -m floodwatch.ens_source_check evaluate` (cached runs in `data/raw/ens_opendata/`; `live YYYY-MM-DD` fetches a
+  new 12 UTC run from both sources while Open-Meteo still serves it).
 - **Flood occurrences.** Preliminary reports go in `data/raw/reports/preliminary_reports.csv`
   (`date,municipio,tipo,fonte,url,observacao`; types alagamento, enxurrada, inundação). Each run checks, at most once a
   week, the Atlas Digital download page (`floodwatch.official_records`); a new S2iD release is downloaded with

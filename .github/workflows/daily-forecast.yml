@@ -8,7 +8,10 @@ name: Daily forecast
 
 on:
   schedule:
-    - cron: "0 20 * * *"   # 17:00 in Brasilia (20:00 UTC; Brazil has no daylight saving time)
+    # 20:10 UTC = 17:10 in Brasilia (no daylight saving time): 30 min after the latest of the four 12 UTC inputs,
+    # ECMWF ENS on ECMWF Open Data (19:40 UTC; its AWS mirror 19:44), measured 4-7 Dec 2026; the others come earlier
+    # (Open-Meteo: GFS ~17:35, GEFS ~17:51, ECMWF ~18:30). Off the full hour, when GitHub queues the most runs.
+    - cron: "10 20 * * *"
   workflow_dispatch:
 
 concurrency:

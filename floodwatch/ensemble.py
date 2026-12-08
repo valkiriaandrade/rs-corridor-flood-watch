@@ -1,8 +1,11 @@
 """Ensemble probabilities of the flood-potential levels (protocol §9.7, prospective).
 
-Open-Meteo keeps no archive of past ensemble runs, so this module archives, with every daily run, the latest ECMWF ENS
-(51 members) and GEFS (31 members) run on the 0.5-degree forecast grid (the 0.25-degree grid with 51 + 31 members would
-exceed the API's hourly quota). Each member's basin rainfall is appended to the same observed series as the
+Open-Meteo keeps no archive of past ensemble runs, so this module archives, with every daily run, the ECMWF ENS and
+GEFS (31 members) runs on the 0.5-degree forecast grid (the 0.25-degree grid with 51 + 31 members would exceed the
+API's hourly quota). ECMWF ENS: the 12 UTC run of the issue day from ECMWF Open Data (50 perturbed members; decision log
+2026-12-01 and 2026-12-06, protocol §9.7 note), Open-Meteo's latest run with the control member dropped when Open Data
+has not published it or its download fails, so ECMWF ENS has 50 members from either source; the source is stored per
+row and in latest.json. GEFS: Open-Meteo's latest run. Leads 1-7 are kept. Each member's basin rainfall is appended to the same observed series as the
 deterministic run, the operational indices and frozen rules are applied, and the share of members at Watch or above /
 Warning is stored per municipality and day (table `ensemble`). Verification (Brier score, reliability) runs only after
 a full year of archive.
@@ -16,18 +19,21 @@ from urllib.parse import urlencode
 import numpy as np
 import pandas as pd
 
-from . import rules, upstream
+from . import ens_opendata, rules, upstream
 from .forecast import _get, basin_mean, daily_12utc, observed_rain
 from .paths import FORECAST as OUT, FORECAST_RAW as RAWF, ROOT
 
 ENSEMBLES = {'ECMWF ENS': ('ecmwf_ifs025', 'ecmwf_ifs025_ensemble'), 'GEFS': ('gfs025', 'ncep_gefs025')}
 URL = 'https://ensemble-api.open-meteo.com/v1/ensemble?'
-FORECAST_DAYS = 7
+FORECAST_DAYS = 8  # UTC days from today: a 12 UTC run of today reaches the window ending D+7 only with 8
+LEADS = (1, ens_opendata.HORIZON_DAYS)  # lead days kept (date - observed cutoff), as the ECMWF Open Data path gives
+OPEN_METEO = 'open-meteo'
 STEP = 0.5
 COLS = [
     'run_id',
     'model',
     'init_utc',
+    'source',
     'members',
     'date',
     'codarea',
@@ -93,6 +99,43 @@ def member_rain(points, model, stamp, batch_size=40, pause=6.0):
     df = pd.DataFrame(rows, columns=['member', 'point', 'date', 'rain'])
     out = {m: g.pivot(index='date', columns='point', values='rain').dropna(how='all') for m, g in df.groupby('member')}
     return out, init
+
+
+def issue_init(meta):
+    """12 UTC initialisation of a run's issue day (metadata `issue_date`; older runs: the UTC day of the ECMWF run)."""
+    day = meta.get('issue_date') or pd.Timestamp(meta['runs']['ECMWF']).tz_convert('UTC').strftime('%Y-%m-%d')
+    return pd.Timestamp(day).tz_localize('UTC') + pd.Timedelta(hours=12)
+
+
+def ensemble_members(points, model, stamp, init):
+    """Members of `model` for the issue day's 12 UTC run `init` -> (members, initialisation used, source).
+
+    ECMWF ENS: ECMWF Open Data when it has published that run (50 perturbed members); otherwise, or when the download
+    fails, Open-Meteo's latest run with the control member (0) dropped, so the member count does not depend on the
+    source. GEFS: Open-Meteo's latest run (31 members)."""
+    if model == 'ECMWF ENS':
+        if not ens_opendata.available(init):
+            print(f'ensemble {model}: {init:%Y-%m-%dT%HZ} not published on ECMWF Open Data yet; using Open-Meteo')
+        else:
+            stats = {}
+            try:
+                members, used = ens_opendata.member_rain(points, init, stats=stats)
+                size = (stats['grib_bytes'] + stats['index_bytes']) / 1e6
+                print(
+                    f'ensemble {model} from ECMWF Open Data: {stats["fields"]} fields, {size:.0f} MB, '
+                    f'{stats["seconds"]:.0f} s'
+                )
+                return members, used, ens_opendata.SOURCE
+            except Exception as error:  # the portal failing never blocks the ensemble: Open-Meteo instead
+                print(
+                    f'ensemble {model}: ECMWF Open Data failed ({type(error).__name__}: {str(error)[:200]}); '
+                    'falling back to Open-Meteo'
+                )
+        members, used = member_rain(points, model, stamp)
+        members.pop(0, None)  # control forecast: Open Data has none, so 50 members from either source
+        return members, used, OPEN_METEO
+    members, used = member_rain(points, model, stamp)
+    return members, used, OPEN_METEO
 
 
 def _share(levels, at):
@@ -169,7 +212,8 @@ def probabilities(observed, member_fc, weights, rule):
 
 
 def archive(run_dir=None, observed=None):
-    """Ensemble probabilities for the deterministic run in run_dir (default: latest.json), stored in `ensemble`."""
+    """Ensemble probabilities for the deterministic run in run_dir (default: latest.json), stored in `ensemble`.
+    Returns {model: {'init': initialisation (ISO), 'source': ..., 'members': ...}} of the ensembles archived."""
     from .forecast_db import connect
 
     if run_dir is None:
@@ -181,11 +225,13 @@ def archive(run_dir=None, observed=None):
     points, weights = upstream.forecast_grid(step=STEP)
     rule = rules.load_rules()
     con = connect()
-    published = []
+    published, used = [], {}
+    wanted = issue_init(meta)
     for model in ENSEMBLES:
         try:
-            member_fc, init = member_rain(points, model, run_dir.name)
+            member_fc, init, source = ensemble_members(points, model, run_dir.name, wanted)
             p = probabilities(observed, member_fc, weights, rule)
+            p = p[p.lead_days.between(*LEADS)]
         except Exception as error:  # one ensemble failing never blocks the other or the forecast
             print(f'ensemble {model} failed:', type(error).__name__, str(error)[:200])
             continue
@@ -193,6 +239,7 @@ def archive(run_dir=None, observed=None):
             run_id=run_dir.name,
             model=model,
             init_utc=init.isoformat(),
+            source=source,
             date=pd.to_datetime(p.date).dt.strftime('%Y-%m-%d'),
             codarea=p.codarea.astype(str),
         )
@@ -202,10 +249,12 @@ def archive(run_dir=None, observed=None):
         )
         con.commit()
         published.append(p[COLS[1:]])
-        print(f'ensemble {model} (init {init:%Y-%m-%dT%HZ}, {int(p.members.max())} members): {len(p)} rows')
+        used[model] = {'init': init.isoformat(), 'source': source, 'members': int(p.members.max())}
+        print(f'ensemble {model} (init {init:%Y-%m-%dT%HZ}, {source}, {int(p.members.max())} members): {len(p)} rows')
     con.close()
     if published:  # this run's probabilities, published with the run folder for the dashboard
         pd.concat(published).to_csv(run_dir / 'ensemble_levels.csv', index=False, float_format='%.4f')
+    return used
 
 
 if __name__ == '__main__':

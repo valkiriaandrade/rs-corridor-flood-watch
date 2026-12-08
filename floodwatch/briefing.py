@@ -18,7 +18,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 
 from .exposure import NODES
 from .paths import ROOT, STUDY
-from .ui_theme import LEVEL_COLOR, C
+from .ui_theme import LEVEL_COLOR, C, init_days
 
 NAVY, MUTED, TEXT, BORDER = C['accent'], C['muted'], C['text'], C['border']
 NODATA = C['nodata']
@@ -30,6 +30,7 @@ L = {
         'sub': 'BR-116 · BR-386 · BR-290 · 86 municipalities · Rio Grande do Sul, Brazil',
         'issued': 'Issued',
         'runs': 'ECMWF {e} · GFS {g} · observed rainfall to {o} 12 UTC',
+        'mixed': ' · ⚠ runs from different days',
         'scen': 'Scenario: {s}',
         'levels': {-1: 'No data', 0: 'Normal', 1: 'Watch', 2: 'Warning'},
         'bottom': 'Bottom line',
@@ -113,6 +114,7 @@ L = {
         'sub': 'BR-116 · BR-386 · BR-290 · 86 municípios · Rio Grande do Sul',
         'issued': 'Emitido',
         'runs': 'ECMWF {e} · GFS {g} · chuva observada até {o} 12 UTC',
+        'mixed': ' · ⚠ rodadas de dias diferentes',
         'scen': 'Cenário: {s}',
         'levels': {-1: 'Sem dado', 0: 'Normal', 1: 'Atenção', 2: 'Alerta'},
         'bottom': 'Resumo',
@@ -219,6 +221,12 @@ def _color(level):
     return LEVEL_COLOR[level] if level >= 0 else NODATA
 
 
+def mixed_runs(meta):
+    """Whether the models of this forecast were initialised on different UTC days (all four when latest.json lists
+    them, else ECMWF and GFS)."""
+    return bool(init_days(meta.get('latest_inits') or meta.get('runs'))[1])
+
+
 def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, lang='en', peaks=None, accuracy=None):
     lang = 'pt' if lang == 'pt' else 'en'
     t = L[lang]
@@ -263,7 +271,8 @@ def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, 
             e=pd.Timestamp(meta['runs']['ECMWF']).strftime(fmt),
             g=pd.Timestamp(meta['runs']['GFS']).strftime(fmt),
             o=meta['observed_cutoff'],
-        ),
+        )
+        + (t['mixed'] if mixed_runs(meta) else ''),
         7.4,
         color='#C9D5E3',
     )
@@ -272,7 +281,8 @@ def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, 
     y = 0.885
     if accuracy:
         y = heading(y, accuracy['title'])
-        text(0.05, y, accuracy['line'], 8.2, 'bold', color=NAVY)
+        # one line across the column: smaller type only when models are still accumulating (longer labels)
+        text(0.05, y, accuracy['line'], min(8.2, 8.2 * 98 / len(accuracy['line'])), 'bold', color=NAVY)
         y = para(0.05, y - 0.016, accuracy['note'], 132, 6.9, color=MUTED, step=0.0112) - 0.006
 
     # bottom line: one card per corridor

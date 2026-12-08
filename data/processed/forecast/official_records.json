@@ -1,22 +1,22 @@
 {
- "export_date": "2026-11-29",
+ "export_date": "2026-12-07",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-11-27",
+ "recent_from": "2026-12-05",
  "since_archive": {
-  "rs": 16,
+  "rs": 26,
   "corridor": 1
  },
  "statewide": [
   {
-   "protocol": "RS-F-4305603-13214-20261124",
-   "municipio": "Colorado",
-   "codarea": "4305603",
-   "date": "2026-11-24",
-   "registered": "2026-11-25",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
+   "protocol": "RS-F-4318002-12100-20261128",
+   "municipio": "São Borja",
+   "codarea": "4318002",
+   "date": "2026-11-28",
+   "registered": "2026-11-30",
+   "cobrade": "12100",
+   "cobrade_label": "12100 - Inundações",
+   "lag_days": 2,
    "in_corridor": false
   },
   {
@@ -42,22 +42,11 @@
    "in_corridor": false
   },
   {
-   "protocol": "RS-F-4320602-13214-20261122",
-   "municipio": "Severiano de Almeida",
-   "codarea": "4320602",
-   "date": "2026-11-22",
-   "registered": "2026-11-24",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4323754-13214-20261117",
-   "municipio": "Vitória das Missões",
-   "codarea": "4323754",
-   "date": "2026-11-17",
-   "registered": "2026-11-23",
+   "protocol": "RS-F-4307864-13214-20261124",
+   "municipio": "Fagundes Varela",
+   "codarea": "4307864",
+   "date": "2026-11-24",
+   "registered": "2026-11-30",
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 6,
@@ -130,6 +119,61 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4314779-13214-20261106",
+   "municipio": "Pontão",
+   "codarea": "4314779",
+   "date": "2026-11-06",
+   "registered": "2026-11-16",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 10,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4301800-13214-20261104",
+   "municipio": "Barracão",
+   "codarea": "4301800",
+   "date": "2026-11-04",
+   "registered": "2026-11-06",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4303202-13214-20261104",
+   "municipio": "Cacique Doble",
+   "codarea": "4303202",
+   "date": "2026-11-04",
+   "registered": "2026-11-05",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4305132-13214-20261104",
+   "municipio": "Cerro Branco",
+   "codarea": "4305132",
+   "date": "2026-11-04",
+   "registered": "2026-11-06",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4305371-12200-20261104",
+   "municipio": "Charrua",
+   "codarea": "4305371",
+   "date": "2026-11-04",
+   "registered": "2026-11-04",
+   "cobrade": "12200",
+   "cobrade_label": "12200 - Enxurradas",
+   "lag_days": 0,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4305975-13214-20261104",
    "municipio": "Coxilha",
    "codarea": "4305975",
@@ -174,6 +218,28 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4312203-12200-20261104",
+   "municipio": "Maximiliano de Almeida",
+   "codarea": "4312203",
+   "date": "2026-11-04",
+   "registered": "2026-11-11",
+   "cobrade": "12200",
+   "cobrade_label": "12200 - Enxurradas",
+   "lag_days": 7,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4313607-12200-20261104",
+   "municipio": "Paim Filho",
+   "codarea": "4313607",
+   "date": "2026-11-04",
+   "registered": "2026-11-04",
+   "cobrade": "12200",
+   "cobrade_label": "12200 - Enxurradas",
+   "lag_days": 0,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4317756-13214-20261104",
    "municipio": "Santo Antônio do Planalto",
    "codarea": "4317756",
@@ -183,6 +249,50 @@
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 1,
    "in_corridor": true
+  },
+  {
+   "protocol": "RS-F-4317954-13214-20261104",
+   "municipio": "Santo Expedito do Sul",
+   "codarea": "4317954",
+   "date": "2026-11-04",
+   "registered": "2026-11-09",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 5,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4318606-13214-20261104",
+   "municipio": "São José do Ouro",
+   "codarea": "4318606",
+   "date": "2026-11-04",
+   "registered": "2026-11-10",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 6,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4318424-13214-20261104",
+   "municipio": "São João da Urtiga",
+   "codarea": "4318424",
+   "date": "2026-11-04",
+   "registered": "2026-11-05",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4300059-13214-20261104",
+   "municipio": "Água Santa",
+   "codarea": "4300059",
+   "date": "2026-11-04",
+   "registered": "2026-11-05",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
+   "in_corridor": false
   },
   {
    "protocol": "RS-F-4303400-13214-20261024",
@@ -260,116 +370,6 @@
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 6,
    "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4316402-12100-20261005",
-   "municipio": "Rosário do Sul",
-   "codarea": "4316402",
-   "date": "2026-10-05",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 2,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4316402-13214-20261005",
-   "municipio": "Rosário do Sul",
-   "codarea": "4316402",
-   "date": "2026-10-05",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4300307-13214-20261003",
-   "municipio": "Alecrim",
-   "codarea": "4300307",
-   "date": "2026-10-03",
-   "registered": "2026-10-05",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4300406-12100-20261003",
-   "municipio": "Alegrete",
-   "codarea": "4300406",
-   "date": "2026-10-03",
-   "registered": "2026-10-06",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 3,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4303004-12100-20261002",
-   "municipio": "Cachoeira do Sul",
-   "codarea": "4303004",
-   "date": "2026-10-02",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 5,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4305702-13214-20261001",
-   "municipio": "Condor",
-   "codarea": "4305702",
-   "date": "2026-10-01",
-   "registered": "2026-10-05",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 4,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4318432-13214-20261001",
-   "municipio": "São João do Polêsine",
-   "codarea": "4318432",
-   "date": "2026-10-01",
-   "registered": "2026-10-07",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 6,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4306767-12100-20260930",
-   "municipio": "Eldorado do Sul",
-   "codarea": "4306767",
-   "date": "2026-09-30",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 7,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4312401-13214-20260930",
-   "municipio": "Montenegro",
-   "codarea": "4312401",
-   "date": "2026-09-30",
-   "registered": "2026-10-12",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 12,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4315305-12100-20260930",
-   "municipio": "Quaraí",
-   "codarea": "4315305",
-   "date": "2026-09-30",
-   "registered": "2026-10-05",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 5,
-   "in_corridor": false
   }
  ],
  "corridor": [
@@ -390,6 +390,12 @@
     "API": 1
    },
    "forecast": {
+    "Consensus": {
+     "1": {
+      "EDI": 1,
+      "API": null
+     }
+    },
     "ECMWF": {
      "1": {
       "EDI": 1,
@@ -397,12 +403,6 @@
      }
     },
     "GFS": {
-     "1": {
-      "EDI": 1,
-      "API": null
-     }
-    },
-    "Consensus": {
      "1": {
       "EDI": 1,
       "API": null
@@ -410,15 +410,15 @@
     }
    },
    "outcome": {
+    "Consensus": {
+     "EDI": "hit",
+     "API": null
+    },
     "ECMWF": {
      "EDI": "hit",
      "API": null
     },
     "GFS": {
-     "EDI": "hit",
-     "API": null
-    },
-    "Consensus": {
      "EDI": "hit",
      "API": null
     }
@@ -461,133 +461,43 @@
    },
    "forecast": {},
    "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4316402-12100-20261005",
-   "codarea": "4316402",
-   "nome": "Rosário do Sul",
-   "corridors": "290",
-   "date": "2026-10-05",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.4,
-    "P3": 25.6,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4316402-13214-20261005",
-   "codarea": "4316402",
-   "nome": "Rosário do Sul",
-   "corridors": "290",
-   "date": "2026-10-05",
-   "registered": "2026-10-06",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.4,
-    "P3": 25.6,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4300406-12100-20261003",
-   "codarea": "4300406",
-   "nome": "Alegrete",
-   "corridors": "290",
-   "date": "2026-10-03",
-   "registered": "2026-10-06",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.1,
-    "P3": 0.5,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4303004-12100-20261002",
-   "codarea": "4303004",
-   "nome": "Cachoeira do Sul",
-   "corridors": "290",
-   "date": "2026-10-02",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.0,
-    "P3": 65.7,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4306767-12100-20260930",
-   "codarea": "4306767",
-   "nome": "Eldorado do Sul",
-   "corridors": "116/290",
-   "date": "2026-09-30",
-   "registered": "2026-10-07",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 6.7,
-    "P3": 109.6,
-    "EDI": 1,
-    "API": 2
-   },
-   "forecast": {},
-   "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4312401-13214-20260930",
-   "codarea": "4312401",
-   "nome": "Montenegro",
-   "corridors": "386",
-   "date": "2026-09-30",
-   "registered": "2026-10-12",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 11.8,
-    "P3": 69.1,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 9,
-   "at_watch": 9
+   "records": 3,
+   "at_watch": 3
   },
   "API": {
-   "records": 9,
-   "at_watch": 9
+   "records": 3,
+   "at_watch": 3
+  }
+ },
+ "observed_base_rate": {
+  "from": "2026-10-08",
+  "to": "2026-12-07",
+  "EDI": {
+   "municipality_days": 5246,
+   "at_watch": 1340,
+   "share": 0.25543271063667555
+  },
+  "API": {
+   "municipality_days": 5246,
+   "at_watch": 1177,
+   "share": 0.2243614182234083
   }
  },
  "forecast_outcome": {
+  "Consensus": {
+   "EDI": {
+    "records": 1,
+    "hits": 1
+   },
+   "API": {
+    "records": 0,
+    "hits": 0
+   }
+  },
   "ECMWF": {
    "EDI": {
     "records": 1,
@@ -599,16 +509,6 @@
    }
   },
   "GFS": {
-   "EDI": {
-    "records": 1,
-    "hits": 1
-   },
-   "API": {
-    "records": 0,
-    "hits": 0
-   }
-  },
-  "Consensus": {
    "EDI": {
     "records": 1,
     "hits": 1
@@ -642,68 +542,68 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 525,
-    "without_record": 523,
-    "share": 0.9961904761904762
+    "alarms": 700,
+    "without_record": 698,
+    "share": 0.9971428571428571
    },
    "API": {
-    "alarms": 484,
-    "without_record": 483,
-    "share": 0.9979338842975206
+    "alarms": 588,
+    "without_record": 587,
+    "share": 0.9982993197278912
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 559,
-    "without_record": 557,
-    "share": 0.9964221824686941
+    "alarms": 739,
+    "without_record": 737,
+    "share": 0.9972936400541272
    },
    "API": {
-    "alarms": 525,
-    "without_record": 524,
-    "share": 0.9980952380952381
+    "alarms": 631,
+    "without_record": 630,
+    "share": 0.9984152139461173
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 149,
-    "without_record": 149,
+    "alarms": 316,
+    "without_record": 316,
     "share": 1.0
    },
    "API": {
-    "alarms": 184,
-    "without_record": 184,
+    "alarms": 274,
+    "without_record": 274,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 135,
-    "without_record": 135,
+    "alarms": 308,
+    "without_record": 308,
     "share": 1.0
    },
    "API": {
-    "alarms": 169,
-    "without_record": 169,
+    "alarms": 288,
+    "without_record": 288,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 546,
-    "without_record": 544,
-    "share": 0.9963369963369964
+    "alarms": 721,
+    "without_record": 719,
+    "share": 0.9972260748959778
    },
    "API": {
-    "alarms": 495,
-    "without_record": 494,
-    "share": 0.997979797979798
+    "alarms": 604,
+    "without_record": 603,
+    "share": 0.9983443708609272
    }
   }
  },
  "registration_period": [
-  "2026-09-30",
-  "2026-11-29"
+  "2026-10-08",
+  "2026-12-07"
  ],
- "downloaded_utc": "2026-11-29T15:00:38.040376+00:00"
+ "downloaded_utc": "2026-12-07T15:00:31.111013+00:00"
 }
