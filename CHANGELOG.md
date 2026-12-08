@@ -3,7 +3,7 @@
 All notable changes to this project. Versions are archived on Zenodo under the concept DOI
 [10.5281/zenodo.24508671](https://doi.org/10.5281/zenodo.24508671), which always resolves to the latest version.
 
-## [1.1.0] — 2026-11-30
+## [1.1.0] — 2026-12-08
 
 ### Results of the registered supplementary analyses
 

@@ -3,7 +3,7 @@ message: "If you use this study or its code, please cite it as below."
 title: "RS Corridor Flood Watch: flood-potential thresholds (EDI, API) for the BR-116, BR-386 and BR-290 corridors, Rio Grande do Sul, Brazil"
 type: software
 version: "1.1.0"
-date-released: 2026-11-30
+date-released: 2026-12-08
 authors:
   - family-names: Andrade
     given-names: Valkiria
