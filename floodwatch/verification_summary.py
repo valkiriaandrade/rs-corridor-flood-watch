@@ -1,8 +1,9 @@
 """Continuous verification of every forecast model, the same way for all of them (dashboard: "How the models are
 verifying now").
 
-Five models: ECMWF and GFS (deterministic, 0.25-degree grid), Consensus (the lower level of the two; rain = their mean)
-and the ensembles ECMWF ENS and GEFS (0.5-degree grid, protocol §9.7). Every model is verified exactly as the
+Six models: ECMWF and GFS (deterministic, 0.25-degree grid), Consensus (the lower level of the two; rain = their mean),
+the multi-model consensus (the four systems below, equal weight; decision log 2026-12-06) and the ensembles ECMWF ENS
+and GEFS (0.5-degree grid, protocol §9.7). Every model is verified exactly as the
 deterministic forecasts always were (`verification` view, sql/schema.sql):
 
 - the same observed truth: the frozen rule applied to MERGE rainfall (`observed` view);
@@ -13,7 +14,8 @@ deterministic forecasts always were (`verification` view, sql/schema.sql):
 The ensemble forecast level is the highest level reached with probability >= ENSEMBLE_P (share of members), a display
 and verification rule fixed before any result (docs/protocol.md §9.7), never tuned. Ensemble rain = member mean.
 
-    verification_frame(con)   -> one row per forecast municipality-day, all five models (verification columns)
+    multimodel(det, ens, keys) -> the multi-model consensus from the four systems (pure; also used by the dashboard)
+    verification_frame(con)   -> one row per forecast municipality-day, all six models (verification columns)
     daily_table(v, prov)      -> per day x model x lead x index: contingency, rain sums, Brier sums
                                  (written to data/processed/forecast/verification_daily.csv by forecast_db)
     accuracy(daily, ix, ...)  -> scores per model and lead in a window (pure; used by the dashboard)
@@ -24,8 +26,17 @@ import json
 import pandas as pd
 
 ENSEMBLE_P = 0.5  # ensemble level = highest level reached by >= 50 % of the members (protocol §9.7; never tuned)
-MODELS = ['Consensus', 'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS']  # display order everywhere: Consensus first
+MULTI = 'Multi-model'
+# display order everywhere: Consensus first (and default); the multi-model consensus last, a separate option until the
+# pre-registered comparison (decision log 2026-12-06) is reviewed
+MODELS = ['Consensus', 'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS', MULTI]
 ENSEMBLES = ['ECMWF ENS', 'GEFS']
+PROBABILISTIC = [
+    MULTI,
+    *ENSEMBLES,
+]  # models with P(Watch or above) and P(Warning): level = highest with P >= ENSEMBLE_P
+DETERMINISTIC = ['ECMWF', 'GFS']
+MIN_SYSTEMS = 3  # multi-model consensus: at least 3 of the 4 systems for a municipality-day (decision log 2026-12-06)
 LEADS = (1, 2, 3)
 WINDOW_DAYS = 30
 MIN_DAYS = 10  # below this, a model shows "accumulating since <date>" instead of a percentage
@@ -52,6 +63,8 @@ VCOLS = [
     'p_warning',
     'p_watch_api',
     'p_warning_api',
+    'n_systems',  # multi-model consensus: systems used (EDI, API); empty for the other models
+    'n_systems_api',
 ]
 DAILY_COLS = [
     'date',
@@ -82,6 +95,45 @@ def ensemble_level(p_watch, p_warning):
     return level.where(p_watch.notna() & p_warning.notna())
 
 
+def multimodel(det, ens, keys):
+    """Multi-model consensus (decision log 2026-12-06; fixed, never tuned), per municipality-day and index.
+
+    det: ECMWF and GFS rows (keys, model, fc_level, fc_level_api, fc_rain); ens: ECMWF ENS and GEFS rows (keys, model,
+    p_watch, p_warning, p_watch_api, p_warning_api, fc_rain = member mean). Four systems, equal weight: for L = Watch
+    and Warning, a deterministic model votes 1 if its level is >= L (0 otherwise), an ensemble votes its P(>= L);
+    multi-model P(>= L) = mean of the votes of the systems available there; level = highest L with P >= ENSEMBLE_P.
+    A system without a value (no row, missing P, level "no data") is left out; with fewer than MIN_SYSTEMS the
+    consensus has no value. Rain = mean of the available forecasts, same minimum. Returns keys, model, fc_rain, the four
+    P, fc_level, fc_level_api and n_systems / n_systems_api (systems used per index)."""
+    det = det[det.model.isin(DETERMINISTIC)]
+    ens = ens[ens.model.isin(ENSEMBLES)]
+    out = None
+    for ix, (lvl, _, pw, pa) in INDEX_COLS.items():
+        d = det[[*keys, 'model', lvl]].copy()
+        known = d[lvl] >= 0  # NaN and -1 ("no data") leave the system out
+        d[pw] = (d[lvl] >= 1).astype(float).where(known)
+        d[pa] = (d[lvl] >= 2).astype(float).where(known)
+        votes = pd.concat([d[[*keys, 'model', pw, pa]], ens[[*keys, 'model', pw, pa]]], ignore_index=True)
+        votes = votes[votes[pw].notna() & votes[pa].notna()]
+        g = votes.groupby(keys)
+        part = g[[pw, pa]].mean()
+        n = 'n_systems' if ix == 'EDI' else 'n_systems_api'
+        part[n] = g.model.nunique()
+        part.loc[part[n] < MIN_SYSTEMS, [pw, pa]] = float('nan')
+        part[lvl] = ensemble_level(part[pw], part[pa])
+        out = part if out is None else out.join(part, how='outer')
+    rain = pd.concat([det[[*keys, 'model', 'fc_rain']], ens[[*keys, 'model', 'fc_rain']]], ignore_index=True)
+    rain = rain[rain.fc_rain.notna()].groupby(keys).agg(fc_rain=('fc_rain', 'mean'), n=('model', 'nunique'))
+    rain = rain.fc_rain.where(rain.n >= MIN_SYSTEMS)
+    out = out.join(rain, how='outer') if out is not None else rain.to_frame()
+    cols = ['fc_rain', 'p_watch', 'p_warning', 'p_watch_api', 'p_warning_api', 'fc_level', 'fc_level_api']
+    out = out.reset_index().assign(model=MULTI)
+    for c in ('n_systems', 'n_systems_api'):
+        out[c] = out[c].fillna(0).astype(int)
+    out = out[[*keys, 'model', *cols, 'n_systems', 'n_systems_api']]
+    return out[out[cols].notna().any(axis=1)].reset_index(drop=True)
+
+
 def _consensus(det):
     """Consensus = the lower level of ECMWF and GFS (as on the map); rain = mean of the two forecasts."""
     keys = ['run_id', 'date', 'lead_days', 'codarea']
@@ -94,9 +146,10 @@ def _consensus(det):
 
 
 def verification_frame(con):
-    """Forecast municipality-days of all five models paired with the observed level, in the `verification` columns."""
+    """Forecast municipality-days of all six models paired with the observed level, in the `verification` columns."""
     det = pd.read_sql_query('SELECT * FROM verification', con)
-    det = det.assign(p_watch=float('nan'), p_warning=float('nan'), p_watch_api=float('nan'), p_warning_api=float('nan'))
+    nan = float('nan')
+    det = det.assign(p_watch=nan, p_warning=nan, p_watch_api=nan, p_warning_api=nan, n_systems=nan, n_systems_api=nan)
     frames = [det[VCOLS], _consensus(det)[VCOLS]]
     have = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'ensemble'")}
     if have:
@@ -111,7 +164,14 @@ def verification_frame(con):
         )
         ens['fc_level'] = ensemble_level(ens.p_watch, ens.p_warning)
         ens['fc_level_api'] = ensemble_level(ens.p_watch_api, ens.p_warning_api)
+        ens = ens.assign(n_systems=nan, n_systems_api=nan)
         frames.append(ens[VCOLS])
+        # multi-model consensus of each run, from the same rows (observed columns from the systems' rows)
+        keys = ['run_id', 'date', 'lead_days', 'codarea']
+        mm = multimodel(det, ens, keys)
+        obs = ['nome', 'corridors', 'obs_rain', 'obs_level', 'obs_level_api']
+        info = pd.concat([det[keys + obs], ens[keys + obs]], ignore_index=True).drop_duplicates(keys)
+        frames.append(mm.merge(info, on=keys)[VCOLS])
     return pd.concat([f for f in frames if len(f)], ignore_index=True) if any(len(f) for f in frames) else det[VCOLS]
 
 
