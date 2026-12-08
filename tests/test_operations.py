@@ -575,7 +575,8 @@ def test_forecast_page_models_indices_and_windows(lang):
         'Índice de potencial de inundação' if lang == 'pt' else 'Flood-potential index'
     )
     views = at.radio(key='_view')
-    names = ['Consenso' if lang == 'pt' else 'Consensus', 'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS']
+    multi = 'Consenso multimodelo' if lang == 'pt' else 'Multi-model consensus'
+    names = ['Consenso' if lang == 'pt' else 'Consensus', 'ECMWF', 'GFS', 'ECMWF ENS', 'GEFS', multi]
     # Consensus first and selected when the page opens
     assert views.value == 'consensus' and views.label == ('Modelo de previsão' if lang == 'pt' else 'Forecast model')
     assert views.options == names[: len(views.options)]  # names only: the accuracy is on the cards
@@ -584,7 +585,11 @@ def test_forecast_page_models_indices_and_windows(lang):
     help_ = PF.CONSENSUS_HELP[0 if lang == 'pt' else 1]
     card_names = re.findall(r'font-size:\.82rem">([^<]+?)(?: <span title="([^"]*)"[^>]*>\?</span>)?</div>', text)
     assert [n for n, _ in card_names][:3] == names[:3] and card_names[0][1] == help_
-    assert not any(h for _, h in card_names[1:])  # the other models have no '?' next to their name
+    # the multi-model consensus is a separate model, last, with its own '?'; the other models have none
+    tips = {n: h for n, h in card_names}
+    assert [n for n in tips if tips[n]] == ([names[0], multi] if multi in tips else [names[0]])
+    if multi in tips:
+        assert [n for n, _ in card_names][-1] == multi and tips[multi] == PF.MULTI_HELP[0 if lang == 'pt' else 1]
     window = (
         'Últimos 30 dias · previsões para 1 a 3 dias à frente'
         if lang == 'pt'
@@ -640,12 +645,16 @@ def test_forecast_page_models_indices_and_windows(lang):
     # the record sentence is no longer under the cards: it opens with the historical hit-rate card
     record = 'Histórico com chuva <b>observada</b>' if pt else 'Record with <b>observed</b> rainfall'
     assert [v for v in md if record in v] == [md[first('<div class="kpis compact">')]]
-    label = {'ECMWF': 'ECMWF', 'GFS': 'GFS', 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS'}
+    label = {'ECMWF': 'ECMWF', 'GFS': 'GFS', 'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS', 'Multi-model': multi}
     offered = [v for v, n in label.items() if n in views.options]
     assert offered[:2] == ['ECMWF', 'GFS']  # the ensembles are offered when the run published their probabilities
+    assert ('Multi-model' in offered) == ('ECMWF ENS' in offered)  # the multi-model consensus comes with them, last
     for v in offered:
         at.radio(key='_view').set_value(v).run()
         assert not at.exception, (v, [e.value for e in at.exception])
+        if v == 'Multi-model':  # its levels carry P and the number of systems (map tooltip, alert feed)
+            text = ' '.join(m.value for m in at.markdown)
+            assert ('Consenso multimodelo' if lang == 'pt' else 'Multi-model consensus') in text
     at.radio(key='_ix').set_value('EDI').run()
     assert not at.exception, [e.value for e in at.exception]
     for w in ('common', 'all'):
@@ -655,17 +664,20 @@ def test_forecast_page_models_indices_and_windows(lang):
 
 @pytest.mark.parametrize('lang', ['pt', 'en'])
 def test_consensus_question_mark_in_the_selector_and_query_default(lang):
-    """The selector draws a '?' after Consensus (its first option) with the card's definition on hover; the definition
-    does not say "merge" (MERGE is the observed-rainfall dataset); ?cen= still opens another model."""
+    """The selector draws a '?' after Consensus (its first option) and after the multi-model consensus (its last), with
+    the cards' definitions on hover; the definitions do not say "merge" (MERGE is the observed-rainfall dataset); ?cen=
+    still opens another model."""
     from streamlit.testing.v1 import AppTest
 
     from floodwatch import page_forecast as PF
 
     assert list(PF.VIEWS)[0] == 'consensus' and PF.DEFAULT_VIEW == 'consensus'
-    help_ = PF.CONSENSUS_HELP[0 if lang == 'pt' else 1]
-    assert 'merge' not in help_.lower() and '"' not in help_  # the text sits inside a CSS string
-    css = PF.consensus_mark_css(1)
-    assert css.count('.st-key-_view [role="radiogroup"] > div:nth-child(1) ') == 3 and 'content:"?"' in css
+    assert list(PF.VIEWS)[-1] == PF.VS.MULTI and set(PF.MODEL_HELP) == {'Consensus', PF.VS.MULTI}
+    for h in PF.MODEL_HELP.values():
+        help_ = h[0 if lang == 'pt' else 1]
+        assert 'merge' not in help_.lower() and '"' not in help_  # the text sits inside a CSS string
+    css = PF.option_mark_css(6, PF.MULTI_HELP)
+    assert css.count('.st-key-_view [role="radiogroup"] > div:nth-child(6) ') == 3 and 'content:"?"' in css
     at = AppTest.from_string('from floodwatch import page_forecast\npage_forecast.render()\n', default_timeout=300)
     at.session_state['lang'] = lang
     at.query_params['cen'] = 'GFS'
@@ -714,3 +726,40 @@ def test_briefing_and_how_we_calculate_use_the_card_wording(monkeypatch, lang):
     assert ('previsões para 1 a 3 dias à frente' if pt else 'forecasts 1 to 3 days ahead') in notes
     for old in ('acerto em eventos', 'event hit rate', 'detecção', 'alarm ratio', 'D+1–D+3 · 30 d'):
         assert old not in (brief['title'] + brief['line'] + brief['note'] + notes).lower()
+
+
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_multimodel_card_is_last_with_its_own_question_mark(lang):
+    """With a multi-model entry in the accuracy (placeholder numbers copied from GEFS, not a result), its card is the
+    last one and carries the multi-model rule as its '?'; Consensus stays the first card, with its own definition."""
+    from streamlit.testing.v1 import AppTest
+
+    from floodwatch import page_forecast as PF
+
+    script = """
+import copy
+import streamlit as st
+from floodwatch import page_forecast, verification_summary as VS
+_real = VS.accuracy
+def _acc(d, ix, w):
+    r = copy.deepcopy(_real(d, ix, w))
+    if 'GEFS' in r['models'] and VS.MULTI not in r['models']:
+        r['models'][VS.MULTI] = copy.deepcopy(r['models']['GEFS'])
+    return r
+st.cache_data.clear()
+VS.accuracy = _acc
+try:
+    page_forecast.render()
+finally:
+    VS.accuracy = _real
+    st.cache_data.clear()
+"""
+    at = AppTest.from_string(script, default_timeout=300)
+    at.session_state['lang'] = lang
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    text = ' '.join(m.value for m in at.markdown)
+    cards = re.findall(r'font-size:\.82rem">([^<]+?)(?: <span title="([^"]*)"[^>]*>\?</span>)?</div>', text)
+    k = 0 if lang == 'pt' else 1
+    assert cards[0] == ('Consenso' if lang == 'pt' else 'Consensus', PF.CONSENSUS_HELP[k])
+    assert cards[-1] == ('Consenso multimodelo' if lang == 'pt' else 'Multi-model consensus', PF.MULTI_HELP[k])

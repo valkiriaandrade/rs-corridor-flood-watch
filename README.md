@@ -212,15 +212,26 @@ From top to bottom:
   trigger).
 - **One filter bar:** flood-potential index (API first and default; EDI), weather model and day. The models are
   Consensus (first and selected when the page opens, also in the PDF briefing; the lower level of ECMWF and GFS, with
-  its definition in a "?" tooltip, as on its card), ECMWF, GFS, ECMWF ENS and GEFS, in that order everywhere (cards,
-  tables, chart legend), by name only (their accuracy is on the cards below); `?cen=` opens another model; the
+  its definition in a "?" tooltip, as on its card), ECMWF, GFS, ECMWF ENS, GEFS and the multi-model consensus (below;
+  its own "?" with the rule), in that order everywhere (cards, tables, chart legend), by name only (their accuracy is on the cards below); `?cen=` opens another model; the
   2024–2026 heavy-rain hit rate is in the help tooltip. Each day is the 24 h window ending at 09:00 Brasília time (12 UTC).
-- **Five accuracy cards** (the focus), under one line stating their window once ("Last 30 days · forecasts 1 to 3
+- **Six accuracy cards** (the focus), under one line stating their window once ("Last 30 days · forecasts 1 to 3
   days ahead"): per model, the **overall hit rate** (CSI) named next to the number, with its formula as a "?" tooltip
   (hits ÷ (hits + false alarms + missed events)); **Detected** (of the observed events, how many were forecast) and
   **False** (of the alerts issued, how many were not confirmed) on one line; the daily sparkline and the verified days
   in small text (events in the tooltip; "11 days*" marks a small sample, < 30 days; ⏳ "accumulating since <date>").
   The PDF briefing and *How we calculate* use the same names.
+- **Multi-model consensus** ("Consenso multimodelo"; decision log 2026-12-06, fixed rule, never tuned): a separate
+  model, after GEFS. The four systems with equal weight: for Watch and for Warning, ECMWF and GFS vote 1 if their level
+  reaches it, ECMWF ENS and GEFS vote their probability (same index); P = mean of the votes; level = highest with
+  P ≥ 0.5; rain = mean of the four forecasts. A system with no value for a municipality-day is left out (the number
+  used is recorded and shown, "4 de 4 sistemas"); at least 3 are required, so it reaches D+7 like the ensembles.
+  Derived from the archive from 25 Nov 2026 (no download of its own) and verified like the other models; with it
+  selected, the map, timeline and alert feed show its level and P. The Consensus (ECMWF and GFS) is unchanged and stays
+  first and default. Whether the multi-model consensus replaces it is decided by a comparison pre-registered in the
+  decision log (first 30 live issue days with all four systems after the merge, API, D+1–D+3: CSI not lower and false
+  alarm ratio at most 3 points higher), run by hand with `python -m floodwatch.multimodel_check` (runbook) and reviewed
+  before any switch.
 - **Current status and historical record**, right below the accuracy cards and above the map: one compact row of five
   equal-height cards that open on click (corridors at Warning and at Watch, affected municipalities, critical day,
   historical hit rate). The historical card's details start with the record with observed rainfall (S2iD 2013–2024
@@ -233,13 +244,13 @@ From top to bottom:
   the ensemble horizon (D+7) is shorter than the deterministic one.
 - **Timeline** (corridor × day, ECMWF, GFS and the selected ensemble) and the **alert feed**, with *How to read* and the
   executive briefing.
-- **Model accuracy in detail** (continuous monitoring): the daily overall hit rate of the five models with the selected
-  model highlighted, a window selector (last 30 days, the period common to all five models, each model's whole
+- **Model accuracy in detail** (continuous monitoring): the daily overall hit rate of the six models with the selected
+  model highlighted, a window selector (last 30 days, the period common to all six models, each model's whole
   archive) and one sentence naming the best recent model (on the common period once every model has 10 days there).
   Collapsed below:
   - *Full table:* overall hit rate (CSI), detected, false (false alarm ratio), rain bias and mean rain error at D+1, D+2 and D+3 with verified
     days and events; the ensemble Brier scores for P(Watch) and P(Warning); the 2024–2026 heavy-rain verification.
-  - *How we calculate:* all five models are verified the same way (the forecast level vs the same rule on observed
+  - *How we calculate:* all six models are verified the same way (the forecast level vs the same rule on observed
     MERGE rainfall, on the same days, with the latest forecast issued before each day); the ensemble level is the
     highest level reached with probability ≥ 0.5 (fixed rule, [protocol §9.7](docs/protocol.md)) and ensemble rain is
     the member mean; grids; sample notes; provisional days (preliminary MERGE).
@@ -259,7 +270,7 @@ From top to bottom:
       share is naturally high and is not the false-alarm rate of the cards;
     - a collapsed list of all RS records (event and registration dates, COBRADE, in or out of a corridor).
 - **Executive briefing (PDF, A4, two pages):**
-  - *page 1:* how the models are verifying now (30-day hit rate of the five models), bottom line per corridor, map,
+  - *page 1:* how the models are verifying now (30-day hit rate of the six models), bottom line per corridor, map,
     municipalities to watch, logistics references, model agreement and reliability;
   - *page 2:* the coming days, one row per 24 h window, with ECMWF/GFS rainfall, corridor levels, municipalities at
     Warning and a rainfall chart.
@@ -445,7 +456,7 @@ flowchart LR
 | `forecast` | Daily run: refresh MERGE, basin rainfall, ECMWF/GFS 12 UTC runs (06/00 UTC fallback, paced requests), apply the rules |
 | `ensemble` | ECMWF ENS and GEFS member rainfall → per-municipality P(Watch), P(Warning), archived daily (§9.7) |
 | `forecast_db` | SQLite archive of every run (schema in `sql/`), observed vs forecast verification views, `verification.json` |
-| `verification_summary` | The same continuous verification for ECMWF, GFS, Consensus and the ensembles; `verification_daily.csv`; accuracy windows for the dashboard |
+| `verification_summary` | The same continuous verification for ECMWF, GFS, Consensus, the multi-model consensus (`multimodel`) and the ensembles; `verification_daily.csv`; accuracy windows for the dashboard |
 | `s2id_records` | S2iD export parsing (event date from the protocol, registration lag, corridor membership) and the official-records summary for the dashboard |
 | `official_records` | Weekly check of the Atlas Digital download page for a new S2iD release (auto-loaded); S2iD "Danos informados" export; preliminary flood reports |
 | `hindcast` | Past ECMWF/GFS runs 2024–2025 → levels by lead time (§9.5) and quantile-mapping bias correction (§9.6) |
@@ -496,7 +507,7 @@ the levels computed from forecast rainfall are verified prospectively, from Nove
   the grid-check statistics; plus the operational paths of the daily job: Open-Meteo run selection and its 06/00 UTC
   fallback (fake responses), the catch-up dates keyed on the issue day, the mixed-initialisation flag (log,
   `latest.json`, dashboard chip, PDF note), the SQLite archive writes, the verification pairing, the archive check,
-  the continuous verification of the five models (windows, counts, provisional days, best model, sample notes, ensemble
+  the continuous verification of the six models (windows, counts, provisional days, best model, sample notes, ensemble
   levels with API and EDI probabilities, Brier scores), the S2iD records (protocol date, registration lag, corridor
   membership, pre-archive records, archived forecasts per model and lead, preliminary reports, alarms without a
   record, the base rate over all corridor municipality-days), and both dashboard pages with every model, index and window

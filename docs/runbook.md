@@ -61,8 +61,9 @@ If CPTEC is unreachable the local MERGE files are kept; Open-Meteo is required. 
 probabilities (ECMWF ENS and GEFS on the 180-point 0.5° grid, table `ensemble`, protocol §9.7; about 20 min, and a
 failure is printed but never blocks the forecast; ECMWF ENS from ECMWF Open Data, see *ECMWF ENS source* below); this run's probabilities also go to
 `runs/<utc>/ensemble_levels.csv` for the dashboard. Last, `forecast_db.write_summary` writes `verification.json`
-and `verification_daily.csv` (the same verification for ECMWF, GFS, Consensus, ECMWF ENS and GEFS, per day, model,
-lead and index), and `official_records.json` (the S2iD export vs the rule on observed rainfall and the archived
+and `verification_daily.csv` (the same verification for ECMWF, GFS, Consensus, the multi-model consensus, ECMWF ENS
+and GEFS, per day, model, lead and index; the multi-model consensus is derived from the archived runs each time,
+decision log 2026-12-06), and `official_records.json` (the S2iD export vs the rule on observed rainfall and the archived
 forecasts, `floodwatch.s2id_records`), all published with the run. Today's run also writes
 `data/processed/forecast/observed_levels.csv` (the frozen rule on observed MERGE rainfall for the last 75 days; not
 published, used for that summary). A cloud run takes about 20 min in total.
@@ -152,6 +153,20 @@ published, used for that summary). A cloud run takes about 20 min in total.
   Rebuild from the run folders: `python -m floodwatch.forecast_db ingest-all` (the daily task prunes folders older
   than 30 days, so the SQLite file — not the folders — is the long-term archive; back it up before rebuilding). Load official records of a new Atlas
   release: `python -m floodwatch.forecast_db events <atlas.csv>`.
+- **Multi-model consensus vs the current Consensus** (comparison pre-registered in the decision log, 2026-12-06). Run it
+  by hand on the authoritative archive. It is not scheduled and switches nothing:
+
+  ```
+  git fetch origin main archive
+  git show origin/archive:forecasts.sqlite > forecasts-archive.sqlite
+  python -m floodwatch.multimodel_check --db forecasts-archive.sqlite
+  ```
+
+  It reads the merge time of the multi-model PR from `origin/main`; `--merged-at` overrides it. Until 30 live issue
+  days with all four systems exist, and final MERGE covers the last D+3, it only prints progress. Then it appends the
+  result (API, D+1–D+3: CSI and FAR of both models, the verdict, and official records as descriptive) as a row of the
+  decision log in `docs/protocol.md`, once; `--dry-run` prints it without writing. Commit that row in a PR. A switch of
+  the first/default model, if the criterion is met, is a separate PR after review.
 
 ## Reproducibility
 
