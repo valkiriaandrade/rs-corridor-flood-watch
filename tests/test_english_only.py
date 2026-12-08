@@ -148,7 +148,6 @@ IDENTIFIERS = {
     'episodio',
     'avaliado',
     'tipo',
-    'tipo_en',
     'fonte',
     'observacao',
     'Protocolo_S2iD',

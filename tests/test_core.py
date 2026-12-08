@@ -142,7 +142,7 @@ def test_preliminary_reports_keep_only_water_events_in_corridor_municipalities(t
     from floodwatch import official_records
 
     f = tmp_path / 'reports.csv'
-    reports_raw = (  # in the file's format: Portuguese header and types
+    reports_raw = (  # the file's Portuguese format before 2026-12-08, still read
         'date,municipio,tipo,fonte,url,observacao\n'
         '2026-11-05,caxias do sul,Alagamento,x,,\n'  # accents/case-insensitive match, kept
         '2026-11-05,Lajeado,granizo,x,,\n'  # hail is not a flood type, dropped
@@ -152,3 +152,17 @@ def test_preliminary_reports_keep_only_water_events_in_corridor_municipalities(t
     monkeypatch.setattr(official_records, 'REPORTS', f)
     r = official_records.preliminary_reports()
     assert r.nome.tolist() == ['Caxias do Sul'] and r.date.tolist() == ['2026-11-05']
+    assert r.tipo.tolist() == ['urban flooding']
+
+    f.write_text(  # the current English format
+        'date,municipality,type,source,url,note\n'
+        '2026-11-06,Lajeado,Flash flood,Civil Defence bulletin,,\n'
+        '2026-11-06,Canoas,hail,x,,\n',  # not a flood type, dropped
+        encoding='utf-8',
+    )
+    r = official_records.preliminary_reports()
+    assert (r.nome.tolist(), r.tipo.tolist(), r.fonte.tolist()) == (
+        ['Lajeado'],
+        ['flash flood'],
+        ['Civil Defence bulletin'],
+    )

@@ -26,6 +26,14 @@ Every downloaded file has a sibling `.http.json` with URL, download time, size a
 
 The repository is in English. Portuguese appears only in the dashboard's PT-BR translation strings, in the
 third-party files under `data/raw/` (kept as received), and in the names and identifiers below.
+
+Two files under `data/raw/` are not downloads:
+- `reports/preliminary_reports.csv` is written by this project (filled by hand), so it is in English since
+  2026-12-08: `date,municipality,type,source,url,note`, types `urban flooding`, `flash flood`, `riverine flood`.
+  The reader also accepts the earlier Portuguese header (`municipio`, `tipo`, `fonte`, `observacao`) and types
+  (`alagamento`, `enxurrada`, `inundação`, `cheia`).
+- `road_impacts/impact_precision_review.csv` was compiled in the preceding project and is kept as received: its
+  header is English; some labels and the quoted evidence are in Portuguese.
 `tests/test_english_only.py` fails if Portuguese text appears anywhere else.
 
 **Brazilian names, kept as they are:**
@@ -58,7 +66,6 @@ accumulated on the pavement, and "Chuva", rain).
 | `municipio`, `data`, `nivel_max_d-2_a_d`, `primeiro_dia_atencao_ate_7d_antes`, `status`, `episodio` | `road_check.csv`, `road_check_API.csv` | municipality, date, highest level from D−2 to D, earliest day at Watch or above in the 7 days before (negative = days before the impact), status, episode |
 | `status` = `'avaliado'` / `'sem data ou município no corredor'` / `'fora do período (2013–2024)'` | same | evaluated / no date or municipality outside the corridors / outside the study period |
 | `atencao`, `alerta`, `atencao_ou_alerta` | `level_lift.json`, `level_lift_API.json` | Watch, Warning, Watch or Warning |
-| `date`, `municipio`, `tipo`, `fonte`, `url`, `observacao`; types `alagamento`, `enxurrada`, `inundação` | `data/raw/reports/preliminary_reports.csv` | date, municipality, type, source, URL, note; urban flooding, flash flood, riverine flood |
 | `Protocolo_S2iD`, `Nome_Municipio`, `Cod_Cobrade`, `Status` = `Reconhecido` / `Registro`; `Município` | `events.csv`, `events_2025.csv`; the S2iD export | S2iD protocol, municipality name, COBRADE code, status recognised / registered; municipality |
 | `Codigo`, `Nome`, `RioNome`, `AreaDrenagem` | `ana_stations.csv` (ANA field names) | station code, station name, river name, drainage area (km²) |
 

@@ -125,8 +125,8 @@ published, used for that summary). A cloud run takes about 20 min in total.
   `python -m floodwatch.ens_source_check evaluate` (cached runs in `data/raw/ens_opendata/`; `live YYYY-MM-DD` fetches a
   new 12 UTC run from both sources while Open-Meteo still serves it).
 - **Flood occurrences.** Preliminary reports go in `data/raw/reports/preliminary_reports.csv`
-  (columns `date`, `municipio`, `tipo`, `fonte`, `url`, `observacao`: date, municipality, type, source, URL, note; types `alagamento`,
-  `enxurrada`, `inundação`: urban flooding, flash flood, riverine flood). Each run checks, at most once a
+  (columns `date,municipality,type,source,url,note`; types `urban flooding`, `flash flood`, `riverine flood`; files in
+  the Portuguese format used before 2026-12-08 are still read). Each run checks, at most once a
   week, the Atlas Digital download page (`floodwatch.official_records`); a new S2iD release is downloaded with
   provenance and loaded into the archive (`data/raw/atlas/official_release.json`). The public S2iD report "Danos
   informados" (RS, flood COBRADEs, last 60 days of registrations) is exported with a headless Microsoft Edge driven by

@@ -9,9 +9,11 @@ about once a year. `update()` looks at its download page at most once every CHEC
 appears it is downloaded (with provenance) and its flood-type records (COBRADE 12100/12200/12300/13214) for the
 corridor municipalities are loaded into the forecast archive. A release covers every date up to 31 Dec of <last>.
 
-Preliminary: data/raw/reports/preliminary_reports.csv, filled by hand from Civil Defence bulletins and the press
-(date, municipality, type, source, url). Only water-related types count (`alagamento`, `enxurrada`, `inundação`: urban flooding, flash flood, riverine flood). For dates
-covered by an official release, the official records replace the preliminary ones.
+Preliminary: data/raw/reports/preliminary_reports.csv, written by this project: filled by hand from Civil Defence
+bulletins and the press (date, municipality, type, source, url, note). Only water-related types count (urban flooding,
+flash flood, riverine flood). The file was in Portuguese until 2026-12-08; its old header and types are still read
+(REPORT_COLUMNS_PT, FLOOD_TYPES_PT). For dates covered by an official release, the official records replace the
+preliminary ones.
     python -m floodwatch.official_records              # check now (ignores the weekly interval) and reload the reports
     python -m floodwatch.official_records export-s2id  # S2iD export only (the PC in Brazil, scripts/s2id_export.ps1)
 
@@ -35,7 +37,15 @@ BASE = 'https://atlasdigital.mdr.gov.br/'
 RELEASE = re.compile(r'arquivos/\d{4}/(BD_Atlas_(\d{4})_(\d{4})_v[\d.]+_(\d{4})\.(\d{2})\.(\d{2})_Consolidado\.csv)')
 STATE = ATLAS / 'official_release.json'
 REPORTS = RAW / 'reports' / 'preliminary_reports.csv'
-FLOOD_TYPES = {'alagamento', 'enxurrada', 'inundacao', 'cheia'}
+FLOOD_TYPES = {'urban flooding', 'flash flood', 'riverine flood'}  # preliminary report types that count
+# Read mapping for reports written in Portuguese (the file's format before 2026-12-08): header and types.
+REPORT_COLUMNS_PT = {'municipio': 'municipality', 'tipo': 'type', 'fonte': 'source', 'observacao': 'note'}
+FLOOD_TYPES_PT = {
+    'alagamento': 'urban flooding',
+    'enxurrada': 'flash flood',
+    'inundacao': 'riverine flood',
+    'cheia': 'riverine flood',
+}
 CHECK_DAYS = 7
 UA = {'User-Agent': 'rs-corridor-flood-watch/1.0 (research)'}
 
@@ -277,18 +287,21 @@ def update_s2id(force=False):
 
 
 def preliminary_reports():
-    """Water-related preliminary reports in the corridor municipalities: date, codarea, nome, tipo, fonte, url."""
+    """Water-related preliminary reports in the corridor municipalities: date, codarea, nome, tipo, fonte, url
+    (`tipo` = the English type, `fonte` = the report's source; the names of the archive's occurrence columns)."""
     cols = ['date', 'codarea', 'nome', 'tipo', 'fonte', 'url']
     if not REPORTS.exists():
         return pd.DataFrame(columns=cols)
-    r = pd.read_csv(REPORTS, dtype=str).fillna('')
+    r = pd.read_csv(REPORTS, dtype=str).fillna('').rename(columns=REPORT_COLUMNS_PT)
     units = pd.read_csv(STUDY / 'units.csv', dtype=str)
     by_name = {_plain(n): (c, n) for c, n in zip(units.codarea, units.nome)}
-    r['key'] = r.municipio.map(_plain)
-    unknown = sorted(set(r.loc[~r.key.isin(by_name), 'municipio']))
+    r['key'] = r.municipality.map(_plain)
+    unknown = sorted(set(r.loc[~r.key.isin(by_name), 'municipality']))
     if unknown:
         print('reports outside the corridor municipalities (ignored):', unknown)
-    r = r[r.key.isin(by_name) & r.tipo.map(_plain).isin(FLOOD_TYPES)].copy()
+    r['tipo'] = r['type'].map(_plain).map(lambda t: FLOOD_TYPES_PT.get(t, t))
+    r['fonte'] = r['source']
+    r = r[r.key.isin(by_name) & r.tipo.isin(FLOOD_TYPES)].copy()
     r['codarea'] = r.key.map(lambda k: by_name[k][0])
     r['nome'] = r.key.map(lambda k: by_name[k][1])
     r['date'] = pd.to_datetime(r.date).dt.strftime('%Y-%m-%d')
