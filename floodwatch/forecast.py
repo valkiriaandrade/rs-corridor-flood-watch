@@ -343,7 +343,7 @@ def run(issue=None, observed=None, states=None):
         'units': len(units),
         'backfill': issue is not None,
         **{k: v for k, v in check.items() if k != 'inits'},
-        'note': 'Regras validadas com chuva observada (MERGE V07B final, 2013-2024); na previsão herdam o erro do modelo.',
+        'note': 'Rules validated with observed rainfall (MERGE V07B final, 2013-2024); with forecast rainfall they inherit the model error.',
     }
     (run_dir / 'metadata.json').write_text(json.dumps(meta, indent=1, default=str), encoding='utf-8')
     if issue is None:

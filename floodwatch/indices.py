@@ -79,7 +79,7 @@ def compute(series, calibration_start, calibration_end, analysis_date):
         'missing_rain_days': int(np.isnan(values).sum()),
         'pe_valid_days': int(np.isfinite(pe_g).sum()),
         'edi_valid_days': int(np.isfinite(edi_g).sum()),
-        'interpretation': 'umidade antecedente; sem limiar, probabilidade ou confirmação de inundação',
+        'interpretation': 'antecedent moisture; no threshold, probability or flood confirmation',
     }
     meta['missing_rain_days_by_year'] = {
         str(year): int(series[series.index.year == year].isna().sum()) for year in sorted(set(series.index.year))

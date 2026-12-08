@@ -10,7 +10,7 @@ appears it is downloaded (with provenance) and its flood-type records (COBRADE 1
 corridor municipalities are loaded into the forecast archive. A release covers every date up to 31 Dec of <last>.
 
 Preliminary: data/raw/reports/preliminary_reports.csv, filled by hand from Civil Defence bulletins and the press
-(date, municipality, type, source, url). Only water-related types count (alagamento, enxurrada, inundação). For dates
+(date, municipality, type, source, url). Only water-related types count (`alagamento`, `enxurrada`, `inundação`: urban flooding, flash flood, riverine flood). For dates
 covered by an official release, the official records replace the preliminary ones.
     python -m floodwatch.official_records              # check now (ignores the weekly interval) and reload the reports
     python -m floodwatch.official_records export-s2id  # S2iD export only (the PC in Brazil, scripts/s2id_export.ps1)

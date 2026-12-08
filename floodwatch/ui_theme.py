@@ -16,16 +16,16 @@ C = {
     'accent2': '#2E5E8C',
     'header': '#0F1B2D',
     'normal': '#3F8A6B',
-    'atencao': '#D3961E',
-    'alerta': '#B83A3A',
+    'watch': '#D3961E',
+    'warning': '#B83A3A',
     'nodata': '#B8C2CE',
     'ECMWF': '#1F6FB2',
     'GFS': '#7A4FB3',
     'merge': '#0F1B2D',
 }
-LEVEL_COLOR = [C['normal'], C['atencao'], C['alerta']]
+LEVEL_COLOR = [C['normal'], C['watch'], C['warning']]
 LEVEL_TEXT = ['#FFFFFF', '#0F1B2D', '#FFFFFF']
-LEVEL_NAME = ['Normal', 'Atenção', 'Alerta']
+LEVEL_NAME_PT = ['Normal', 'Atenção', 'Alerta']
 LEVEL_RGB = [[63, 138, 107], [211, 150, 30], [184, 58, 58]]
 
 CSS = f"""
@@ -171,7 +171,7 @@ LEVEL_NAME_EN = ['Normal', 'Watch', 'Warning']
 
 
 def level_names():
-    return LEVEL_NAME_EN if lang() == 'en' else LEVEL_NAME
+    return LEVEL_NAME_EN if lang() == 'en' else LEVEL_NAME_PT
 
 
 def nodata_name():
@@ -271,7 +271,7 @@ def legend():
     )
 
 
-WEEKDAYS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']
+WEEKDAYS_PT = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']
 WEEKDAYS_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 
@@ -282,4 +282,4 @@ def day_label(d):
     t = pd.Timestamp(d)
     if lang() == 'en':
         return f'{WEEKDAYS_EN[t.weekday()]} {t:%d %b}'
-    return f'{WEEKDAYS[t.weekday()]} {t:%d/%m}'
+    return f'{WEEKDAYS_PT[t.weekday()]} {t:%d/%m}'

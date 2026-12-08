@@ -10,7 +10,7 @@ import pydeck as pdk
 import streamlit as st
 
 from . import ui_theme as T, verification_summary as VS
-from .exposure import ACTIONS, ACTIONS_EN, NODES
+from .exposure import ACTIONS_EN, ACTIONS_PT, NODES
 from .paths import FORECAST as FC, ROOT, SPATIAL, STUDY
 from .rules import run_rules
 
@@ -88,7 +88,7 @@ def river_skill(ix, with_trigger):
 
 
 def rule_text(thr, fv, ix):
-    """'EDI ≥ 1,26 ou chuva de 3 dias ≥ 61 mm' (Watch condition) in the current language."""
+    """'EDI ≥ 1.26 or 3-day rain ≥ 61 mm' (Watch condition) in the current language."""
     base = f'{ix} ≥ {fv(thr["attention"])}'
     if thr.get('trigger_p3_mm') is None:
         return base
@@ -871,7 +871,7 @@ def official_records_section(ix):
             res = i['outcome'].get(m, {}).get(ix)
             res_txt = {
                 'hit': f'<b style="color:{T.C["normal"]}">{tr("acerto", "hit")}</b>',
-                'missed': f'<b style="color:{T.C["alerta"]}">{tr("perdido", "missed")}</b>',
+                'missed': f'<b style="color:{T.C["warning"]}">{tr("perdido", "missed")}</b>',
             }.get(res, '<span class="muted">–</span>')
             prob = ''
             p = f[min(f, key=int)].get('p', {}).get(ix) if m in VS.PROBABILISTIC else None
@@ -1033,7 +1033,7 @@ def mixed_notice(meta):
     label = T.tr('⚠ rodadas de dias diferentes', '⚠ runs from different days')
     which = ' · '.join(f'{T.esc(m)} {dm(inits[m])}' for m in off)
     return (
-        f'<span class="badge" title="{T.esc(tip)}" style="border-color:{T.C["atencao"]};'
+        f'<span class="badge" title="{T.esc(tip)}" style="border-color:{T.C["watch"]};'
         f'background:#FFF6E0"><b>{label}</b> · {which}</span>'
     )
 
@@ -1090,7 +1090,7 @@ def combine(df, view, ens=None, ix='EDI'):
 
 
 def prob_text(level, p):
-    """'Atenção 70%' (level reached and its probability); Normal: 'P(atenção) 20%'."""
+    """'Watch 70%' (level reached and its probability); Normal: 'P(Watch) 20%'. In the current language."""
     if p is None or p != p:
         return ''
     if level >= 1:
@@ -1099,8 +1099,8 @@ def prob_text(level, p):
 
 
 def ens_rain_text(r):
-    """'chuva média 12 mm (p90 30 mm)' for an ensemble municipality-day; multi-model consensus: 'chuva média 12 mm
-    (4 de 4 sistemas)'."""
+    """'mean rain 12 mm (p90 30 mm)' for an ensemble municipality-day; multi-model consensus: 'mean rain 12 mm
+    (4 of 4 systems)'. In the current language."""
     n = getattr(r, 'n_sys', float('nan'))
     if n == n:
         return (
@@ -1146,7 +1146,7 @@ def deck(units, roads, levels_day, nodes, ix='EDI', refs=None):
     u = units.merge(levels_day[['codarea', 'level', 'P3', 'VAL'] + extra], on='codarea', how='left')
     u['level'] = u.level.fillna(-1).astype(int)
     u['fill'] = u.level.map(lambda l: T.LEVEL_RGB[l] + [165] if l >= 0 else [184, 194, 206, 90])
-    u['nivel'] = u.level.map(lambda l: T.level_names()[l] if l >= 0 else T.nodata_name().lower())
+    u['level_name'] = u.level.map(lambda l: T.level_names()[l] if l >= 0 else T.nodata_name().lower())
 
     def info(r):
         if hasattr(r, 'prob') and r.prob == r.prob:  # ensemble: level probability and member rain
@@ -1155,7 +1155,7 @@ def deck(units, roads, levels_day, nodes, ix='EDI', refs=None):
         return f'P3: {p3} · {ix}: {fmt_index(r.VAL, ix, refs)}'
 
     u['info'] = [info(r) for r in u.itertuples()] if len(u) else []
-    geo = json.loads(u[['nome', 'corridors', 'nivel', 'info', 'fill', 'geometry']].to_json())
+    geo = json.loads(u[['nome', 'corridors', 'level_name', 'info', 'fill', 'geometry']].to_json())
     paths = [
         {
             'path': [
@@ -1193,7 +1193,7 @@ def deck(units, roads, levels_day, nodes, ix='EDI', refs=None):
         ),
     ]
     tooltip = {
-        'html': '<b>{nome}</b> {municipio}<br/>{nivel} {tipo}<br/>{info}<br/>{corridors} {rota}',
+        'html': '<b>{nome}</b> {municipality}<br/>{level_name} {kind}<br/>{info}<br/>{corridors} {route}',
         'style': {'backgroundColor': T.C['panel'], 'color': T.C['text'], 'fontSize': '12px'},
     }
     view = pdk.ViewState(latitude=-30.0, longitude=-52.6, zoom=5.9, pitch=0)
@@ -1207,7 +1207,7 @@ def deck(units, roads, levels_day, nodes, ix='EDI', refs=None):
 
 def timeline(ctab_by_model):
     data = pd.concat([t.assign(model=m) for m, t in ctab_by_model.items()])
-    data['nivel'] = data.level.map(T.level_name)
+    data['level_name'] = data.level.map(T.level_name)
     data['dia'] = data.date.map(dm)
     data['linha'] = data.BR + ' · ' + data.model.map(model_name)
     data['prob'] = [
@@ -1222,14 +1222,14 @@ def timeline(ctab_by_model):
             x=alt.X('dia:O', title=None, sort=day_order, axis=alt.Axis(labelColor=T.C['muted'], labelAngle=0)),
             y=alt.Y('linha:N', title=None, axis=alt.Axis(labelColor=T.C['text'], labelLimit=160)),
             color=alt.Color(
-                'nivel:N',
+                'level_name:N',
                 scale=alt.Scale(domain=T.level_names() + [T.nodata_name()], range=T.LEVEL_COLOR + [T.C['nodata']]),
                 legend=None,
             ),
             tooltip=[
                 alt.Tooltip('linha:N', title=T.tr('Corredor · modelo', 'Corridor · model')),
                 alt.Tooltip('dia:O', title=T.tr('Dia (12 UTC)', 'Day (12 UTC)')),
-                alt.Tooltip('nivel:N', title=T.tr('Nível', 'Level')),
+                alt.Tooltip('level_name:N', title=T.tr('Nível', 'Level')),
                 alt.Tooltip('n_att:Q', title=T.tr('Municípios ≥ atenção', 'Municipalities ≥ Watch')),
                 alt.Tooltip('n_alert:Q', title=T.tr('Municípios em alerta', 'Municipalities at Warning')),
                 alt.Tooltip('prob:N', title=T.tr('Ensemble: maior probabilidade', 'Ensemble: highest probability')),
@@ -1238,7 +1238,7 @@ def timeline(ctab_by_model):
     )
     text = chart.mark_text(fontSize=11, fontWeight='bold').encode(
         text=alt.Text('n_att:Q'),
-        color=alt.condition(alt.datum.nivel == T.level_names()[1], alt.value('#0F1B2D'), alt.value('#FFFFFF')),
+        color=alt.condition(alt.datum.level_name == T.level_names()[1], alt.value('#0F1B2D'), alt.value('#FFFFFF')),
     )
     return (
         (chart + text)
@@ -1698,9 +1698,9 @@ def render():
         nodes = []
         names = units.set_index('nome')
         for n in NODES:
-            if n['municipio'] in names.index:
-                g = names.loc[n['municipio']].geometry.representative_point()
-                nodes.append({**n, 'tipo': n['tipo_en'] if en else n['tipo'], 'lon': g.x, 'lat': g.y})
+            if n['municipality'] in names.index:
+                g = names.loc[n['municipality']].geometry.representative_point()
+                nodes.append({**n, 'kind': n['kind_en'] if en else n['kind_pt'], 'lon': g.x, 'lat': g.y})
         st.pydeck_chart(
             deck(
                 units,
@@ -1724,9 +1724,10 @@ def render():
             lvl = int(today.level.iloc[0]) if len(today) else 0
             pk = t.sort_values(['level', 'n_att'], ascending=False).iloc[0] if len(t) else None
             hubs = [
-                n['municipio']
+                n['municipality']
                 for n in nodes
-                if br in n['rota'] and levels[(levels.date == day) & (levels.nome == n['municipio'])].level.max() >= 1
+                if br in n['route']
+                and levels[(levels.date == day) & (levels.nome == n['municipality'])].level.max() >= 1
             ]
             on_br = levels[levels.corridors.str.split('/').apply(lambda x: br in x)]
             # day strip: each day is a link that selects that day for the whole page (map, cards and lists)
@@ -1769,7 +1770,7 @@ def render():
                 f'<div class="row"><span>{T.tr("Pico no horizonte", "Peak within the horizon")}</span><b>{T.level_name(int(pk.level)) if pk is not None else "—"}'
                 f'{" · " + dm(pk.date) if pk is not None and pk.level > 0 else ""}</b></div>'
                 f'<div class="row"><span>{T.tr("Polos expostos", "Exposed hubs")}</span><b>{", ".join(hubs) if hubs else T.tr("nenhum", "none")}</b></div>'
-                f'<div class="action">{T.esc(T.tr(ACTIONS[lvl], ACTIONS_EN[lvl]))}</div><span class="hint">{T.tr("ver municípios e dias", "view municipalities and days")}</span></summary>'
+                f'<div class="action">{T.esc(T.tr(ACTIONS_PT[lvl], ACTIONS_EN[lvl]))}</div><span class="hint">{T.tr("ver municípios e dias", "view municipalities and days")}</span></summary>'
                 f'<div class="d"><div class="section" style="margin-top:0">{T.tr("Nível do corredor por dia", "Corridor level by day")}</div>'
                 f'{day_block}'
                 + T.tr(

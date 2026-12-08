@@ -210,7 +210,7 @@ def _day(d, lang, long=False):
 
 def _ix(x, p, lang, alert=None):
     """Index value: EDI is dimensionless (2 decimals), API is in mm (1 decimal). A value just below the Warning
-    threshold that rounds to it prints as '< alerta' so it never contradicts the level column."""
+    threshold that rounds to it prints as '< Warning' (in the briefing's language) so it never contradicts the level column."""
     d = 1 if p == 'API' else 2
     if alert is not None and x < alert and round(x, d) >= round(alert, d):
         return '< alerta' if lang == 'pt' else '< Warning'
@@ -413,15 +413,15 @@ def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, 
     hub_y = y
     exposed = []
     for n in NODES:
-        lv = levels[levels.nome == n['municipio']].level
+        lv = levels[levels.nome == n['municipality']].level
         if len(lv):
             exposed.append((int(lv.max()), n))
     exposed.sort(key=lambda z: -z[0])
     for lvl, n in exposed[: 4 if accuracy else 6]:
         ax.add_patch(Rectangle((0.05, hub_y - 0.0095), 0.008, 0.008, color=_color(lvl)))
-        tipo = n.get('tipo_en', n['tipo']) if lang == 'en' else n['tipo']
-        text(0.063, hub_y, f'{n["municipio"]} · {t["levels"][lvl]}', 7.3, 'bold')
-        text(0.063, hub_y - 0.0118, textwrap.shorten(f'{tipo} · {n["rota"]}', 60, placeholder='…'), 6.7, color=MUTED)
+        kind = n['kind_en'] if lang == 'en' else n['kind_pt']
+        text(0.063, hub_y, f'{n["municipality"]} · {t["levels"][lvl]}', 7.3, 'bold')
+        text(0.063, hub_y - 0.0118, textwrap.shorten(f'{kind} · {n["route"]}', 60, placeholder='…'), 6.7, color=MUTED)
         hub_y -= 0.026
     my = y
     for br in CORR:

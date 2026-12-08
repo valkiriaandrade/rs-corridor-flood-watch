@@ -33,7 +33,7 @@ PROB_COLS = {'EDI': ('p_watch', 'p_warning'), 'API': ('p_watch_api', 'p_warning_
 
 
 def parse_export(path):
-    """Records of the S2iD export with the flood COBRADEs: protocol, codarea, municipio, date (event, from the
+    """Records of the S2iD export with the flood COBRADEs: protocol, codarea, `municipio`, date (event, from the
     protocol), registered (ISO date), cobrade, cobrade_label, lag_days (registration - event)."""
     from .official_records import read_s2id
 

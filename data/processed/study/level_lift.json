@@ -1,5 +1,5 @@
 {
- "population": "todos os munic\u00edpio-dias 2013-2024 com EDI v\u00e1lido (in-sample: regra final)",
+ "population": "all municipality-days 2013-2024 with a valid EDI (in-sample: final rule)",
  "index": "EDI",
  "rule": {
   "index": "EDI",

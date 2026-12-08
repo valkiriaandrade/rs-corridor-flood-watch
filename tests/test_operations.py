@@ -418,7 +418,8 @@ def test_forecast_page_header_carries_the_mixed_runs_chip():
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     header = next(m.value for m in at.markdown if 'class="topbar"' in m.value)
-    assert 'rodadas de dias diferentes' in header and 'ECMWF ENS 28/11' in header  # an ensemble from another day
+    chip_pt = 'rodadas de dias diferentes'  # the chip on the PT-BR page
+    assert chip_pt in header and 'ECMWF ENS 28/11' in header  # an ensemble from another day
 
 
 def test_briefing_marks_mixed_runs():
@@ -596,7 +597,8 @@ def test_forecast_page_models_indices_and_windows(lang):
         else 'Last 30 days · forecasts 1 to 3 days ahead'
     )
     assert text.count(window) == 1  # stated once, above the cards
-    assert 'D+1–D+3 · 30 d' not in text and 'acerto em eventos' not in text and 'event hit rate' not in text
+    retired_pt = 'acerto em eventos'  # the PT-BR name the cards no longer use
+    assert 'D+1–D+3 · 30 d' not in text and retired_pt not in text and 'event hit rate' not in text
     assert ('Acerto dos modelos em detalhe' if lang == 'pt' else 'Model accuracy in detail') in text
     # cards: the overall hit rate named next to it (with its formula as tooltip), detected and false on one line
     csi = 'Acerto geral' if lang == 'pt' else 'Overall hit rate'
@@ -724,7 +726,8 @@ def test_briefing_and_how_we_calculate_use_the_card_wording(monkeypatch, lang):
     assert ('<b>Detectou</b> = dos eventos observados' if pt else '<b>Detected</b> = of the observed events') in notes
     assert ('<b>Falsos</b> = dos alertas emitidos' if pt else '<b>False</b> = of the alerts issued') in notes
     assert ('previsões para 1 a 3 dias à frente' if pt else 'forecasts 1 to 3 days ahead') in notes
-    for old in ('acerto em eventos', 'event hit rate', 'detecção', 'alarm ratio', 'D+1–D+3 · 30 d'):
+    retired_pt = ('acerto em eventos', 'detecção')  # PT-BR names no longer used
+    for old in (*retired_pt, 'event hit rate', 'alarm ratio', 'D+1–D+3 · 30 d'):
         assert old not in (brief['title'] + brief['line'] + brief['note'] + notes).lower()
 
 

@@ -1,5 +1,5 @@
 -- RS Corridor Flood Watch: archive of forecast runs for later verification (SQLite).
--- level: -1 no data, 0 Normal, 1 Atenção/Watch, 2 Alerta/Warning for the EDI rule; level_api: same for the API rule.
+-- level: -1 no data, 0 Normal, 1 Watch, 2 Warning for the EDI rule; level_api: same for the API rule.
 -- Rule = thresholds + frozen 3-day trigger (floodwatch.rules), recorded per run in `runs`. date = 12-12 UTC day (label = end day).
 -- lead_days = date - observed_cutoff of the run (<= 0: observed rows, >= 1: forecast).
 
