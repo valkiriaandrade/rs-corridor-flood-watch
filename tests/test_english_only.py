@@ -15,7 +15,8 @@ Everything else is checked: comments, docstrings, other strings, Markdown, YAML,
 in the processed data. Allowed everywhere: Brazilian proper names (RS municipalities from the IBGE list, agencies,
 rivers, products, words in capitals such as ANA station names) and the data identifiers kept in Portuguese, as
 whole quoted strings, backticked names or data keys (docs/data-sources.md, "Portuguese names and identifiers").
-Files under data/raw/ are third-party source data kept as received and are not checked.
+Files under data/raw/ are third-party source data kept as received and are not checked, nor is this file (its word
+lists and samples are Portuguese on purpose).
 """
 
 import ast
@@ -171,7 +172,7 @@ IDENTIFIERS = {
     'fora do período (2013–2024)',
 }
 
-SKIP_DIRS = ('data/raw/',)
+SKIP_DIRS = ('data/raw/', 'tests/test_english_only.py')
 TEXT_SUFFIXES = {
     '.py',
     '.md',
