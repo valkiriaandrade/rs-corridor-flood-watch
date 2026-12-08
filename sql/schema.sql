@@ -88,12 +88,15 @@ WHERE f.source = 'previsão'
   -- several refreshes may reuse the same model runs: keep only the last refresh of each issuance
   AND f.run_id IN (SELECT MAX(run_id) FROM runs GROUP BY ecmwf_run, gfs_run, observed_cutoff);
 
--- Ensemble probabilities (protocol §9.7, prospective): the frozen rule applied to every member of the latest ECMWF ENS
--- (51 members) and GEFS (31) run at archive time, on the 0.5-degree forecast grid. p_* = share of members at that level.
+-- Ensemble probabilities (protocol §9.7, prospective): the frozen rule applied to every member of the ECMWF ENS and
+-- GEFS (31) runs at archive time, on the 0.5-degree forecast grid. p_* = share of members at that level. ECMWF ENS:
+-- Open-Meteo, 51 members, until the switch to ECMWF Open Data (the issue day's 12 UTC run, 50 perturbed members;
+-- fallback Open-Meteo without the control member, also 50); `source` says which.
 CREATE TABLE IF NOT EXISTS ensemble (
     run_id        TEXT,                 -- the deterministic run it was archived with
     model         TEXT,                 -- 'ECMWF ENS' | 'GEFS'
     init_utc      TEXT,                 -- initialisation time of the ensemble run actually used
+    source        TEXT,                 -- 'ecmwf-opendata' | 'open-meteo'; NULL before the switch (Open-Meteo)
     members       INTEGER,
     date          TEXT,
     codarea       TEXT,
