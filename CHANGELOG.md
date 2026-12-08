@@ -34,7 +34,8 @@ The rules, thresholds and samples of v1.0 are unchanged. The analyses below were
 ### Dashboard
 
 - **Model accuracy first.**
-  - Five accuracy cards: ECMWF, GFS, Consensus, ECMWF ENS and GEFS. Each shows the event hit rate (CSI) at D+1–D+3
+  - Five accuracy cards: ECMWF, GFS, Consensus, ECMWF ENS and GEFS (Consensus first since #19; a sixth card, the
+    multi-model consensus, with #21). Each shows the event hit rate (CSI) at D+1–D+3
     over the last 30 days, a sparkline, and a detection / false-alarm line.
   - A single filter bar for index, model and day. The API is the default index; the index selector carries its full
     name, "Índice de potencial de inundação" / "Flood-potential index". The model selector shows each model's 30-day
@@ -96,8 +97,9 @@ The rules, thresholds and samples of v1.0 are unchanged. The analyses below were
   - The tests block the network.
   - They cover the daily job (run fallback, catch-up dates, archive writes and check, verification pairing), both
     dashboard pages in Portuguese and English, the continuous verification, the S2iD records and their base rate,
-    the GloFAS file alignment and the grid check.
-  - 60 tests in total.
+    the GloFAS file alignment, the grid check, the ECMWF Open Data download and source switch, and the multi-model
+    consensus with its pre-registered comparison.
+  - 121 tests in total.
 - Lint and format with ruff 0.17.6, also in pre-commit. Formatting-only commit listed in `.git-blame-ignore-revs`.
   Error and log messages in English; the dashboard stays bilingual.
 - Dependabot for GitHub Actions. Bumps:
@@ -117,6 +119,19 @@ The rules, thresholds and samples of v1.0 are unchanged. The analyses below were
   deterministic runs). The runbook has a checklist for when the hosted app looks out of date:
   the app follows `main`; some merges change nothing visible; an open browser tab keeps its old session; GitHub can
   start the scheduled daily run hours late.
+
+### Pull requests merged after the first draft
+
+- #16 Daily run: mixed initialisation days flagged over all four models (log warning, `latest.json`, dashboard chip,
+  PDF note), and the catch-up keyed on the issue day.
+- #17 Accuracy cards: the overall hit rate named next to its number, Detected and False on one line, the window stated
+  once; the model selector by name only.
+- #18 Forecast page: current status cards right below the accuracy cards and above the map, in one compact row.
+- #19 Forecast page: Consensus first and selected by default, with its definition as a "?" tooltip.
+- #20 ECMWF ENS from ECMWF Open Data (the issue day's 12 UTC run, 50 perturbed members; Open-Meteo as fallback), after a
+  pre-registered source check met all five conditions; daily run at 20:10 UTC.
+- #21 Multi-model consensus (ECMWF, GFS, ECMWF ENS and GEFS, equal weight) as a separate model after GEFS, with its
+  comparison against the current Consensus pre-registered in the decision log.
 
 ## [1.0.0] — 2026-11-24
 
