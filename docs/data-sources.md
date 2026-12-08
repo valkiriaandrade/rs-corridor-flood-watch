@@ -8,15 +8,15 @@
 | SNV 202404A federal road network (BR-116, BR-386, BR-290) | DNIT | corridor municipalities, map | https://servicos.dnit.gov.br/dnitgeo (WFS, public) |
 | Base Hidrográfica Ottocodificada Multiescalas 2017 5k, Ottobacias nível 6 | ANA | upstream basin of each municipality | https://metadados.snirh.gov.br (public; `geoft_bho_ach_otto_nivel_06.gpkg`) |
 | HidroWeb river stage series (HidroInventario, HidroSerieHistorica) | ANA | river-level validation (extra) | http://telemetriaws1.ana.gov.br/ServiceANA.asmx (public web service) |
-| ECMWF IFS and NOAA GFS deterministic forecasts | ECMWF, NOAA via Open-Meteo | forecast rainfall | https://open-meteo.com (CC BY 4.0; ECMWF open data licence) |
+| ECMWF IFS and NOAA GFS deterministic forecasts | ECMWF, NOAA via Open-Meteo | forecast rainfall; past runs for the hindcast (§9.5) | https://open-meteo.com (CC BY 4.0; ECMWF open data licence) |
 | Documented road impacts (2016–2024) | DNIT/PRF bulletins and Defesa Civil compiled in the preceding project | independent check only | `data/raw/road_impacts/` (source URLs inside) |
-| ECMWF ENS (51 members until 2026-12-06) and NOAA GEFS (31 members) ensemble forecasts | ECMWF, NOAA via Open-Meteo | ensemble probabilities (§9.7; GEFS throughout, ECMWF ENS until 2026-12-06 and as fallback since), past runs for the hindcast (§9.5) | https://open-meteo.com (CC BY 4.0) |
+| ECMWF ENS (51 members until 2026-12-06) and NOAA GEFS (31 members) ensemble forecasts | ECMWF, NOAA via Open-Meteo | ensemble probabilities (§9.7; GEFS throughout, ECMWF ENS until 2026-12-06 and as fallback since) | https://open-meteo.com (CC BY 4.0) |
 | ECMWF ENS, 12 UTC run, total precipitation (`tp`), 50 perturbed members, since 2026-12-07 | ECMWF Open Data | ensemble probabilities (§9.7 note of 2026-12-07) | https://data.ecmwf.int/forecasts (CC BY 4.0); AWS mirror for older runs in the source check |
 | S2iD report "Danos informados" (RS, flood COBRADEs, last 60 days) | MIDR / Defesa Civil Nacional | recent flood records for forecast verification | https://s2id.mi.gov.br/paginas/relatorios/ (public; blocks IPs outside Brazil) |
 | Traffic accidents 2021–2025 (`datatran`), weather = water on the road | Polícia Rodoviária Federal | independent check (§9.9) | https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf (public; SHA-256 in `data/raw/prf/provenance.json`) |
 | Rapid mapping activation EMSR720 (May 2024) | Copernicus Emergency Management Service | independent check (§9.9) | https://rapidmapping.emergency.copernicus.eu/EMSR720 (free, attribution required) |
 | GloFAS v4.0 consolidated reanalysis, daily river discharge 1999–2025 | Copernicus EMS / ECMWF (EWDS dataset `cems-glofas-historical`) | benchmark (§9.8) | https://ewds.climate.copernicus.eu (free account; CEMS-FLOODS licence) |
-| ERA5-Land daily statistics, volumetric soil water layers 1–3, 1999–2025 | Copernicus Climate Change Service / ECMWF (CDS dataset `derived-era5-land-daily-statistics`) | soil-moisture predictor (§9.11) | https://cds.climate.copernicus.eu (free account; CC BY 4.0) |
+| ERA5-Land hourly, volumetric soil water layers 1–3 at 00/06/12/18 UTC (daily value = mean of the four hours), 1999–2025 | Copernicus Climate Change Service / ECMWF (CDS dataset `reanalysis-era5-land`) | soil-moisture predictor (§9.11) | https://cds.climate.copernicus.eu (free account; CC BY 4.0) |
 | Basemap | CARTO Positron, © OpenStreetMap contributors | map background | https://carto.com/basemaps (attribution shown on map) |
 | PE / EDI / API implementation | `climate-indices` 3.0.0 (J. Adams) | indices | https://github.com/monocongo/climate_indices (BSD-3) |
 

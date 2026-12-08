@@ -60,8 +60,9 @@ municipality-days without an event. TSS (Peirce skill score) = detection − fal
 
 - **Warning level** (index above the value exceeded on only 2 % of event-free days): the flood-record rate is
   **13.8×** the all-day average for the API (≥ 122.4 mm) and **7.6×** for the EDI (≥ 3.16).
-- **API vs EDI:** +0.08 TSS (95 % CI −0.01 to +0.15). The API is ahead but the gain is **not proven** on the official
-  records. Against gauged river floods it **is**: +0.14 (+0.07 to +0.23).
+- **API vs EDI:** +0.08 TSS for the indices alone (95 % CI −0.01 to +0.15) and +0.05 for the dashboard rules (−0.03 to
+  +0.11). The API is ahead but the gain is **not proven** on the official records. Against gauged river floods it
+  **is**: +0.14 (+0.07 to +0.23).
 - **Indices vs plain rainfall:** neither index beats 30-day rainfall with statistical confidence (API +0.05, CI −0.04 to
   +0.13; EDI −0.02, CI −0.11 to +0.05). This is reported as a result, not hidden.
 - **3-day trigger:** adding "or 3-day basin rain ≥ b" improves the EDI (+0.03, CI +0.007 to +0.06, leave-one-year-out)
@@ -96,7 +97,7 @@ arrived, while the API (about one month of memory) reacted faster.
 - Flood records occur on 0.13 % of municipality-days, so Watch fires far more often than floods happen: it pays off
   only for very cheap actions (cost under ~0.6 % of the avoided loss); costly ones (re-routing a fleet) should use
   Warning.
-- With 89 episodes the study detects TSS differences of about **0.10–0.12** or more (80 % power). The API − EDI (+0.05)
+- With 89 episodes the study detects TSS differences of about **0.10–0.12** or more (80 % power). The API − EDI rule (+0.05)
   and index − 30-day rainfall (+0.05) differences are below that: "not proven" means the sample is too small, not that
   the rules are equal.
 - Water-on-the-road accidents are only weakly linked to the flood-potential levels: they follow the day's heavy rain
@@ -115,7 +116,9 @@ D+1).
 
 Frozen dashboard rules applied to past ECMWF IFS and GFS runs (Open-Meteo previous-runs archive, 0.5° grid), every day
 of March 2024 – December 2025, scored against the official records (170 events, 20 episodes). *Observed* = the same
-rule with MERGE rainfall on the same days; TSS of Watch or above.
+rule with MERGE rainfall on the same days; TSS of Watch or above. Both years are pooled in the table; 2024 was used to
+fit the thresholds, so its absolute scores are in-sample. On 2025 alone (independent year), API rule: observed 0.56,
+ECMWF 0.40 / 0.34 / 0.43, GFS 0.40 / 0.26 / 0.28 at D+1 / D+3 / D+5 (`data/processed/study/hindcast.json`).
 
 | Rule | Observed rain | ECMWF D+1 | D+3 | D+5 | GFS D+1 | D+3 | D+5 | Loss, mean D+1…D+3 (95 % CI) |
 |---|---|---|---|---|---|---|---|---|
@@ -306,7 +309,7 @@ The full, consolidated protocol with the decision log is in [docs/protocol.md](d
 | Road accidents | PRF open data, accidents with water on the road 2021–2025 | Independent check (§9.9) |
 | Satellite flood maps | Copernicus EMS rapid mapping EMSR720 | Independent check (§9.9) |
 | River discharge | GloFAS v4.0 reanalysis, Copernicus EWDS | Benchmark (§9.8) |
-| Soil moisture | ERA5-Land daily statistics, Copernicus CDS | Extra predictor (§9.11) |
+| Soil moisture | ERA5-Land hourly (00/06/12/18 UTC), Copernicus CDS | Extra predictor (§9.11) |
 
 ### Unit: the upstream basin
 
@@ -402,7 +405,9 @@ flowchart LR
     ENS --> DB
     OR[official_records] --> DB
     SKILL[forecast_skill]
-    SUP[hindcast, stats_extra,<br/>ground_truth, glofas,<br/>soil_moisture]
+    SUP[hindcast, stats_extra,<br/>ground_truth, glofas,<br/>soil_moisture, grid_check]
+    VS[verification_summary]
+    S2R[s2id_records]
     STUDY --> SUP
   end
   subgraph App [Streamlit app]
@@ -421,7 +426,9 @@ flowchart LR
   S2PC --> OR
   COP --> SUP
   FC --> PF
-  DB --> PF
+  DB --> VS --> PF
+  DB --> S2R --> PF
+  OR --> S2R
   SKILL --> PF
   STUDY --> PS
   FIG --> PS
@@ -478,6 +485,7 @@ docs/              protocol.md, runbook.md, data-sources.md
 scripts/           daily_update.ps1 (run by the workflow), s2id_export.ps1 + install_s2id_task.ps1 (PC), keep_alive.py
 tests/             focused tests for the rules behind the published numbers
 CITATION.cff, .zenodo.json   citation metadata for GitHub and Zenodo
+CHANGELOG.md       changes by version
 ```
 
 ### Forecast archive
@@ -501,10 +509,11 @@ the levels computed from forecast rainfall are verified prospectively, from Nove
   `latest.json`, dashboard chip, PDF note), the SQLite archive writes, the verification pairing, the archive check,
   the continuous verification of the six models (windows, counts, provisional days, best model, sample notes, ensemble
   levels with API and EDI probabilities, Brier scores), the S2iD records (protocol date, registration lag, corridor
-  membership, pre-archive records, alarms without a record), and both dashboard pages with every model, index and window
+  membership, pre-archive records, archived forecasts per model and lead, preliminary reports, alarms without a
+  record, the base rate over all corridor municipality-days), and both dashboard pages with every model, index and window
   (Streamlit `AppTest`, Portuguese and English). Tests never use the network.
 - `ruff` lint and format clean (settings in `ruff.toml`; version pinned in `requirements-dev.txt` and
-  `.pre-commit-config.yaml`). Tests and ruff run on every push and pull request (`.github/workflows/tests.yml`). External requests are paced, honour `Retry-After` and never retry aggressively.
+  `.pre-commit-config.yaml`). Tests and ruff run on every pull request and every push to `main` (`.github/workflows/tests.yml`). External requests are paced, honour `Retry-After` and never retry aggressively.
 
 ---
 
