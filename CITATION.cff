@@ -9,8 +9,18 @@ authors:
     given-names: Valkiria
     orcid: "https://orcid.org/0000-0003-1110-5855"
 license: MIT
-# Concept DOI: always resolves to the latest version (v1.0 is 10.5281/zenodo.24508672).
+# Concept DOI: all versions, always resolves to the latest one.
 doi: "10.5281/zenodo.24508671"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24508671"
+    description: "Concept DOI (all versions; resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.24976690"
+    description: "Version 1.1.0 (2026-12-08)"
+  - type: doi
+    value: "10.5281/zenodo.24508672"
+    description: "Version 1.0.0 (2026-11-24)"
 repository-code: "https://github.com/valkiriaandrade/rs-corridor-flood-watch"
 url: "https://rs-corridor-flood-watch.streamlit.app/"
 abstract: >-

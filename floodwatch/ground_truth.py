@@ -1,8 +1,8 @@
 """Independent ground truth for the frozen rules (docs/protocol.md §9.9; descriptive, nothing is fitted).
 
 PRF accident records (datatran, data/raw/prf/, provenance.json) on BR-116, BR-386 and BR-290 in RS whose cause is water
-on the road. Categories fixed from the category list only (decision log 2026-11-24): primary "Acumulo de água sobre o
-pavimento", sensitivity + "Chuva"; both exist only from 2021, so the test covers 2021-2025. Unit: municipality-day
+on the road. Categories fixed from the category list only (decision log 2026-11-24): primary "Acumulo de água sobre o pavimento"
+(water accumulated on the pavement), sensitivity + "Chuva" (rain); both exist only from 2021, so the test covers 2021-2025. Unit: municipality-day
 (the record's municipality, corridor municipalities only). Levels: frozen dashboard rules on observed basin rainfall
 (MERGE), the same table as the 2025 test. Also the first test of the corridor display rule (20 %).
 Water on the road also follows ordinary heavy rain: this measures road impact, not flooding.

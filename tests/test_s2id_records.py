@@ -6,14 +6,15 @@ import pytest
 
 from floodwatch import s2id_records as R, verification_summary as VS
 
-HEADER = (
+# Sample of the S2iD export as received (Portuguese headers and labels).
+HEADER_RAW = (
     'Ministério da Integração e do Desenvolvimento Regional\n'
     'Secretaria Nacional de Proteção e Defesa Civil \n'
     'Relatório Gerencial - Danos Informados\n'
     'Data Inicial: 27/09/2026 Data Final: 26/11/2026 UF: RS\n'
     'UF;Município;Registro;Protocolo;COBRADE;Status;População\n'
 )
-ROWS = [
+ROWS_RAW = [
     # corridor municipality A (4300001), event 24 Nov registered 25 Nov (lag 1)
     'RS;Alfa;25/11/2026;RS-F-4300001-12300-20261124;12300 - Alagamentos;Registro;100',
     # corridor municipality B, event 10 Oct (before the archive) registered 20 Oct (lag 10)
@@ -30,7 +31,7 @@ ROWS = [
 @pytest.fixture
 def export_csv(tmp_path):
     path = tmp_path / 'danos_informados_RS.csv'
-    path.write_bytes((HEADER + '\n'.join(ROWS) + '\n').encode('cp1252'))
+    path.write_bytes((HEADER_RAW + '\n'.join(ROWS_RAW) + '\n').encode('cp1252'))
     return path
 
 

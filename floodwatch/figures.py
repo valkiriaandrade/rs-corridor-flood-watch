@@ -58,7 +58,7 @@ def index_outputs(table, rule, suffix):
     full = table[table.level >= 0]
     base = full.onset.mean()
     lift = {
-        'population': f'todos os município-dias 2013-2024 com {index} válido (in-sample: regra final)',
+        'population': f'all municipality-days 2013-2024 with a valid {index} (in-sample: final rule)',
         'index': index,
         'rule': rule.as_dict(),
         'n_days': int(len(full)),

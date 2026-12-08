@@ -38,12 +38,12 @@ The rules, thresholds and samples of v1.0 are unchanged. The analyses below were
     multi-model consensus, with #21). Each shows the event hit rate (CSI) at D+1–D+3
     over the last 30 days, a sparkline, and a detection / false-alarm line.
   - A single filter bar for index, model and day. The API is the default index; the index selector carries its full
-    name, "Índice de potencial de inundação" / "Flood-potential index". The model selector shows each model's 30-day
+    name, "Flood-potential index" (in Portuguese on the PT-BR page). The model selector shows each model's 30-day
     event hit rate (in v1.0 it showed the 2024–2026 heavy-rain hit rate, now in its help text).
   - The map and the corridor status are on the first screen.
 - **Ensembles selectable.** The ECMWF ENS and GEFS level is the highest level with P ≥ 0.5. This is a fixed display
   rule, never tuned.
-- **"Acerto dos modelos em detalhe" / model accuracy in detail.**
+- **Model accuracy in detail.**
   - Full table and highlighted trend chart, with 30-day, common-period and all windows.
   - Brier scores of the ensembles.
   - How the scores are computed.

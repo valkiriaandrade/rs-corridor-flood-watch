@@ -30,5 +30,5 @@
  "issue_date": "2026-12-07",
  "mixed_init": false,
  "off_day": [],
- "note": "Regras validadas com chuva observada (MERGE V07B final, 2013-2024); na previs\u00e3o herdam o erro do modelo."
+ "note": "Rules validated with observed rainfall (MERGE V07B final, 2013-2024); with forecast rainfall they inherit the model error."
 }

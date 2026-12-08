@@ -22,12 +22,62 @@
 
 Every downloaded file has a sibling `.http.json` with URL, download time, size and SHA-256.
 
+## Portuguese names and identifiers
+
+The repository is in English. Portuguese appears only in the dashboard's PT-BR translation strings, in the
+third-party files under `data/raw/` (kept as received), and in the names and identifiers below.
+
+Two files under `data/raw/` are not downloads:
+- `reports/preliminary_reports.csv` is written by this project (filled by hand), so it is in English since
+  2026-12-08: `date,municipality,type,source,url,note`, types `urban flooding`, `flash flood`, `riverine flood`.
+  The reader also accepts the earlier Portuguese header (`municipio`, `tipo`, `fonte`, `observacao`) and types
+  (`alagamento`, `enxurrada`, `inundação`, `cheia`).
+- `road_impacts/impact_precision_review.csv` was compiled in the preceding project and is kept as received: its
+  header is English; some labels and the quoted evidence are in Portuguese.
+`tests/test_english_only.py` fails if Portuguese text appears anywhere else.
+
+**Brazilian names, kept as they are:**
+
+| Name | What it is |
+|---|---|
+| S2iD (Sistema Integrado de Informações sobre Desastres) | Federal disaster information system, where municipalities register disasters |
+| Atlas Digital de Desastres no Brasil | Digital Atlas of Disasters in Brazil: the consolidated S2iD database |
+| COBRADE (Classificação e Codificação Brasileira de Desastres) | Brazilian disaster classification code (12100 riverine flood, 12200 flash flood, 12300 urban flooding, 13214 intense rain) |
+| "Danos informados" | "Reported damage": the S2iD report used for recent records |
+| Defesa Civil | Civil Defence (municipal, state and national) |
+| MIDR | Ministry of Integration and Regional Development, which runs S2iD |
+| MERGE (CPTEC/INPE) | Daily gauge–satellite rainfall analysis of CPTEC, the weather and climate centre of INPE (National Institute for Space Research) |
+| ANA, HidroWeb, BHO / Ottobacias | National Water and Sanitation Agency; its river-stage database; its Otto-coded river basins |
+| IBGE | Brazilian Institute of Geography and Statistics (municipal boundaries and codes) |
+| DNIT, SNV | Federal transport infrastructure department; its federal road network |
+| PRF | Federal Highway Police (accident open data) |
+| CEMADEN, SGB | National disaster monitoring and early warning centre; Geological Survey of Brazil |
+
+Municipality, river and station names are kept in Portuguese. Official category labels are quoted as published,
+with an English translation where they first appear (e.g. the PRF causes "Acumulo de água sobre o pavimento", water
+accumulated on the pavement, and "Chuva", rain).
+
+**Data identifiers kept in Portuguese** (renaming them would rewrite the forecast archive and the study tables):
+
+| Identifier | Where | Meaning |
+|---|---|---|
+| `nome` | `units.csv`, `upstream_units.csv`, run folders (`municipal_levels.csv`), archive table `municipal` | municipality name |
+| `source` = `'observado'` / `'previsão'` | run folders, archive tables `municipal` and `corridor` | observed / forecast row |
+| `municipio`, `data`, `nivel_max_d-2_a_d`, `primeiro_dia_atencao_ate_7d_antes`, `status`, `episodio` | `road_check.csv`, `road_check_API.csv` | municipality, date, highest level from D−2 to D, earliest day at Watch or above in the 7 days before (negative = days before the impact), status, episode |
+| `status` = `'avaliado'` / `'sem data ou município no corredor'` / `'fora do período (2013–2024)'` | same | evaluated / no date or municipality outside the corridors / outside the study period |
+| `atencao`, `alerta`, `atencao_ou_alerta` | `level_lift.json`, `level_lift_API.json` | Watch, Warning, Watch or Warning |
+| `Protocolo_S2iD`, `Nome_Municipio`, `Cod_Cobrade`, `Status` = `Reconhecido` / `Registro`; `Município` | `events.csv`, `events_2025.csv`; the S2iD export | S2iD protocol, municipality name, COBRADE code, status recognised / registered; municipality |
+| `Codigo`, `Nome`, `RioNome`, `AreaDrenagem` | `ana_stations.csv` (ANA field names) | station code, station name, river name, drainage area (km²) |
+
+Code identifiers (variable names, internal table columns, and the dashboard's URL parameters `?dia=`, `?abrir=`,
+`?cen=`) are not translated either: renaming the URL parameters would break shared links.
+
 ## References
 1. Byun, H.-R.; Wilhite, D. A. (1999). Objective Quantification of Drought Severity and Duration. *Journal of Climate* 12(9):2747–2756. https://doi.org/10.1175/1520-0442(1999)012%3C2747:OQODSA%3E2.0.CO;2
 2. Deo, R. C.; Byun, H.-R.; Adamowski, J. F.; Kim, D.-W. (2015). A Real-time Flood Monitoring Index Based on Daily Effective Precipitation… *Water Resources Management* 29(11):4075–4093. https://doi.org/10.1007/s11269-015-1046-3
 3. Ramos Filho, G. M. et al. (2021). An improved rainfall-threshold approach for robust prediction and warning of flood and flash flood hazards. *Natural Hazards* 105(3):2409–2429. https://doi.org/10.1007/s11069-020-04405-x
-4. Silva, J. R.; Nunes, A. B. (2012). Análise quantitativa de eventos extremos de precipitação para Bagé e sua relação com o El Niño. ENPOS/UFPel.
-5. Casa Civil/PR (2025). Nota Técnica nº 1/2025 – Cadastro de municípios suscetíveis a enxurradas e inundações.
+4. Silva, J. R.; Nunes, A. B. (2012). Análise quantitativa de eventos extremos de precipitação para Bagé e sua relação com o El Niño [Quantitative analysis of extreme precipitation events in Bagé and their relation to El Niño]. ENPOS/UFPel.
+5. Casa Civil/PR (2025). Nota Técnica nº 1/2025 – Cadastro de municípios suscetíveis a enxurradas e inundações [Technical note 1/2025: register of municipalities susceptible to flash floods and floods].
 6. Collischonn, W. et al. (2025). The exceptional hydrological disaster of April–May 2024 in southern Brazil. *RBRH* 30. https://doi.org/10.1590/2318-0331.302520240119
 7. Medeiros, M. S.; Fan, F. M.; Paiva, R. C. D. (2025). Emergency forecasts for water levels in the Guaíba River during the 2024 flood. *RBRH* 30. https://doi.org/10.1590/2318-0331.302520250025
 8. Kohler, M. A.; Linsley, R. K. (1951). Predicting the runoff from storm rainfall. Research Paper 34, U.S. Weather Bureau.

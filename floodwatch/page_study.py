@@ -9,7 +9,7 @@ import streamlit as st
 from . import ui_theme as T
 from .paths import STUDY as S
 
-NAMES = {
+NAMES_PT = {
     'P1': 'Chuva 1 dia',
     'P3': 'Chuva 3 dias',
     'P7': 'Chuva 7 dias',
@@ -102,7 +102,7 @@ def suffix(ix):
 
 def names():
     """Display names of the predictors in the current language (keys unchanged)."""
-    return NAMES_EN if T.lang() == 'en' else NAMES
+    return NAMES_EN if T.lang() == 'en' else NAMES_PT
 
 
 def dfmt(d, year=True):
@@ -225,7 +225,7 @@ def render():
             )
         else:
             verdict = 'superior ao' if lo > 0 else 'inferior ao' if hi < 0 else 'estatisticamente equivalente ao'
-            rain = NAMES[pv['vs']].lower().replace('chuva ', 'da chuva acumulada de ')
+            rain = NAMES_PT[pv['vs']].lower().replace('chuva ', 'da chuva acumulada de ')
             compare = (
                 f'O desempenho é {verdict} {rain} (diferença de TSS {T.num(pv["TSS_diff"], 2, True)}; '
                 f'IC95% {T.num(lo, 2, True)} a {T.num(hi, 2, True)})'
@@ -785,7 +785,7 @@ def render():
                 ),
                 color=alt.Color(
                     'nivel:N',
-                    scale=alt.Scale(domain=['attention', 'alert'], range=[T.C['atencao'], T.C['alerta']]),
+                    scale=alt.Scale(domain=['attention', 'alert'], range=[T.C['watch'], T.C['warning']]),
                     legend=alt.Legend(
                         orient='top',
                         labelExpr=f"datum.label == 'attention' ? '{lbl_att}' : '{lbl_al}'",
@@ -942,7 +942,9 @@ def render():
             + tr('módulo', 'module')
             + """ <code>flood</code>). <a href="https://github.com/monocongo/climate_indices" target="_blank">github</a></li>
 <li>Kohler, M. A.; Linsley, R. K. (1951). Predicting the runoff from storm rainfall. <i>Research Paper 34</i>, U.S. Weather Bureau.</li>
-<li>ANA (2017). Base Hidrográfica Ottocodificada Multiescalas 2017 5k (BHO 2017 5k) e HidroWeb, Sistema de Informações Hidrológicas. <a href="https://metadados.snirh.gov.br" target="_blank">snirh</a></li>
+<li>ANA (2017). Base Hidrográfica Ottocodificada Multiescalas 2017 5k (BHO 2017 5k) """
+            + tr('e', 'and')
+            + """ HidroWeb, Sistema de Informações Hidrológicas. <a href="https://metadados.snirh.gov.br" target="_blank">snirh</a></li>
 <li>Ramos Filho, G. M. et al. (2021). An improved rainfall-threshold approach for robust prediction and warning of flood and flash flood hazards. <i>Natural Hazards</i> 105(3):2409–2429. <a href="https://doi.org/10.1007/s11069-020-04405-x" target="_blank">doi</a></li>
 <li>Silva, J. R.; Nunes, A. B. (2012). Análise quantitativa de eventos extremos de precipitação para Bagé e sua relação com o El Niño. ENPOS/UFPel. <a href="https://www2.ufpel.edu.br/enpos/2012/anais/pdf/CE/CE_00380.pdf" target="_blank">pdf</a></li>
 <li>Casa Civil/PR (2025). Nota Técnica nº 1/2025 – Cadastro de municípios suscetíveis a enxurradas e inundações. <a href="https://www.gov.br/casacivil/pt-br/assuntos/cadastro-de-municipios-suscetiveis-a-eventos-de-enxurradas-e-inundacoes/sei_6390694_nota_tecnica_1_2025.pdf" target="_blank">pdf</a></li>

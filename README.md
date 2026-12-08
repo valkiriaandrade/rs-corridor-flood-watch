@@ -42,8 +42,10 @@ headline number carries a 95 % confidence interval, and every decision taken aft
 
 ## Key results
 
-All numbers use **observed** rainfall (MERGE/CPTEC). Unit = municipality-day in the 86 corridor municipalities,
-2013–2024. Events = **471** official flood events (490 S2iD records, 89 independent episodes); controls = 362,614
+All numbers use **observed** rainfall (MERGE/CPTEC: the daily gauge–satellite rainfall analysis of CPTEC/INPE,
+Brazil's weather and climate centre). Unit = municipality-day in the 86 corridor municipalities,
+2013–2024. Events = **471** official flood events (490 S2iD records, 89 independent episodes; S2iD is Brazil's federal
+disaster information system, where municipalities register disasters); controls = 362,614
 municipality-days without an event. TSS (Peirce skill score) = detection − false-alarm rate; 0 = no skill, 1 = perfect.
 
 ### Out-of-sample skill (leave-one-year-out, thresholds fitted without the tested year)
@@ -76,7 +78,7 @@ municipality-days without an event. TSS (Peirce skill score) = detection − fal
 | Test | EDI | API |
 |---|---|---|
 | **2025 records** (68 events, 12 episodes; a year no stage of the study used) | TSS 0.23 (0.03–0.55), detection 37 % | TSS 0.55 (0.12–0.67), detection 69 % |
-| **Gauged river floods**, ANA (32 gauges, 25 municipalities, 257 events), dashboard rule | detection 91 %, false alarm 19.1 %, TSS 0.72 | detection 91 %, false alarm 11.2 %, TSS 0.80 |
+| **Gauged river floods**, ANA, the National Water Agency (32 gauges, 25 municipalities, 257 events), dashboard rule | detection 91 %, false alarm 19.1 %, TSS 0.72 | detection 91 %, false alarm 11.2 %, TSS 0.80 |
 | **Documented road impacts** on the three highways (16 evaluated) | 16/16 at Watch or above on D−2…D, 9 at Warning | 16/16 at Watch or above, 12 at Warning |
 
 The pre-registered 2025 criterion (lower CI bound of TSS above 0.2) was **not met by either index**. Most 2025 events
@@ -90,7 +92,7 @@ arrived, while the API (about one month of memory) reacted faster.
 | **SEDI** (extremal dependence, suited to rare events), dashboard rule, leave-one-year-out | 0.68 (0.57–0.75) | 0.73 (0.61–0.80) |
 | **Relative economic value**: cost/loss ratios with value > 0, Watch level | 0.04 %–0.4 % | 0.04 %–0.6 % |
 | … Warning level | 0.1 %–1 % | 0.09 %–2 % |
-| **PRF accidents with water on the road** (2021–2025, 153 municipality-days): share at Watch or above vs all days | 30 % vs 23 % (rate ratio 1.3) | 22 % vs 15 % (rate ratio 1.4; 2.3 at Warning) |
+| **PRF (Federal Highway Police) accidents with water on the road** (2021–2025, 153 municipality-days): share at Watch or above vs all days | 30 % vs 23 % (rate ratio 1.3) | 22 % vs 15 % (rate ratio 1.4; 2.3 at Warning) |
 | **Corridor display rule** (20 %) vs corridor-days with such an accident: TSS | 0.13 | 0.16 |
 
 - SEDI ranks the rules as the TSS does (30-day rainfall 0.67): the conclusions do not depend on the score.
@@ -255,8 +257,8 @@ From top to bottom:
     highest level reached with probability ≥ 0.5 (fixed rule, [protocol §9.7](docs/protocol.md)) and ensemble rain is
     the member mean; grids; sample notes; provisional days (preliminary MERGE).
   - *Last verified day:* forecast vs observed rain per model, hits, and false alarms and misses by name.
-  - *Official records* (S2iD "Danos informados" export, last 60 days of registrations, exported from a PC in Brazil
-    about once a week; flood COBRADEs 12100, 12200, 12300, 13214; event date = the date in the protocol number):
+  - *Official records* (S2iD "Danos informados" (reported damage) export, last 60 days of registrations, exported from
+    a PC in Brazil about once a week; flood COBRADEs (Brazilian disaster classification codes) 12100, 12200, 12300, 13214; event date = the date in the protocol number):
     - records since the start of the forecast archive in RS and in the 86 corridor municipalities;
     - the median registration lag, with the latest days marked "records may still arrive";
     - every corridor record with the level of the rule on observed MERGE rainfall (API and EDI), the observed rain
@@ -299,10 +301,10 @@ The full, consolidated protocol with the decision log is in [docs/protocol.md](d
 | Input | Source | Use |
 |---|---|---|
 | Daily rainfall | MERGE/CPTEC-INPE, 0.1°, V07B final 1998–2024; IMERG late/early afterwards (product version checked per day) | Indices and accumulations |
-| Flood events | S2iD records compiled in the Atlas Digital de Desastres no Brasil (MIDR/CEPED-UFSC, DB v1.1), COBRADE 12100, 12200, 12300, 13214 | Calibration and validation |
+| Flood events | S2iD records compiled in the Atlas Digital de Desastres no Brasil (Digital Atlas of Disasters in Brazil; MIDR, the Ministry of Integration and Regional Development, and CEPED-UFSC, DB v1.1), COBRADE 12100, 12200, 12300, 13214 | Calibration and validation |
 | Basins | ANA Otto-coded basins (BHO 2017, level 6) | Upstream-basin rainfall |
 | River stages | ANA HidroWeb | Independent validation and river-state predictor |
-| Roads, municipalities | DNIT SNV 2024, IBGE | Corridor municipalities (≥ 0.5 km of road) |
+| Roads, municipalities | DNIT SNV 2024 (federal road network of the transport infrastructure department), IBGE (national statistics and geography institute) | Corridor municipalities (≥ 0.5 km of road) |
 | Forecast | ECMWF IFS and NOAA GFS 12 UTC deterministic runs via Open-Meteo (CC BY 4.0); 06/00 UTC run if 12 UTC is missing | Daily forecast |
 | Ensemble forecast | ECMWF ENS (50 members) from ECMWF Open Data (Open-Meteo as fallback; 51 members from Open-Meteo before 2026-12-07) and NOAA GEFS (31) via Open-Meteo | Archived probabilities (§9.7) |
 | Recent flood reports | S2iD "Danos informados" report (exported weekly from Brazil) | Forecast verification |
@@ -573,7 +575,7 @@ streamlit run app.py                                # uses the bundled processed
 - **Recent S2iD reports depend on the PC in Brazil.** If it stays off, the "reported floods" card ages; the card shows
   the date of the last export.
 
-This is an independent study, not an official warning. For warnings, follow Defesa Civil, CEMADEN and SGB.
+This is an independent study, not an official warning. For warnings, follow Defesa Civil (Civil Defence), CEMADEN (the national disaster monitoring centre) and SGB (the Geological Survey of Brazil).
 
 ---
 
@@ -598,7 +600,16 @@ are in [docs/data-sources.md](docs/data-sources.md). Sources: MERGE/CPTEC-INPE, 
 
 ## How to cite
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24508671.svg)](https://doi.org/10.5281/zenodo.24508671)
+
 Andrade, V. *RS Corridor Flood Watch: flood-potential thresholds (EDI, API) for the BR-116, BR-386 and BR-290
 corridors, Rio Grande do Sul, Brazil.* Zenodo. [doi:10.5281/zenodo.24508671](https://doi.org/10.5281/zenodo.24508671)
-(this DOI always resolves to the latest version). Metadata in [CITATION.cff](CITATION.cff); GitHub's *Cite this
+
+- **Concept DOI** [10.5281/zenodo.24508671](https://doi.org/10.5281/zenodo.24508671): all versions; it always resolves
+  to the latest one. Cite it unless you need a specific version.
+- **Version DOIs:** v1.1 (2026-12-08) [10.5281/zenodo.24976690](https://doi.org/10.5281/zenodo.24976690);
+  v1.0 (2026-11-24) [10.5281/zenodo.24508672](https://doi.org/10.5281/zenodo.24508672). Cite one of these to refer to
+  the exact code and numbers of that release.
+
+Metadata in [CITATION.cff](CITATION.cff) (concept DOI as the main identifier, v1.1 as the version); GitHub's *Cite this
 repository* button uses it.
