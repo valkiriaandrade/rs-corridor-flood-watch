@@ -18,7 +18,13 @@ metadata.json, latest.json, dashboard) and does not count as the issuance of its
 issuance from both 12 UTC runs, as soon as both are published (a failed reconstruction is retried while the day is in
 the catch-up window). A run made too early therefore never shifts the archive by one day. The ensembles (ECMWF ENS,
 GEFS) are checked too: one initialised on another day sets `mixed_init` in latest.json and the dashboard, but past
-ensemble runs cannot be fetched again, so it never triggers a reconstruction.
+ensemble runs are not fetched again, so it never triggers a reconstruction.
+
+Cycle of every system: each one asks for the issue day's 12 UTC run (ECMWF ENS from ECMWF Open Data, GEFS from NOAA's
+files on AWS, both pinned by cycle, so a run that starts late still gets that run). A system that had to fall back to
+another run is listed in `off_cycle` (latest.json, metadata.json) and in the run log; latest.json also records when the
+run started (`run_started_utc`) and what started it (`run_trigger`: schedule, workflow_dispatch, repository_dispatch or
+local).
     python -m floodwatch.forecast                 # catch up missing days (up to 14), then today's run
     python -m floodwatch.forecast --no-catchup    # today's run only
 """
@@ -74,12 +80,18 @@ def intended_issue(latest=None):
     return max((latest or latest_runs()).values())
 
 
-def _init_day(value):
-    """UTC day (naive, midnight) of an initialisation time; None if missing."""
+def _utc_naive(value):
+    """Initialisation time as a naive UTC timestamp; None if missing."""
     if value is None or value != value:
         return None
     t = pd.Timestamp(value)
-    return (t.tz_convert(None) if t.tzinfo else t).normalize()
+    return t.tz_convert(None) if t.tzinfo else t
+
+
+def _init_day(value):
+    """UTC day (naive, midnight) of an initialisation time; None if missing."""
+    t = _utc_naive(value)
+    return None if t is None else t.normalize()
 
 
 def issue_day(ecmwf_run, gfs_run=None):
@@ -96,11 +108,20 @@ def init_check(runs, ensembles=None):
     """Initialisations of one forecast: runs = {ECMWF, GFS: init (ISO)}, ensembles = {ECMWF ENS, GEFS: init} when
     archived. issue_date = the newest deterministic initialisation day (ISO); off_day = the models initialised on
     another day (a 06/00 UTC fallback or an ensemble run at another hour of the same day is the same day); mixed_init =
-    any model off the day; inits = every initialisation used."""
+    any model off the day; off_cycle = the models not on the issue day's 12 UTC run (fallbacks and other days);
+    inits = every initialisation used."""
     issue = max(_init_day(r) for r in runs.values())
     inits = {**runs, **{m: r for m, r in (ensembles or {}).items() if r}}
     off = [m for m, r in inits.items() if _init_day(r) != issue]
-    return {'issue_date': str(issue.date()), 'mixed_init': bool(off), 'off_day': off, 'inits': inits}
+    cycle = issue + pd.Timedelta(hours=12)
+    off_cycle = [m for m, r in inits.items() if _utc_naive(r) != cycle]
+    return {
+        'issue_date': str(issue.date()),
+        'mixed_init': bool(off),
+        'off_day': off,
+        'off_cycle': off_cycle,
+        'inits': inits,
+    }
 
 
 def mixed_warning(check):
@@ -126,9 +147,40 @@ def report_mixed(check):
         print('::warning title=Mixed initialisation days::' + mixed_warning(check))
 
 
+def cycle_warning(check):
+    """Run-log line for the systems that are on the issue day but not on its 12 UTC run (a 06/00 UTC fallback); ''
+    when there are none (systems from another day are reported by mixed_warning)."""
+    same_day = [m for m in check.get('off_cycle', []) if m not in check['off_day']]
+    if not same_day:
+        return ''
+    used = ', '.join(f'{m} {pd.Timestamp(check["inits"][m]):%Y-%m-%dT%HZ}' for m in same_day)
+    return f'WARNING not on the 12 UTC run of {check["issue_date"]} ({used}): that run was not available.'
+
+
+def report_cycles(check):
+    """Every warning about the initialisations of one forecast (other day, other hour of the issue day)."""
+    if check['mixed_init']:
+        report_mixed(check)
+    if line := cycle_warning(check):
+        print(line)
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            print('::warning title=Fallback run::' + line)
+
+
+RUN_STARTED = datetime.now(UTC)  # when this process started (latest.json `run_started_utc` unless the workflow sets it)
+
+
+def run_info():
+    """When and how this run started: FLOODWATCH_RUN_STARTED (set by the workflow at the job's start) or the process
+    start, and the GitHub event that started it (`local` outside GitHub Actions)."""
+    started = os.environ.get('FLOODWATCH_RUN_STARTED') or RUN_STARTED.strftime('%Y-%m-%dT%H:%M:%SZ')
+    return {'run_started_utc': started, 'run_trigger': os.environ.get('GITHUB_EVENT_NAME') or 'local'}
+
+
 def write_latest(run_dir, check):
-    """latest.json: the run the dashboard shows, its issue date, the initialisations and the mixed_init flag."""
-    latest = {'run': run_dir.relative_to(ROOT).as_posix(), **check}
+    """latest.json: the run the dashboard shows, its issue date, the initialisations, the mixed_init / off_cycle flags
+    and when the run started."""
+    latest = {'run': run_dir.relative_to(ROOT).as_posix(), **check, **run_info()}
     (OUT / 'latest.json').write_text(json.dumps(latest, indent=1, default=str), encoding='utf-8')
 
 
@@ -140,8 +192,17 @@ def publish_inits(run_dir, ensembles):
     meta = json.loads((run_dir / 'metadata.json').read_text(encoding='utf-8'))
     info = {m: e if isinstance(e, dict) else {'init': e} for m, e in (ensembles or {}).items()}
     check = init_check(meta['runs'], {m: e.get('init') for m, e in info.items()})
-    if any(m not in MODELS for m in check['off_day']):
-        report_mixed(check)
+    ens_check = {
+        **check,
+        'off_day': [m for m in check['off_day'] if m not in MODELS],
+        'off_cycle': [m for m in check['off_cycle'] if m not in MODELS],
+    }
+    ens_check['mixed_init'] = bool(ens_check['off_day'])
+    report_cycles(ens_check)  # the deterministic runs were already reported by run()
+    # the run folder carries the cycle of every system too (metadata.json `ensemble_runs`, `off_cycle`)
+    meta['ensemble_runs'] = {m: e.get('init') for m, e in info.items()}
+    meta['off_cycle'] = check['off_cycle']
+    (run_dir / 'metadata.json').write_text(json.dumps(meta, indent=1, default=str), encoding='utf-8')
     check['sources'] = {
         **{m: 'open-meteo' for m in meta['runs']},
         **{m: e['source'] for m, e in info.items() if 'source' in e},
@@ -323,8 +384,7 @@ def run(issue=None, observed=None, states=None):
         tables.append(table)
     result = pd.concat(tables).merge(units[['codarea', 'nome', 'corridors']], on='codarea', how='left')
     check = init_check(runs)
-    if check['mixed_init']:
-        report_mixed(check)
+    report_cycles(check)
     run_dir = OUT / 'runs' / stamp
     run_dir.mkdir(parents=True)
     result.to_csv(run_dir / 'municipal_levels.csv', index=False)

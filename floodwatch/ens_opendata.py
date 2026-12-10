@@ -87,8 +87,9 @@ def fetch_range(session, url, offset, length):
     return r.content
 
 
-def decode_crop(message, step, box=BOX):
-    """One GRIB2 `tp` field -> (lat, lon, mm) cropped to `box` (regular lat-lon grid; checked). Metres -> mm."""
+def decode_crop(message, step, box=BOX, scale=1000.0, start_step=None, label='ECMWF Open Data'):
+    """One GRIB2 `tp` field -> (lat, lon, mm) cropped to `box` (regular lat-lon grid; checked). Values times `scale`
+    (metres -> mm for ECMWF; 1 for NOAA's kg m-2). start_step: also check the start of the accumulation (6-h buckets)."""
     h = eccodes.codes_new_from_message(message)
     try:
         checks = {
@@ -97,8 +98,10 @@ def decode_crop(message, step, box=BOX):
             'endStep': int(eccodes.codes_get(h, 'endStep')) == step,
             'iScansNegatively': eccodes.codes_get(h, 'iScansNegatively') == 0,
         }
+        if start_step is not None:
+            checks['startStep'] = int(eccodes.codes_get(h, 'startStep')) == start_step
         if not all(checks.values()):
-            raise ValueError('ECMWF Open Data field rejected: ' + ', '.join(k for k, v in checks.items() if not v))
+            raise ValueError(f'{label} field rejected: ' + ', '.join(k for k, v in checks.items() if not v))
         ni, nj = eccodes.codes_get(h, 'Ni'), eccodes.codes_get(h, 'Nj')
         lat0 = eccodes.codes_get(h, 'latitudeOfFirstGridPointInDegrees')
         lon0 = eccodes.codes_get(h, 'longitudeOfFirstGridPointInDegrees')
@@ -113,8 +116,8 @@ def decode_crop(message, step, box=BOX):
     jj = (lat >= box[0]) & (lat <= box[1])
     ii = (lon >= box[2]) & (lon <= box[3])
     if not jj.any() or not ii.any():
-        raise ValueError('ECMWF Open Data field does not cover the Rio Grande do Sul box')
-    return lat[jj], lon[ii], values[np.ix_(jj, ii)] * 1000.0
+        raise ValueError(f'{label} field does not cover the Rio Grande do Sul box')
+    return lat[jj], lon[ii], values[np.ix_(jj, ii)] * scale
 
 
 def sample(lat, lon, values, points):
