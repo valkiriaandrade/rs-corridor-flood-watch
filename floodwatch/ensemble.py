@@ -4,8 +4,11 @@ Open-Meteo keeps no archive of past ensemble runs, so this module archives, with
 GEFS (31 members) runs on the 0.5-degree forecast grid (the 0.25-degree grid with 51 + 31 members would exceed the
 API's hourly quota). ECMWF ENS: the 12 UTC run of the issue day from ECMWF Open Data (50 perturbed members; decision log
 2026-12-01 and 2026-12-06, protocol §9.7 note), Open-Meteo's latest run with the control member dropped when Open Data
-has not published it or its download fails, so ECMWF ENS has 50 members from either source; the source is stored per
-row and in latest.json. GEFS: Open-Meteo's latest run. Leads 1-7 are kept. Each member's basin rainfall is appended to the same observed series as the
+has not published it or its download fails, so ECMWF ENS has 50 members from either source. GEFS: the 12 UTC run of the
+issue day from NOAA's files on AWS (floodwatch.gefs_aws, 31 members as Open-Meteo; decision log 2026-12-10), its 06 or
+00 UTC run when the 12 UTC run is not complete, Open-Meteo's latest run when the download fails. The source and the
+run used are stored per row and in latest.json; a run other than the issue day's 12 UTC run is flagged there
+(`off_cycle`). Leads 1-7 are kept. Each member's basin rainfall is appended to the same observed series as the
 deterministic run, the operational indices and frozen rules are applied, and the share of members at Watch or above /
 Warning is stored per municipality and day (table `ensemble`). Verification (Brier score, reliability) runs only after
 a full year of archive.
@@ -19,7 +22,7 @@ from urllib.parse import urlencode
 import numpy as np
 import pandas as pd
 
-from . import ens_opendata, rules, upstream
+from . import ens_opendata, gefs_aws, rules, upstream
 from .forecast import _get, basin_mean, daily_12utc, observed_rain
 from .paths import FORECAST as OUT, FORECAST_RAW as RAWF, ROOT
 
@@ -112,7 +115,8 @@ def ensemble_members(points, model, stamp, init):
 
     ECMWF ENS: ECMWF Open Data when it has published that run (50 perturbed members); otherwise, or when the download
     fails, Open-Meteo's latest run with the control member (0) dropped, so the member count does not depend on the
-    source. GEFS: Open-Meteo's latest run (31 members)."""
+    source. GEFS: that run from NOAA's files on AWS (31 members), or the same day's 06 / 00 UTC run when the 12 UTC
+    run is not complete; Open-Meteo's latest run (31 members) when the download fails."""
     if model == 'ECMWF ENS':
         if not ens_opendata.available(init):
             print(f'ensemble {model}: {init:%Y-%m-%dT%HZ} not published on ECMWF Open Data yet; using Open-Meteo')
@@ -134,7 +138,30 @@ def ensemble_members(points, model, stamp, init):
         members, used = member_rain(points, model, stamp)
         members.pop(0, None)  # control forecast: Open Data has none, so 50 members from either source
         return members, used, OPEN_METEO
-    members, used = member_rain(points, model, stamp)
+    return gefs_members(points, stamp, init)
+
+
+def gefs_members(points, stamp, init):
+    """GEFS for the issue day's 12 UTC run `init`: see ensemble_members."""
+    for cand in gefs_aws.candidates(init):
+        if not gefs_aws.available(cand):
+            print(f'ensemble GEFS: {cand:%Y-%m-%dT%HZ} not complete on NOAA AWS')
+            continue
+        stats = {}
+        try:
+            members, used = gefs_aws.member_rain(points, cand, issue_day=init.tz_convert(None).normalize(), stats=stats)
+        except Exception as error:  # NOAA's bucket failing never blocks the ensemble: Open-Meteo instead
+            print(
+                f'ensemble GEFS: NOAA AWS failed ({type(error).__name__}: {str(error)[:200]}); falling back to '
+                'Open-Meteo'
+            )
+            break
+        size = (stats['grib_bytes'] + stats['index_bytes']) / 1e6
+        print(f'ensemble GEFS from NOAA AWS: {stats["fields"]} fields, {size:.0f} MB, {stats["seconds"]:.0f} s')
+        if used != init:
+            print(f'ensemble GEFS: issue-day 12 UTC run not complete; using {used:%Y-%m-%dT%HZ} (flagged)')
+        return members, used, gefs_aws.SOURCE
+    members, used = member_rain(points, 'GEFS', stamp)
     return members, used, OPEN_METEO
 
 

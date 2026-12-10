@@ -1009,6 +1009,41 @@ def forecast_inits(meta):
     return meta.get('latest_inits') or meta.get('runs') or {}
 
 
+SYSTEMS = ('ECMWF', 'GFS', 'ECMWF ENS', 'GEFS')
+SOURCE_NAMES = {'open-meteo': 'Open-Meteo', 'ecmwf-opendata': 'ECMWF Open Data', 'noaa-aws': 'NOAA (AWS)'}
+
+
+def cycle_chips(meta):
+    """One header chip per system with the run (cycle) it used: ECMWF, GFS, ECMWF ENS, GEFS. A system not on the issue
+    day's 12 UTC run (a fallback) gets the Watch border and a tooltip saying so; an ensemble missing from this run shows
+    a dash."""
+    inits = {**(meta.get('runs') or {}), **(meta.get('latest_inits') or {})}
+    issue, _ = T.init_days(inits)
+    cycle = None if issue is None else issue + pd.Timedelta(hours=12)
+    sources = meta.get('latest_sources') or {}
+    fmt = T.tr('%d/%m %H UTC', '%d %b %H UTC')
+    chips = []
+    for m in SYSTEMS:
+        r = inits.get(m)
+        if not r:
+            tip = T.tr('Ensemble não arquivado nesta rodada.', 'Ensemble not archived in this run.')
+            chips.append(f'<span class="badge" title="{T.esc(tip)}">{T.esc(m)} <b>—</b></span>')
+            continue
+        t = pd.Timestamp(r)
+        t = t.tz_convert(None) if t.tzinfo else t
+        src = SOURCE_NAMES.get(sources.get(m), sources.get(m))
+        tip = T.tr(f'Rodada {t:%d/%m/%Y %H} UTC', f'Run {t:%d %b %Y %H} UTC') + (f' · {src}' if src else '')
+        style = ''
+        if cycle is not None and t != cycle:
+            tip += '. ' + T.tr(
+                f'Não é a rodada 12 UTC de {dm(issue)} (dia da emissão): ela não estava disponível.',
+                f'Not the 12 UTC run of {dm(issue)} (the issue day): that run was not available.',
+            )
+            style = f' style="border-color:{T.C["watch"]};background:#FFF6E0"'
+        chips.append(f'<span class="badge" title="{T.esc(tip)}"{style}>{T.esc(m)} <b>{t.strftime(fmt)}</b></span>')
+    return ''.join(chips)
+
+
 def mixed_notice(meta):
     """Header chip when the models of this forecast were initialised on different days (latest.json `mixed_init`;
     decided from the initialisations themselves, so older runs without the flag are covered too). '' otherwise."""
@@ -1044,6 +1079,7 @@ def load(run_key):
     run = ROOT / latest['run']
     meta = json.loads((run / 'metadata.json').read_text(encoding='utf-8'))
     meta['latest_inits'] = latest.get('inits')  # all four models, once the ensembles are archived
+    meta['latest_sources'] = latest.get('sources')
     df = pd.read_csv(run / 'municipal_levels.csv', parse_dates=['date'], dtype={'codarea': str})
     units = gpd.read_file(STUDY / 'units.geojson')
     units['codarea'] = units.codarea.astype(str)
@@ -1362,12 +1398,10 @@ def render():
         else None
     )  # pre-registered 2025 test (index threshold only)
 
-    run_fmt = T.tr('%d/%m %H UTC', '%d %b %H UTC')
     st.markdown(
         f'<div class="topbar"><div><div class="title">{T.tr("Monitor de Potencial de Inundação · Corredores Rodoviários RS", "Flood Potential Monitor · RS Highway Corridors")}</div>'
         f'<div class="sub">BR-116 · BR-386 · BR-290 · {len(units)} {T.tr("municípios · próximos dias", "municipalities · coming days")}</div></div>'
-        f'<div class="badges"><span class="badge">ECMWF <b>{pd.Timestamp(meta["runs"]["ECMWF"]).strftime(run_fmt)}</b></span>'
-        f'<span class="badge">GFS <b>{pd.Timestamp(meta["runs"]["GFS"]).strftime(run_fmt)}</b></span>'
+        f'<div class="badges">{cycle_chips(meta)}'
         f'{mixed_notice(meta)}'
         f'<span class="badge" title="{T.tr("Último arquivo diário MERGE/CPTEC publicado (12 UTC a 12 UTC). Depois disso, a página usa a previsão.", "Last published MERGE/CPTEC daily file (12 UTC to 12 UTC). After that, the page uses the forecast.")}">'
         f'{T.tr("Chuva observada até", "Observed rainfall up to")} <b>{dm(meta["observed_cutoff"])} 12 UTC</b></span>'

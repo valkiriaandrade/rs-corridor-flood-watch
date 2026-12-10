@@ -6,13 +6,24 @@ name: Daily forecast
 #   data/processed/forecast/forecasts.sqlite verification archive (must not be lost)  -> branch `archive`, one commit;
 #                                            checked before each push, previous copy kept 30 days as an artifact
 
+# Start: an external trigger at 20:10 UTC (repository_dispatch or workflow_dispatch, docs/runbook.md "Starting the
+# run"), with the cron as a backup. GitHub started the cron 8-12 h late on 8-10 Dec 2026; the `due` job makes the
+# backup skip an issuance that is already published with every system on its 12 UTC run.
 on:
   schedule:
     # 20:10 UTC = 17:10 in Brasilia (no daylight saving time): 30 min after the latest of the four 12 UTC inputs,
     # ECMWF ENS on ECMWF Open Data (19:40 UTC; its AWS mirror 19:44), measured 4-7 Dec 2026; the others come earlier
-    # (Open-Meteo: GFS ~17:35, GEFS ~17:51, ECMWF ~18:30). Off the full hour, when GitHub queues the most runs.
+    # (Open-Meteo: GFS ~17:35, ECMWF ~18:30; GEFS on NOAA AWS ~17:00). Off the full hour, when GitHub queues the most
+    # runs.
     - cron: "10 20 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: Run even if today's issuance is already published with every system on its 12 UTC run
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [daily-forecast]
 
 concurrency:
   group: daily-forecast
@@ -22,7 +33,29 @@ permissions:
   contents: read
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+      started: ${{ steps.due.outputs.started }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main   # latest.json as pushed by an earlier run, not as it was when this run was queued
+          sparse-checkout: |
+            floodwatch/
+            data/processed/forecast/latest.json
+          sparse-checkout-cone-mode: false
+
+      - name: Check whether today's issuance is already published
+        id: due
+        env:
+          FORCE: ${{ inputs.force || github.event.client_payload.force }}
+        run: python3 -m floodwatch.run_due
+
   forecast:
+    needs: due
+    if: needs.due.outputs.run == 'true'
     runs-on: windows-latest
     permissions:
       contents: write   # pushes the run to main and the archive to branch `archive`
@@ -86,6 +119,7 @@ jobs:
       - name: Run forecast and publish
         env:
           FLOODWATCH_S2ID: file
+          FLOODWATCH_RUN_STARTED: ${{ needs.due.outputs.started }}   # latest.json run_started_utc
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -59,7 +59,10 @@ def test_open_meteo_when_the_open_data_download_fails(sources, monkeypatch, caps
     assert 'falling back to Open-Meteo' in capsys.readouterr().out
 
 
-def test_gefs_stays_on_open_meteo(sources):
+def test_gefs_from_open_meteo_keeps_its_control_member(sources, monkeypatch):
+    from floodwatch import gefs_aws
+
+    monkeypatch.setattr(gefs_aws, 'available', lambda init, **kw: False)  # no run on NOAA AWS (see test_gefs_cycle)
     members, _, source = ensemble.ensemble_members(None, 'GEFS', 'stamp', INIT)
     assert source == 'open-meteo' and sources == [('open-meteo', 'GEFS')]
     assert set(members) == {0, 1}  # GEFS keeps its control member

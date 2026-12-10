@@ -198,7 +198,7 @@ GloFAS v4.0 reanalysis daily river discharge 1999–2025 (Copernicus EWDS), at e
 
 | § | Question | Status |
 |---|---|---|
-| 9.7 | **Ensemble probabilities:** are P(Watch) and P(Warning) from ECMWF ENS (50 members from ECMWF Open Data since 2026-12-07; 51 from Open-Meteo before) and GEFS (31) reliable? | archived every day since 2026-11-25 (no back-fill: Open-Meteo serves no past ensemble runs); monitored on the dashboard; evaluated after one year |
+| 9.7 | **Ensemble probabilities:** are P(Watch) and P(Warning) from ECMWF ENS (50 members from ECMWF Open Data since 2026-12-07; 51 from Open-Meteo before) and GEFS (31; NOAA's 12 UTC run since 2026-12-10) reliable? | archived every day since 2026-11-25 (no back-fill: Open-Meteo serves no past ensemble runs); monitored on the dashboard; evaluated after one year |
 
 ---
 
@@ -306,7 +306,7 @@ The full, consolidated protocol with the decision log is in [docs/protocol.md](d
 | River stages | ANA HidroWeb | Independent validation and river-state predictor |
 | Roads, municipalities | DNIT SNV 2024 (federal road network of the transport infrastructure department), IBGE (national statistics and geography institute) | Corridor municipalities (≥ 0.5 km of road) |
 | Forecast | ECMWF IFS and NOAA GFS 12 UTC deterministic runs via Open-Meteo (CC BY 4.0); 06/00 UTC run if 12 UTC is missing | Daily forecast |
-| Ensemble forecast | ECMWF ENS (50 members) from ECMWF Open Data (Open-Meteo as fallback; 51 members from Open-Meteo before 2026-12-07) and NOAA GEFS (31) via Open-Meteo | Archived probabilities (§9.7) |
+| Ensemble forecast | ECMWF ENS (50 members) from ECMWF Open Data (Open-Meteo as fallback; 51 members from Open-Meteo before 2026-12-07) and NOAA GEFS (31), the issue day's 12 UTC run from NOAA's files on AWS since 2026-12-10 (Open-Meteo's latest run before, and as fallback) | Archived probabilities (§9.7) |
 | Recent flood reports | S2iD "Danos informados" report (exported weekly from Brazil) | Forecast verification |
 | Road accidents | PRF open data, accidents with water on the road 2021–2025 | Independent check (§9.9) |
 | Satellite flood maps | Copernicus EMS rapid mapping EMSR720 | Independent check (§9.9) |
@@ -385,8 +385,9 @@ flowchart LR
     S2ID[S2iD records<br/>Atlas Digital]
     BHO[ANA BHO basins]
     HW[ANA HidroWeb stages]
-    OM[Open-Meteo<br/>ECMWF / GFS + GEFS]
+    OM[Open-Meteo<br/>ECMWF / GFS]
     EOD[ECMWF Open Data<br/>ECMWF ENS]
+    NOAA[NOAA GEFS on AWS<br/>GEFS]
     S2PC[S2iD export<br/>PC in Brazil, branch s2id]
     COP[Copernicus CDS / EWDS<br/>ERA5-Land, GloFAS]
   end
@@ -424,6 +425,7 @@ flowchart LR
   OM --> SKILL
   OM --> ENS
   EOD --> ENS
+  NOAA --> ENS
   OM --> SUP
   S2PC --> OR
   COP --> SUP

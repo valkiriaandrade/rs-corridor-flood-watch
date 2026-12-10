@@ -183,6 +183,7 @@ def test_init_check_flags_runs_initialised_on_different_days():
         'issue_date': '2026-11-20',
         'mixed_init': False,  # a 06 UTC fallback of the same day is the same issuance
         'off_day': [],
+        'off_cycle': ['GFS'],  # ... but it is not the issue day's 12 UTC run: flagged
         'inits': {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T06:00:00+00:00'},
     }
     mixed = forecast.init_check({'ECMWF': '2026-11-19T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'})
@@ -197,11 +198,13 @@ def test_init_check_covers_the_ensembles():
     det = {'ECMWF': '2026-11-20T12:00:00+00:00', 'GFS': '2026-11-20T12:00:00+00:00'}
     ok = forecast.init_check(det, {'ECMWF ENS': '2026-11-20T12:00:00+00:00', 'GEFS': '2026-11-20T18:00:00+00:00'})
     assert ok['mixed_init'] is False and len(ok['inits']) == 4  # another hour of the same day: same day
+    assert ok['off_cycle'] == ['GEFS']  # ... but not the issue day's 12 UTC run
     late = forecast.init_check(det, {'ECMWF ENS': '2026-11-19T18:00:00+00:00', 'GEFS': '2026-11-21T00:00:00+00:00'})
     assert (
         late['mixed_init'] is True and late['issue_date'] == '2026-11-20'
     )  # the issue day stays the deterministic one
     assert late['off_day'] == ['ECMWF ENS', 'GEFS'] and late['inits']['GEFS'] == '2026-11-21T00:00:00+00:00'
+    assert late['off_cycle'] == ['ECMWF ENS', 'GEFS']
     line = forecast.mixed_warning(late)
     assert 'ECMWF ENS 2026-11-19T18Z' in line and 'GEFS 2026-11-21T00Z' in line
     assert 'cannot be reconstructed' in line and 'issuance of' not in line  # ensembles never trigger a reconstruction
@@ -401,8 +404,10 @@ def test_dashboard_header_shows_mixed_runs(lang):
     assert flagged == 'none'  # decided from the initialisations themselves
 
 
-def test_forecast_page_header_carries_the_mixed_runs_chip():
-    """The chip is in the rendered header (the published run is made mixed by wrapping the page's loader)."""
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_forecast_page_header_carries_the_cycle_chips_and_the_mixed_runs_chip(lang):
+    """Four cycle chips and the mixed-days chip are in the rendered header (the published run is made mixed by wrapping
+    the page's loader)."""
     from streamlit.testing.v1 import AppTest
 
     script = (
@@ -414,12 +419,18 @@ def test_forecast_page_header_carries_the_mixed_runs_chip():
         'P.render()\n'
     )
     at = AppTest.from_string(script, default_timeout=300)
-    at.session_state['lang'] = 'pt'
+    at.session_state['lang'] = lang
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     header = next(m.value for m in at.markdown if 'class="topbar"' in m.value)
-    chip_pt = 'rodadas de dias diferentes'  # the chip on the PT-BR page
-    assert chip_pt in header and 'ECMWF ENS 28/11' in header  # an ensemble from another day
+    if lang == 'pt':
+        chips_pt = ['ECMWF <b>29/11 12 UTC</b>', 'GFS <b>29/11 12 UTC</b>', 'ECMWF ENS <b>28/11 18 UTC</b>']
+        assert all(c in header for c in chips_pt + ['GEFS <b>29/11 12 UTC</b>'])
+        assert 'rodadas de dias diferentes' in header and 'ECMWF ENS 28/11' in header  # the ensemble from another day
+    else:
+        chips_en = ['ECMWF <b>29 Nov 12 UTC</b>', 'GFS <b>29 Nov 12 UTC</b>', 'ECMWF ENS <b>28 Nov 18 UTC</b>']
+        assert all(c in header for c in chips_en + ['GEFS <b>29 Nov 12 UTC</b>'])
+        assert 'runs from different days' in header and 'ECMWF ENS 28 Nov' in header
 
 
 def test_briefing_marks_mixed_runs():
