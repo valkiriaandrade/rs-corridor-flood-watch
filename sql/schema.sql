@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS ensemble (
     run_id        TEXT,                 -- the deterministic run it was archived with
     model         TEXT,                 -- 'ECMWF ENS' | 'GEFS'
     init_utc      TEXT,                 -- initialisation time of the ensemble run actually used
-    source        TEXT,                 -- 'ecmwf-opendata' | 'open-meteo'; NULL before the switch (Open-Meteo)
+    source        TEXT,                 -- 'ecmwf-opendata' | 'noaa-aws' | 'open-meteo'; NULL before the switch (Open-Meteo)
     members       INTEGER,
     date          TEXT,
     codarea       TEXT,
