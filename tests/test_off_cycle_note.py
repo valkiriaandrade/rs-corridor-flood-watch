@@ -102,20 +102,18 @@ OFF = {
     'GEFS': [{'issue_day': '2026-12-09', 'init': '2026-12-10T00:00:00+00:00', 'later': True}],
     'ECMWF ENS': [{'issue_day': '2026-12-07', 'init': '2026-12-07T18:00:00+00:00', 'later': True}],
 }
-NOTE = {
-    (
-        'pt',
-        'GEFS',
-    ): 'Até 08/01, parte dos dias usou um ciclo GEFS mais recente que o dos outros modelos, o que favorece o GEFS.',
-    ('en', 'GEFS'): 'Until 08 Jan, some days used a later GEFS cycle than the other models, which favours GEFS.',
-    ('pt', 'ECMWF ENS'): (
+NOTE_PT = {  # the PT-BR note, as on the PT-BR page
+    'GEFS': 'Até 08/01, parte dos dias usou um ciclo GEFS mais recente que o dos outros modelos, o que favorece o GEFS.',
+    'ECMWF ENS': (
         'Até 06/01, parte dos dias usou um ciclo ECMWF ENS mais recente que o dos outros modelos, o que favorece o '
         'ECMWF ENS.'
     ),
-    ('en', 'ECMWF ENS'): (
-        'Until 06 Jan, some days used a later ECMWF ENS cycle than the other models, which favours ECMWF ENS.'
-    ),
 }
+NOTE_EN = {
+    'GEFS': 'Until 08 Jan, some days used a later GEFS cycle than the other models, which favours GEFS.',
+    'ECMWF ENS': 'Until 06 Jan, some days used a later ECMWF ENS cycle than the other models, which favours ECMWF ENS.',
+}
+NOTE = {'pt': NOTE_PT, 'en': NOTE_EN}
 
 
 def render_cards(lang, today, off=OFF):
@@ -145,9 +143,9 @@ P.accuracy_cards(daily, 'API', acc, 'Consenso', off_cycle={off!r}, today=pd.Time
 def test_cards_show_the_note_before_the_date(lang):
     cards = render_cards(lang, '2026-12-11')
     multi = 'Consenso multimodelo' if lang == 'pt' else 'Multi-model consensus'
-    assert NOTE[(lang, 'GEFS')] in cards['GEFS']
-    assert NOTE[(lang, 'GEFS')] in cards[multi]  # the multi-model consensus uses GEFS
-    assert NOTE[(lang, 'ECMWF ENS')] in cards['ECMWF ENS']
+    assert NOTE[lang]['GEFS'] in cards['GEFS']
+    assert NOTE[lang]['GEFS'] in cards[multi]  # the multi-model consensus uses GEFS
+    assert NOTE[lang]['ECMWF ENS'] in cards['ECMWF ENS']
     consensus = 'Consenso' if lang == 'pt' else 'Consensus'
     for m in (consensus, 'ECMWF', 'GFS'):  # deterministic cards: no note
         assert 'ciclo' not in cards[m] and 'cycle' not in cards[m]
@@ -156,7 +154,7 @@ def test_cards_show_the_note_before_the_date(lang):
 @pytest.mark.parametrize('lang', ['pt', 'en'])
 def test_cards_drop_each_note_after_its_own_date(lang):
     cards = render_cards(lang, '2027-01-07')  # after 6 Jan (ECMWF ENS), before 8 Jan (GEFS)
-    assert NOTE[(lang, 'GEFS')] in cards['GEFS'] and NOTE[(lang, 'ECMWF ENS')] not in cards['ECMWF ENS']
+    assert NOTE[lang]['GEFS'] in cards['GEFS'] and NOTE[lang]['ECMWF ENS'] not in cards['ECMWF ENS']
     cards = render_cards(lang, '2027-01-09')
     assert all('ciclo' not in h and 'cycle' not in h for h in cards.values())
 
@@ -167,7 +165,7 @@ def test_the_note_changes_nothing_else_on_the_card(lang):
     assert set(with_note) == set(without)
     for m, html in with_note.items():
         note_free = html.replace(
-            f'<div class="note" style="font-size:.68rem;line-height:1.2;margin-top:2px">{NOTE.get((lang, m), "")}</div>',
+            f'<div class="note" style="font-size:.68rem;line-height:1.2;margin-top:2px">{NOTE[lang].get(m, "")}</div>',
             '',
         )
         if m in ('GEFS', 'ECMWF ENS'):
@@ -178,10 +176,9 @@ def test_neutral_wording_when_an_earlier_run_is_in_the_window(monkeypatch):
     from floodwatch import page_forecast as P
 
     off = {'ECMWF ENS': [{'issue_day': '2026-12-03', 'init': '2026-12-03T06:00:00+00:00', 'later': False}]}
-    for lang, text in (
-        ('pt', 'Até 02/01, parte dos dias usou um ciclo ECMWF ENS diferente do dos outros modelos.'),
-        ('en', 'Until 02 Jan, some days used a different ECMWF ENS cycle from the other models.'),
-    ):
+    neutral_pt = 'Até 02/01, parte dos dias usou um ciclo ECMWF ENS diferente do dos outros modelos.'
+    neutral_en = 'Until 02 Jan, some days used a different ECMWF ENS cycle from the other models.'
+    for lang, text in (('pt', neutral_pt), ('en', neutral_en)):
         monkeypatch.setattr(P.T, 'tr', lambda pt, en, lang=lang: pt if lang == 'pt' else en)
         assert P.off_cycle_text('ECMWF ENS', off, pd.Timestamp('2026-12-11')) == text
     assert P.off_cycle_text('GFS', off, pd.Timestamp('2026-12-11')) == ''
