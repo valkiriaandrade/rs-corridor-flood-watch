@@ -19,6 +19,8 @@ and verification rule fixed before any result (docs/protocol.md §9.7), never tu
     daily_table(v, prov)      -> per day x model x lead x index: contingency, rain sums, Brier sums
                                  (written to data/processed/forecast/verification_daily.csv by forecast_db)
     accuracy(daily, ix, ...)  -> scores per model and lead in a window (pure; used by the dashboard)
+    off_cycle_issues(con)     -> issue days whose ensemble run was not the issue day's 12 UTC run (verification.json)
+    off_cycle_note(e, today)  -> whether a card still needs the "other cycle" note, until when (pure; dashboard)
 """
 
 import json
@@ -41,6 +43,9 @@ LEADS = (1, 2, 3)
 WINDOW_DAYS = 30
 MIN_DAYS = 10  # below this, a model shows "accumulating since <date>" instead of a percentage
 SMALL_DAYS = 30  # below this, a "small sample" note
+# Card note while the 30-day window may still hold issue days whose ensemble came from another run than the issue
+# day's 12 UTC run (decision log 2026-12-10): the multi-model consensus carries the GEFS note
+OFF_CYCLE_NOTE = {'ECMWF ENS': 'ECMWF ENS', 'GEFS': 'GEFS', MULTI: 'GEFS'}
 INDEX_COLS = {
     'EDI': ('fc_level', 'obs_level', 'p_watch', 'p_warning'),
     'API': ('fc_level_api', 'obs_level_api', 'p_watch_api', 'p_warning_api'),
@@ -329,3 +334,49 @@ def trend(daily, ix, window='30d', leads=LEADS):
     tot = g.hits + g.false_alarms + g.misses
     g['CSI'] = (g.hits / tot).where(tot > 0)
     return g[['date', 'model', 'CSI']]
+
+
+def _utc(value):
+    t = pd.Timestamp(value)
+    return t.tz_convert('UTC') if t.tzinfo else t.tz_localize('UTC')
+
+
+def off_cycle_issues(con):
+    """Issue days whose ensemble run was not the issue day's 12 UTC run, per ensemble, from the archive: `init_utc` of
+    the `ensemble` rows of the issuances the verification uses (the last refresh of each issue day). The issue day is
+    the newest ECMWF/GFS initialisation day (as forecast.init_check). -> {model: [{'issue_day', 'init', 'later'}]},
+    oldest first; later = the run used was initialised after the issue day's 12 UTC run."""
+    have = con.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'ensemble'").fetchone()
+    if not have:
+        return {}
+    rows = pd.read_sql_query(
+        """SELECT DISTINCT e.model, e.init_utc, r.ecmwf_run, r.gfs_run
+           FROM ensemble e JOIN runs r ON r.run_id = e.run_id
+           WHERE e.init_utc IS NOT NULL
+             AND e.run_id IN (SELECT MAX(run_id) FROM runs GROUP BY ecmwf_run, gfs_run, observed_cutoff)""",
+        con,
+    )
+    out = {}
+    for r in rows.itertuples(index=False):
+        days = [_utc(x).normalize() for x in (r.ecmwf_run, r.gfs_run) if x]
+        cycle = max(days) + pd.Timedelta(hours=12)
+        init = _utc(r.init_utc)
+        if init != cycle:
+            out.setdefault(r.model, []).append(
+                {'issue_day': f'{cycle:%Y-%m-%d}', 'init': init.isoformat(), 'later': bool(init > cycle)}
+            )
+    return {m: sorted(v, key=lambda e: e['issue_day']) for m, v in sorted(out.items())}
+
+
+def off_cycle_note(entries, today, days=WINDOW_DAYS):
+    """Whether a card still needs the note: None once `today` is after the last off-cycle issue day + `days` (the
+    last day that issue day can still be in the window), otherwise {'until': that date (ISO), 'later': every off-cycle
+    run that can still be in the window was initialised after the issue day's 12 UTC run}."""
+    if not entries:
+        return None
+    today = pd.Timestamp(today).normalize()
+    live = [e for e in entries if pd.Timestamp(e['issue_day']) + pd.Timedelta(days=days) >= today]
+    if not live:
+        return None
+    until = max(pd.Timestamp(e['issue_day']) for e in live) + pd.Timedelta(days=days)
+    return {'until': f'{until:%Y-%m-%d}', 'later': all(e['later'] for e in live)}

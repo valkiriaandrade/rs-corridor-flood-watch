@@ -130,6 +130,11 @@ published, used for that summary). A cloud run takes about 20 min in total.
     `WARNING not on the 12 UTC run of <day> (…)`. The dashboard header always shows one chip per system with its
     cycle (ECMWF, GFS, ECMWF ENS, GEFS, e.g. "ECMWF ENS 09/12 12 UTC" on the PT-BR page, "ECMWF ENS 09 Dec 12 UTC" on
     the English page; source in the tooltip); a chip not on the issue day's 12 UTC run has an amber border.
+  - *Card note.* `verification.json` lists, per ensemble, the issue days whose run was not the issue day's 12 UTC run
+    (`off_cycle`, from `ensemble.init_utc` of the issuances the verification uses). The GEFS, multi-model and ECMWF
+    ENS accuracy cards show a short note until the last of those issue days + 30 days (the last day it can be in the
+    30-day window), then drop it by themselves. The note says "later … which favours" only when every such run still
+    in the window was a later one (the multi-model card carries the GEFS note). No score changes.
   - *Mixed initialisation days.* When the systems are not all from the issue day, the run log prints
     `WARNING mixed initialisation days (ECMWF …, GFS …, ECMWF ENS …, GEFS …)`, which is also a warning annotation on
     the GitHub run summary; `latest.json` has `mixed_init: true` with `off_day` (the models from another day); the

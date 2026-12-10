@@ -292,11 +292,12 @@ def summary(con=None):
     """Forecast vs observed, from the archive: accumulated by model and lead, plus the most recent verified day.
 
     'Observed' is the same rule applied to MERGE rainfall once it is published (not an official flood record)."""
-    from .verification_summary import PROBABILISTIC, verification_frame
+    from .verification_summary import PROBABILISTIC, off_cycle_issues, verification_frame
 
     own = con is None
     con = con or connect()
     v = verification_frame(con)  # the six models: the same verification for all
+    off_cycle = off_cycle_issues(con)  # ensemble runs other than the issue day's 12 UTC run (card notes)
     runs = pd.read_sql_query('SELECT run_id, ecmwf_run, gfs_run, observed_cutoff FROM runs', con).set_index('run_id')
     occ = occurrences(con)
     if own:
@@ -312,6 +313,7 @@ def summary(con=None):
             k: state().get(k)
             for k in ('file', 'released', 'coverage_end', 'checked_utc', 's2id_checked_utc', 's2id_corridor_records')
         },
+        'off_cycle': off_cycle,
     }
     if v.empty:
         return out

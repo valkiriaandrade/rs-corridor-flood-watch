@@ -282,6 +282,44 @@ def daily_key():
 
 
 @st.cache_data(show_spinner=False)
+def load_off_cycle(key):
+    """{ensemble: off-cycle issue days} from verification.json (`off_cycle`, written with each run); {} if absent."""
+    path = FC / 'verification.json'
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding='utf-8')).get('off_cycle') or {}
+
+
+def verification_key():
+    path = FC / 'verification.json'
+    return str(path.stat().st_mtime) if path.exists() else ''
+
+
+def today_brasilia():
+    return pd.Timestamp.now(tz='America/Sao_Paulo').tz_localize(None).normalize()
+
+
+def off_cycle_text(model, off_cycle, today):
+    """Card note while the 30-day window may still hold issue days whose ensemble (GEFS for the multi-model consensus)
+    did not come from the issue day's 12 UTC run, as the deterministic models did; '' once the last such issue day
+    + 30 days is past. 'Later … favours' only when every such run still in the window was a later one."""
+    src = VS.OFF_CYCLE_NOTE.get(model)
+    note = VS.off_cycle_note((off_cycle or {}).get(src), today) if src else None
+    if not note:
+        return ''
+    until = dm(note['until'])
+    if note['later']:
+        return T.tr(
+            f'Até {until}, parte dos dias usou um ciclo {src} mais recente que o dos outros modelos, o que favorece o {src}.',
+            f'Until {until}, some days used a later {src} cycle than the other models, which favours {src}.',
+        )
+    return T.tr(
+        f'Até {until}, parte dos dias usou um ciclo {src} diferente do dos outros modelos.',
+        f'Until {until}, some days used a different {src} cycle from the other models.',
+    )
+
+
+@st.cache_data(show_spinner=False)
 def accuracy_cached(key, ix, window):
     daily = load_daily(key)
     return None if daily is None else VS.accuracy(daily, ix, window)
@@ -440,11 +478,13 @@ def sparkline(values, color, width=120, height=26):
     )
 
 
-def accuracy_cards(daily, ix, acc30, selected):
+def accuracy_cards(daily, ix, acc30, selected, off_cycle=None, today=None):
     """Five compact cards under one line naming the window (last 30 days, D+1..D+3 pooled): the model, the overall hit
     rate (CSI) next to its name, detected (POD) and false (FAR) on one line, the daily sparkline and the verified days
-    (* = small sample)."""
+    (* = small sample); on the ensemble and multi-model cards, a note while off-cycle issue days may be in the window
+    (off_cycle_text; off_cycle = verification.json `off_cycle`, today = the date in Brasília by default)."""
     tr = T.tr
+    today = today_brasilia() if today is None else today
     if daily is None or not acc30:
         st.info(
             tr(
@@ -495,12 +535,16 @@ def accuracy_cards(daily, ix, acc30, selected):
             if p['status'] == 'small':
                 days += '*'
                 events += f'. * {small_note}.'
+        cycle_note = off_cycle_text(m, off_cycle, today)
+        if cycle_note:
+            cycle_note = f'<div class="note" style="font-size:.68rem;line-height:1.2;margin-top:2px">{cycle_note}</div>'
         col.markdown(
             f'<div class="card" style="padding:8px 10px;margin-bottom:6px;{border}">'
             f'<div style="font-weight:600;color:{T.C["accent"]};font-size:.82rem">{model_name(m)}{help_mark}</div>'
             f'<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">{score}</div>'
             f'{pod_far}{spark}'
-            f'<div class="note" style="font-size:.68rem;line-height:1.2" title="{events}">{days}</div></div>',
+            f'<div class="note" style="font-size:.68rem;line-height:1.2" title="{events}">{days}</div>'
+            f'{cycle_note}</div>',
             unsafe_allow_html=True,
         )
 
@@ -1456,14 +1500,14 @@ def render():
             'ECMWF IFS (centro europeu) e NOAA GFS (EUA): modelos globais determinísticos, rodada das 12 UTC, via Open-Meteo, '
             'grade de 0,25°. Consenso = menor nível entre os dois (só alerta se ambos indicarem). Consenso multimodelo = os '
             'quatro sistemas com o mesmo peso (nível com P ≥ 0,5; até D+7). ECMWF ENS (50 membros, ECMWF Open Data) e '
-            f'GEFS (31, Open-Meteo): ensembles na grade de 0,5°; nível = o mais alto atingido com probabilidade ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
+            f'GEFS (31, NOAA): ensembles na grade de 0,5°; nível = o mais alto atingido com probabilidade ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'A chuva é somada na janela de 12 a 12 UTC e agregada na bacia a montante de cada município. '
             'O acerto de cada modelo (últimos 30 dias, previsões para 1 a 3 dias à frente) está nos cartões abaixo.'
             + hist,
             'ECMWF IFS (European centre) and NOAA GFS (USA): deterministic global models, 12 UTC run, via Open-Meteo, '
             '0.25° grid. Consensus = the lower level of the two (warns only if both agree). Multi-model consensus = the four '
             'systems with equal weight (level with P ≥ 0.5; to D+7). ECMWF ENS (50 members, ECMWF Open Data) and '
-            f'GEFS (31, Open-Meteo): ensembles on the 0.5° grid; level = the highest level reached with probability ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
+            f'GEFS (31, NOAA): ensembles on the 0.5° grid; level = the highest level reached with probability ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'Rainfall is summed over the 12-12 UTC window and aggregated over each municipality’s upstream basin. '
             'Each model’s accuracy (last 30 days, forecasts 1 to 3 days ahead) is on the cards below.' + hist,
         ),
@@ -1472,7 +1516,7 @@ def render():
     view_label = model_name(VIEWS[view])
     is_ens = view in VS.PROBABILISTIC  # level with its probability (ensembles and the multi-model consensus)
     with cards:
-        accuracy_cards(daily, ix, acc30, view)
+        accuracy_cards(daily, ix, acc30, view, off_cycle=load_off_cycle(verification_key()))
     levels = combine(df, view, ens, ix)
     if is_ens:
         det_end = df.loc[df.source == 'previsão', 'date'].max()
