@@ -1,10 +1,10 @@
 {
- "export_date": "2026-12-10",
+ "export_date": "2026-12-11",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-08",
+ "recent_from": "2026-12-09",
  "since_archive": {
-  "rs": 36,
+  "rs": 38,
   "corridor": 1
  },
  "statewide": [
@@ -105,6 +105,17 @@
    "cobrade": "12200",
    "cobrade_label": "12200 - Enxurradas",
    "lag_days": 0,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4308904-13214-20261107",
+   "municipio": "Getúlio Vargas",
+   "codarea": "4308904",
+   "date": "2026-11-07",
+   "registered": "2026-11-12",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 5,
    "in_corridor": false
   },
   {
@@ -325,6 +336,17 @@
    "cobrade": "12200",
    "cobrade_label": "12200 - Enxurradas",
    "lag_days": 0,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4316600-13214-20261104",
+   "municipio": "Sananduva",
+   "codarea": "4316600",
+   "date": "2026-11-04",
+   "registered": "2026-11-09",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 5,
    "in_corridor": false
   },
   {
@@ -584,17 +606,17 @@
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-11",
-  "to": "2026-12-10",
+  "from": "2026-10-12",
+  "to": "2026-12-11",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1256,
-   "share": 0.23942051086542127
+   "at_watch": 1224,
+   "share": 0.2333206252382768
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 1007,
-   "share": 0.1919557758292032
+   "at_watch": 949,
+   "share": 0.18089973313000382
   }
  },
  "forecast_outcome": {
@@ -662,80 +684,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 765,
-    "without_record": 763,
-    "share": 0.9973856209150327
+    "alarms": 785,
+    "without_record": 783,
+    "share": 0.9974522292993631
    },
    "API": {
-    "alarms": 602,
-    "without_record": 601,
-    "share": 0.9983388704318937
+    "alarms": 606,
+    "without_record": 605,
+    "share": 0.9983498349834984
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 805,
-    "without_record": 803,
-    "share": 0.9975155279503105
+    "alarms": 826,
+    "without_record": 824,
+    "share": 0.9975786924939467
    },
    "API": {
-    "alarms": 647,
-    "without_record": 646,
-    "share": 0.9984544049459042
+    "alarms": 652,
+    "without_record": 651,
+    "share": 0.9984662576687117
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 381,
-    "without_record": 381,
+    "alarms": 401,
+    "without_record": 401,
     "share": 1.0
    },
    "API": {
-    "alarms": 288,
-    "without_record": 288,
+    "alarms": 292,
+    "without_record": 292,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 370,
-    "without_record": 370,
+    "alarms": 392,
+    "without_record": 392,
     "share": 1.0
    },
    "API": {
-    "alarms": 302,
-    "without_record": 302,
+    "alarms": 309,
+    "without_record": 309,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 805,
-    "without_record": 803,
-    "share": 0.9975155279503105
+    "alarms": 829,
+    "without_record": 827,
+    "share": 0.9975874547647768
    },
    "API": {
-    "alarms": 658,
-    "without_record": 657,
-    "share": 0.9984802431610942
+    "alarms": 668,
+    "without_record": 667,
+    "share": 0.9985029940119761
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 373,
-    "without_record": 373,
+    "alarms": 394,
+    "without_record": 394,
     "share": 1.0
    },
    "API": {
-    "alarms": 305,
-    "without_record": 305,
+    "alarms": 310,
+    "without_record": 310,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-11",
-  "2026-12-10"
+  "2026-10-12",
+  "2026-12-11"
  ],
- "downloaded_utc": "2026-12-10T12:41:56.094866+00:00"
+ "downloaded_utc": "2026-12-11T12:30:01.192502+00:00"
 }
