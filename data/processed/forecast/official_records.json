@@ -1,10 +1,10 @@
 {
- "export_date": "2026-12-11",
+ "export_date": "2026-12-12",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-09",
+ "recent_from": "2026-12-10",
  "since_archive": {
-  "rs": 38,
+  "rs": 39,
   "corridor": 1
  },
  "statewide": [
@@ -306,6 +306,17 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4312138-13214-20261104",
+   "municipio": "Mato Castelhano",
+   "codarea": "4312138",
+   "date": "2026-11-04",
+   "registered": "2026-11-12",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 8,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4312203-12200-20261104",
    "municipio": "Maximiliano de Almeida",
    "codarea": "4312203",
@@ -491,17 +502,6 @@
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 2,
    "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4300307-13214-20261012",
-   "municipio": "Alecrim",
-   "codarea": "4300307",
-   "date": "2026-10-12",
-   "registered": "2026-10-13",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
-   "in_corridor": false
   }
  ],
  "corridor": [
@@ -606,17 +606,17 @@
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-12",
-  "to": "2026-12-11",
+  "from": "2026-10-13",
+  "to": "2026-12-12",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1224,
-   "share": 0.2333206252382768
+   "at_watch": 1195,
+   "share": 0.2277926038886771
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 949,
-   "share": 0.18089973313000382
+   "at_watch": 895,
+   "share": 0.17060617613419748
   }
  },
  "forecast_outcome": {
@@ -684,80 +684,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 785,
-    "without_record": 783,
-    "share": 0.9974522292993631
+    "alarms": 804,
+    "without_record": 802,
+    "share": 0.9975124378109452
    },
    "API": {
-    "alarms": 606,
-    "without_record": 605,
-    "share": 0.9983498349834984
+    "alarms": 610,
+    "without_record": 609,
+    "share": 0.9983606557377049
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 826,
-    "without_record": 824,
-    "share": 0.9975786924939467
+    "alarms": 845,
+    "without_record": 843,
+    "share": 0.9976331360946745
    },
    "API": {
-    "alarms": 652,
-    "without_record": 651,
-    "share": 0.9984662576687117
+    "alarms": 656,
+    "without_record": 655,
+    "share": 0.9984756097560976
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 401,
-    "without_record": 401,
+    "alarms": 420,
+    "without_record": 420,
     "share": 1.0
    },
    "API": {
-    "alarms": 292,
-    "without_record": 292,
+    "alarms": 296,
+    "without_record": 296,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 392,
-    "without_record": 392,
+    "alarms": 411,
+    "without_record": 411,
     "share": 1.0
    },
    "API": {
-    "alarms": 309,
-    "without_record": 309,
+    "alarms": 313,
+    "without_record": 313,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 829,
-    "without_record": 827,
-    "share": 0.9975874547647768
+    "alarms": 848,
+    "without_record": 846,
+    "share": 0.9976415094339622
    },
    "API": {
-    "alarms": 668,
-    "without_record": 667,
-    "share": 0.9985029940119761
+    "alarms": 673,
+    "without_record": 672,
+    "share": 0.9985141158989599
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 394,
-    "without_record": 394,
+    "alarms": 413,
+    "without_record": 413,
     "share": 1.0
    },
    "API": {
-    "alarms": 310,
-    "without_record": 310,
+    "alarms": 314,
+    "without_record": 314,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-12",
-  "2026-12-11"
+  "2026-10-13",
+  "2026-12-12"
  ],
- "downloaded_utc": "2026-12-11T12:30:01.192502+00:00"
+ "downloaded_utc": "2026-12-12T12:20:50.018917+00:00"
 }
