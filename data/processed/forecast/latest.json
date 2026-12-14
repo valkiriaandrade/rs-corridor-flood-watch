@@ -1,25 +1,27 @@
 {
- "run": "data/processed/forecast/runs/20261213T083059Z",
- "issue_date": "2026-12-12",
+ "run": "data/processed/forecast/runs/20261214T085915Z",
+ "issue_date": "2026-12-13",
  "mixed_init": false,
  "off_day": [],
- "off_cycle": [],
+ "off_cycle": [
+  "ECMWF ENS"
+ ],
  "inits": {
-  "ECMWF": "2026-12-12T12:00:00+00:00",
-  "GFS": "2026-12-12T12:00:00+00:00",
-  "ECMWF ENS": "2026-12-12T12:00:00+00:00",
-  "GEFS": "2026-12-12T12:00:00+00:00"
+  "ECMWF": "2026-12-13T12:00:00+00:00",
+  "GFS": "2026-12-13T12:00:00+00:00",
+  "ECMWF ENS": "2026-12-13T18:00:00+00:00",
+  "GEFS": "2026-12-13T12:00:00+00:00"
  },
  "sources": {
   "ECMWF": "open-meteo",
   "GFS": "open-meteo",
-  "ECMWF ENS": "ecmwf-opendata",
+  "ECMWF ENS": "open-meteo",
   "GEFS": "noaa-aws"
  },
  "members": {
   "ECMWF ENS": 50,
   "GEFS": 31
  },
- "run_started_utc": "2026-12-13T08:29:34Z",
+ "run_started_utc": "2026-12-14T08:57:48Z",
  "run_trigger": "schedule"
 }
