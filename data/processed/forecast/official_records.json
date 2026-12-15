@@ -1,10 +1,10 @@
 {
- "export_date": "2026-12-12",
+ "export_date": "2026-12-14",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-10",
+ "recent_from": "2026-12-12",
  "since_archive": {
-  "rs": 39,
+  "rs": 40,
   "corridor": 1
  },
  "statewide": [
@@ -306,6 +306,17 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4311304-13214-20261104",
+   "municipio": "Lagoa Vermelha",
+   "codarea": "4311304",
+   "date": "2026-11-04",
+   "registered": "2026-11-11",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 7,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4312138-13214-20261104",
    "municipio": "Mato Castelhano",
    "codarea": "4312138",
@@ -480,28 +491,6 @@
    "cobrade_label": "12200 - Enxurradas",
    "lag_days": 1,
    "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4310603-12100-20261014",
-   "municipio": "Itaqui",
-   "codarea": "4310603",
-   "date": "2026-10-14",
-   "registered": "2026-10-14",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 0,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4316402-13214-20261014",
-   "municipio": "Rosário do Sul",
-   "codarea": "4316402",
-   "date": "2026-10-14",
-   "registered": "2026-10-16",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": true
   }
  ],
  "corridor": [
@@ -574,49 +563,30 @@
    },
    "forecast": {},
    "outcome": {}
-  },
-  {
-   "protocol": "RS-F-4316402-13214-20261014",
-   "codarea": "4316402",
-   "nome": "Rosário do Sul",
-   "corridors": "290",
-   "date": "2026-10-14",
-   "registered": "2026-10-16",
-   "cobrade": "13214",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 0.2,
-    "P3": 1.3,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 3,
-   "at_watch": 3
+   "records": 2,
+   "at_watch": 2
   },
   "API": {
-   "records": 3,
-   "at_watch": 3
+   "records": 2,
+   "at_watch": 2
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-13",
-  "to": "2026-12-13",
+  "from": "2026-10-15",
+  "to": "2026-12-14",
   "EDI": {
-   "municipality_days": 5332,
-   "at_watch": 1214,
-   "share": 0.22768192048012004
+   "municipality_days": 5246,
+   "at_watch": 1166,
+   "share": 0.22226458253907738
   },
   "API": {
-   "municipality_days": 5332,
-   "at_watch": 895,
-   "share": 0.16785446361590398
+   "municipality_days": 5246,
+   "at_watch": 839,
+   "share": 0.15993137628669463
   }
  },
  "forecast_outcome": {
@@ -684,80 +654,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 804,
-    "without_record": 802,
-    "share": 0.9975124378109452
+    "alarms": 852,
+    "without_record": 850,
+    "share": 0.9976525821596244
    },
    "API": {
-    "alarms": 610,
-    "without_record": 609,
-    "share": 0.9983606557377049
+    "alarms": 628,
+    "without_record": 627,
+    "share": 0.9984076433121019
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 845,
-    "without_record": 843,
-    "share": 0.9976331360946745
+    "alarms": 893,
+    "without_record": 891,
+    "share": 0.9977603583426652
    },
    "API": {
-    "alarms": 656,
-    "without_record": 655,
-    "share": 0.9984756097560976
+    "alarms": 670,
+    "without_record": 669,
+    "share": 0.9985074626865672
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 420,
-    "without_record": 420,
+    "alarms": 471,
+    "without_record": 471,
     "share": 1.0
    },
    "API": {
-    "alarms": 296,
-    "without_record": 296,
+    "alarms": 322,
+    "without_record": 322,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 411,
-    "without_record": 411,
+    "alarms": 465,
+    "without_record": 465,
     "share": 1.0
    },
    "API": {
-    "alarms": 313,
-    "without_record": 313,
+    "alarms": 344,
+    "without_record": 344,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 848,
-    "without_record": 846,
-    "share": 0.9976415094339622
+    "alarms": 919,
+    "without_record": 917,
+    "share": 0.9978237214363439
    },
    "API": {
-    "alarms": 673,
-    "without_record": 672,
-    "share": 0.9985141158989599
+    "alarms": 729,
+    "without_record": 728,
+    "share": 0.9986282578875172
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 413,
-    "without_record": 413,
+    "alarms": 464,
+    "without_record": 464,
     "share": 1.0
    },
    "API": {
-    "alarms": 314,
-    "without_record": 314,
+    "alarms": 340,
+    "without_record": 340,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-13",
-  "2026-12-12"
+  "2026-10-15",
+  "2026-12-14"
  ],
- "downloaded_utc": "2026-12-12T12:20:50.018917+00:00"
+ "downloaded_utc": "2026-12-14T14:24:40.964606+00:00"
 }
