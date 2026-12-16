@@ -1,13 +1,68 @@
 {
- "export_date": "2026-12-14",
+ "export_date": "2026-12-15",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-12",
+ "recent_from": "2026-12-13",
  "since_archive": {
-  "rs": 40,
+  "rs": 45,
   "corridor": 1
  },
  "statewide": [
+  {
+   "protocol": "RS-F-4303400-13214-20261214",
+   "municipio": "Caiçara",
+   "codarea": "4303400",
+   "date": "2026-12-14",
+   "registered": "2026-12-14",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 0,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4306007-13214-20261214",
+   "municipio": "Crissiumal",
+   "codarea": "4306007",
+   "date": "2026-12-14",
+   "registered": "2026-12-14",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 0,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4307302-13214-20261214",
+   "municipio": "Erval Seco",
+   "codarea": "4307302",
+   "date": "2026-12-14",
+   "registered": "2026-12-15",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4315057-13214-20261214",
+   "municipio": "Porto Mauá",
+   "codarea": "4315057",
+   "date": "2026-12-14",
+   "registered": "2026-12-14",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 0,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4307401-13214-20261213",
+   "municipio": "Esmeralda",
+   "codarea": "4307401",
+   "date": "2026-12-13",
+   "registered": "2026-12-15",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
   {
    "protocol": "RS-F-4318002-12100-20261128",
    "municipio": "São Borja",
@@ -480,17 +535,6 @@
    "cobrade_label": "12100 - Inundações",
    "lag_days": 0,
    "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4309803-12200-20261015",
-   "municipio": "Ibiaçá",
-   "codarea": "4309803",
-   "date": "2026-10-15",
-   "registered": "2026-10-16",
-   "cobrade": "12200",
-   "cobrade_label": "12200 - Enxurradas",
-   "lag_days": 1,
-   "in_corridor": false
   }
  ],
  "corridor": [
@@ -576,12 +620,12 @@
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-15",
-  "to": "2026-12-14",
+  "from": "2026-10-16",
+  "to": "2026-12-15",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1166,
-   "share": 0.22226458253907738
+   "at_watch": 1174,
+   "share": 0.22378955394586353
   },
   "API": {
    "municipality_days": 5246,
@@ -654,57 +698,21 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 852,
-    "without_record": 850,
-    "share": 0.9976525821596244
+    "alarms": 907,
+    "without_record": 905,
+    "share": 0.9977949283351709
    },
    "API": {
-    "alarms": 628,
-    "without_record": 627,
-    "share": 0.9984076433121019
+    "alarms": 685,
+    "without_record": 684,
+    "share": 0.9985401459854014
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 893,
-    "without_record": 891,
-    "share": 0.9977603583426652
-   },
-   "API": {
-    "alarms": 670,
-    "without_record": 669,
-    "share": 0.9985074626865672
-   }
-  },
-  "ECMWF ENS": {
-   "EDI": {
-    "alarms": 471,
-    "without_record": 471,
-    "share": 1.0
-   },
-   "API": {
-    "alarms": 322,
-    "without_record": 322,
-    "share": 1.0
-   }
-  },
-  "GEFS": {
-   "EDI": {
-    "alarms": 465,
-    "without_record": 465,
-    "share": 1.0
-   },
-   "API": {
-    "alarms": 344,
-    "without_record": 344,
-    "share": 1.0
-   }
-  },
-  "GFS": {
-   "EDI": {
-    "alarms": 919,
-    "without_record": 917,
-    "share": 0.9978237214363439
+    "alarms": 948,
+    "without_record": 946,
+    "share": 0.9978902953586498
    },
    "API": {
     "alarms": 729,
@@ -712,22 +720,58 @@
     "share": 0.9986282578875172
    }
   },
-  "Multi-model": {
+  "ECMWF ENS": {
    "EDI": {
-    "alarms": 464,
-    "without_record": 464,
+    "alarms": 528,
+    "without_record": 528,
     "share": 1.0
    },
    "API": {
-    "alarms": 340,
-    "without_record": 340,
+    "alarms": 382,
+    "without_record": 382,
+    "share": 1.0
+   }
+  },
+  "GEFS": {
+   "EDI": {
+    "alarms": 515,
+    "without_record": 515,
+    "share": 1.0
+   },
+   "API": {
+    "alarms": 398,
+    "without_record": 398,
+    "share": 1.0
+   }
+  },
+  "GFS": {
+   "EDI": {
+    "alarms": 974,
+    "without_record": 972,
+    "share": 0.997946611909651
+   },
+   "API": {
+    "alarms": 786,
+    "without_record": 785,
+    "share": 0.9987277353689568
+   }
+  },
+  "Multi-model": {
+   "EDI": {
+    "alarms": 519,
+    "without_record": 519,
+    "share": 1.0
+   },
+   "API": {
+    "alarms": 399,
+    "without_record": 399,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-15",
-  "2026-12-14"
+  "2026-10-16",
+  "2026-12-15"
  ],
- "downloaded_utc": "2026-12-14T14:24:40.964606+00:00"
+ "downloaded_utc": "2026-12-15T15:00:27.162887+00:00"
 }

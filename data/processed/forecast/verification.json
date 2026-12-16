@@ -40,71 +40,72 @@
   "2026-12-11",
   "2026-12-12",
   "2026-12-13",
-  "2026-12-14"
+  "2026-12-14",
+  "2026-12-15"
  ],
- "issuances": 44,
+ "issuances": 45,
  "by_lead": {
   "Consensus": {
    "1": {
-    "days": 36,
+    "days": 37,
     "rain": {
-     "n": 2924,
-     "fc_mean": 7.349733877183626,
-     "obs_mean": 5.672233663338896,
-     "bias_ratio": 1.2957389122889709,
-     "mae": 4.170246483892709,
-     "heavy_observed": 267,
-     "heavy_hits": 164,
-     "heavy_forecast": 388
+     "n": 3010,
+     "fc_mean": 7.765271713051757,
+     "obs_mean": 5.762789143117138,
+     "bias_ratio": 1.3474849626116046,
+     "mae": 4.4272563666150555,
+     "heavy_observed": 280,
+     "heavy_hits": 177,
+     "heavy_forecast": 424
     },
     "EDI": {
-     "n": 3010,
-     "hits": 736,
-     "false_alarms": 30,
+     "n": 3096,
+     "hits": 773,
+     "false_alarms": 48,
      "misses": 49,
-     "correct_negatives": 2195,
-     "POD": 0.9375796178343949,
-     "FAR": 0.0391644908616188
+     "correct_negatives": 2226,
+     "POD": 0.940389294403893,
+     "FAR": 0.058465286236297195
     },
     "API": {
-     "n": 2924,
-     "hits": 561,
-     "false_alarms": 23,
+     "n": 3010,
+     "hits": 611,
+     "false_alarms": 30,
      "misses": 78,
-     "correct_negatives": 2262,
-     "POD": 0.8779342723004695,
-     "FAR": 0.039383561643835614
+     "correct_negatives": 2291,
+     "POD": 0.8867924528301887,
+     "FAR": 0.046801872074883
     }
    },
    "2": {
-    "days": 35,
+    "days": 36,
     "rain": {
-     "n": 2838,
-     "fc_mean": 5.481748682149469,
-     "obs_mean": 3.5651442217395215,
-     "bias_ratio": 1.5375952110781057,
-     "mae": 3.8345544602151604,
-     "heavy_observed": 152,
-     "heavy_hits": 71,
-     "heavy_forecast": 195
+     "n": 2924,
+     "fc_mean": 6.648282754380921,
+     "obs_mean": 3.7203363168524004,
+     "bias_ratio": 1.787011223761006,
+     "mae": 4.789486143221817,
+     "heavy_observed": 165,
+     "heavy_hits": 84,
+     "heavy_forecast": 266
     },
     "EDI": {
-     "n": 2924,
-     "hits": 686,
-     "false_alarms": 67,
+     "n": 3010,
+     "hits": 723,
+     "false_alarms": 89,
      "misses": 58,
-     "correct_negatives": 2113,
-     "POD": 0.9220430107526881,
-     "FAR": 0.08897742363877822
+     "correct_negatives": 2140,
+     "POD": 0.9257362355953905,
+     "FAR": 0.10960591133004927
     },
     "API": {
-     "n": 2838,
-     "hits": 500,
-     "false_alarms": 62,
+     "n": 2924,
+     "hits": 550,
+     "false_alarms": 72,
      "misses": 54,
-     "correct_negatives": 2222,
-     "POD": 0.9025270758122743,
-     "FAR": 0.1103202846975089
+     "correct_negatives": 2248,
+     "POD": 0.9105960264900662,
+     "FAR": 0.1157556270096463
     }
    },
    "3": {
@@ -139,572 +140,572 @@
     }
    },
    "4": {
-    "days": 38,
+    "days": 39,
     "rain": {
-     "n": 3182,
-     "fc_mean": 6.60324188525844,
-     "obs_mean": 4.6992075685565275,
-     "bias_ratio": 1.4051819990762362,
-     "mae": 4.928016250969457,
-     "heavy_observed": 217,
-     "heavy_hits": 89,
-     "heavy_forecast": 340
+     "n": 3268,
+     "fc_mean": 7.181614084565084,
+     "obs_mean": 4.8082198813728665,
+     "bias_ratio": 1.4936118276093802,
+     "mae": 5.319696206659988,
+     "heavy_observed": 230,
+     "heavy_hits": 102,
+     "heavy_forecast": 390
     },
     "EDI": {
-     "n": 3096,
-     "hits": 706,
-     "false_alarms": 152,
+     "n": 3182,
+     "hits": 743,
+     "false_alarms": 164,
      "misses": 54,
-     "correct_negatives": 2184,
-     "POD": 0.9289473684210526,
-     "FAR": 0.17715617715617715
+     "correct_negatives": 2221,
+     "POD": 0.9322459222082811,
+     "FAR": 0.18081587651598677
     },
     "API": {
-     "n": 3010,
-     "hits": 441,
-     "false_alarms": 199,
-     "misses": 117,
-     "correct_negatives": 2253,
-     "POD": 0.7903225806451613,
-     "FAR": 0.3109375
+     "n": 3096,
+     "hits": 487,
+     "false_alarms": 201,
+     "misses": 121,
+     "correct_negatives": 2287,
+     "POD": 0.8009868421052632,
+     "FAR": 0.2921511627906977
     }
    }
   },
   "ECMWF": {
    "1": {
-    "days": 40,
+    "days": 41,
     "rain": {
-     "n": 3268,
-     "fc_mean": 6.864874049633137,
-     "obs_mean": 5.282373036404324,
-     "bias_ratio": 1.2995814574856326,
-     "mae": 3.9108431577730287,
-     "heavy_observed": 267,
-     "heavy_hits": 176,
-     "heavy_forecast": 399
+     "n": 3354,
+     "fc_mean": 7.203853922947279,
+     "obs_mean": 5.373637200998505,
+     "bias_ratio": 1.3405917916469485,
+     "mae": 4.104241840126894,
+     "heavy_observed": 280,
+     "heavy_hits": 189,
+     "heavy_forecast": 430
     },
     "EDI": {
-     "n": 3354,
-     "hits": 821,
-     "false_alarms": 72,
+     "n": 3440,
+     "hits": 858,
+     "false_alarms": 90,
      "misses": 47,
-     "correct_negatives": 2414,
-     "POD": 0.945852534562212,
-     "FAR": 0.08062709966405375
+     "correct_negatives": 2445,
+     "POD": 0.9480662983425414,
+     "FAR": 0.0949367088607595
     },
     "API": {
-     "n": 3268,
-     "hits": 618,
-     "false_alarms": 52,
+     "n": 3354,
+     "hits": 668,
+     "false_alarms": 61,
      "misses": 56,
-     "correct_negatives": 2542,
-     "POD": 0.9169139465875371,
-     "FAR": 0.07761194029850746
+     "correct_negatives": 2569,
+     "POD": 0.9226519337016574,
+     "FAR": 0.08367626886145405
     }
    },
    "2": {
-    "days": 39,
+    "days": 40,
     "rain": {
-     "n": 3182,
-     "fc_mean": 7.391383556920376,
-     "obs_mean": 4.8244630130271435,
-     "bias_ratio": 1.5320634725485436,
-     "mae": 5.533753589209926,
-     "heavy_observed": 231,
-     "heavy_hits": 87,
-     "heavy_forecast": 388
+     "n": 3268,
+     "fc_mean": 8.319293102758879,
+     "obs_mean": 4.930179129936362,
+     "bias_ratio": 1.687422076054722,
+     "mae": 6.277872464315089,
+     "heavy_observed": 244,
+     "heavy_hits": 100,
+     "heavy_forecast": 468
     },
     "EDI": {
-     "n": 3268,
-     "hits": 795,
-     "false_alarms": 143,
+     "n": 3354,
+     "hits": 832,
+     "false_alarms": 165,
      "misses": 45,
-     "correct_negatives": 2285,
-     "POD": 0.9464285714285714,
-     "FAR": 0.15245202558635396
+     "correct_negatives": 2312,
+     "POD": 0.9486887115165337,
+     "FAR": 0.16549648946840523
     },
     "API": {
-     "n": 3182,
-     "hits": 560,
-     "false_alarms": 158,
+     "n": 3268,
+     "hits": 610,
+     "false_alarms": 168,
      "misses": 75,
-     "correct_negatives": 2389,
-     "POD": 0.8818897637795275,
-     "FAR": 0.2200557103064067
+     "correct_negatives": 2415,
+     "POD": 0.8905109489051095,
+     "FAR": 0.2159383033419023
     }
    },
    "3": {
-    "days": 38,
+    "days": 39,
     "rain": {
-     "n": 3182,
-     "fc_mean": 8.095516044629147,
-     "obs_mean": 4.991069955794547,
-     "bias_ratio": 1.6220001154723127,
-     "mae": 5.765906518067773,
-     "heavy_observed": 232,
-     "heavy_hits": 113,
-     "heavy_forecast": 434
+     "n": 3268,
+     "fc_mean": 8.604903751639203,
+     "obs_mean": 5.092401679473045,
+     "bias_ratio": 1.6897535373779915,
+     "mae": 6.109626611283874,
+     "heavy_observed": 245,
+     "heavy_hits": 126,
+     "heavy_forecast": 499
     },
     "EDI": {
-     "n": 3182,
-     "hits": 775,
-     "false_alarms": 256,
-     "misses": 27,
-     "correct_negatives": 2124,
-     "POD": 0.9663341645885287,
-     "FAR": 0.24830261881668284
+     "n": 3268,
+     "hits": 804,
+     "false_alarms": 273,
+     "misses": 35,
+     "correct_negatives": 2156,
+     "POD": 0.9582836710369488,
+     "FAR": 0.25348189415041783
     },
     "API": {
-     "n": 3096,
-     "hits": 555,
-     "false_alarms": 315,
-     "misses": 41,
-     "correct_negatives": 2185,
-     "POD": 0.9312080536912751,
-     "FAR": 0.3620689655172414
+     "n": 3182,
+     "hits": 599,
+     "false_alarms": 330,
+     "misses": 47,
+     "correct_negatives": 2206,
+     "POD": 0.9272445820433437,
+     "FAR": 0.35522066738428415
     }
    },
    "4": {
-    "days": 38,
+    "days": 39,
     "rain": {
-     "n": 3182,
-     "fc_mean": 7.457065469046674,
-     "obs_mean": 4.6992075685565275,
-     "bias_ratio": 1.58687722562919,
-     "mae": 6.19492709768719,
-     "heavy_observed": 217,
-     "heavy_hits": 72,
-     "heavy_forecast": 437
+     "n": 3268,
+     "fc_mean": 7.914423511402642,
+     "obs_mean": 4.8082198813728665,
+     "bias_ratio": 1.6460194638900076,
+     "mae": 6.458738352496843,
+     "heavy_observed": 230,
+     "heavy_hits": 85,
+     "heavy_forecast": 503
     },
     "EDI": {
-     "n": 3096,
-     "hits": 729,
-     "false_alarms": 287,
+     "n": 3182,
+     "hits": 766,
+     "false_alarms": 322,
      "misses": 31,
-     "correct_negatives": 2049,
-     "POD": 0.9592105263157895,
-     "FAR": 0.2824803149606299
+     "correct_negatives": 2063,
+     "POD": 0.9611041405269761,
+     "FAR": 0.2959558823529412
     },
     "API": {
-     "n": 3010,
-     "hits": 522,
-     "false_alarms": 358,
+     "n": 3096,
+     "hits": 572,
+     "false_alarms": 378,
      "misses": 36,
-     "correct_negatives": 2094,
-     "POD": 0.9354838709677419,
-     "FAR": 0.4068181818181818
+     "correct_negatives": 2110,
+     "POD": 0.9407894736842105,
+     "FAR": 0.39789473684210525
     }
    }
   },
   "ECMWF ENS": {
    "1": {
-    "days": 19,
+    "days": 20,
     "rain": {
-     "n": 1634,
-     "fc_mean": 7.909317512423232,
-     "obs_mean": 5.7364389438308425,
-     "bias_ratio": 1.3787852690263835,
-     "mae": 3.772104369644843,
-     "heavy_observed": 136,
-     "heavy_hits": 99,
-     "heavy_forecast": 198
+     "n": 1720,
+     "fc_mean": 8.713387661953123,
+     "obs_mean": 5.891700769418172,
+     "bias_ratio": 1.4789256961557473,
+     "mae": 4.348285846819742,
+     "heavy_observed": 149,
+     "heavy_hits": 112,
+     "heavy_forecast": 251
     },
     "EDI": {
-     "n": 1634,
-     "hits": 410,
-     "false_alarms": 39,
+     "n": 1720,
+     "hits": 447,
+     "false_alarms": 59,
      "misses": 8,
-     "correct_negatives": 1177,
-     "POD": 0.9808612440191388,
-     "FAR": 0.08685968819599109
+     "correct_negatives": 1206,
+     "POD": 0.9824175824175824,
+     "FAR": 0.116600790513834
     },
     "API": {
-     "n": 1634,
-     "hits": 286,
-     "false_alarms": 18,
+     "n": 1720,
+     "hits": 336,
+     "false_alarms": 28,
      "misses": 33,
-     "correct_negatives": 1297,
-     "POD": 0.896551724137931,
-     "FAR": 0.05921052631578947
+     "correct_negatives": 1323,
+     "POD": 0.9105691056910569,
+     "FAR": 0.07692307692307693
     },
     "brier": {
      "EDI": {
-      "n": 1634,
-      "watch": 0.02169360470998585,
-      "warning": 0.0005684490053491336
+      "n": 1720,
+      "watch": 0.03089659889309121,
+      "warning": 0.0021774684155467933
      },
      "API": {
-      "n": 1634,
-      "watch": 0.024244734324478344,
-      "warning": 0.005964868704579775
+      "n": 1720,
+      "watch": 0.02797086970127768,
+      "warning": 0.010533602013536831
      }
     }
    },
    "2": {
-    "days": 18,
+    "days": 19,
     "rain": {
-     "n": 1548,
-     "fc_mean": 8.85996763624102,
-     "obs_mean": 4.904966344221176,
-     "bias_ratio": 1.8063258775831275,
-     "mae": 5.981782531317685,
-     "heavy_observed": 89,
-     "heavy_hits": 42,
-     "heavy_forecast": 279
+     "n": 1634,
+     "fc_mean": 10.10150142505631,
+     "obs_mean": 5.112161560608349,
+     "bias_ratio": 1.9759746059070618,
+     "mae": 6.909448406940658,
+     "heavy_observed": 102,
+     "heavy_hits": 55,
+     "heavy_forecast": 354
     },
     "EDI": {
-     "n": 1548,
-     "hits": 388,
-     "false_alarms": 66,
+     "n": 1634,
+     "hits": 425,
+     "false_alarms": 97,
      "misses": 9,
-     "correct_negatives": 1085,
-     "POD": 0.9773299748110831,
-     "FAR": 0.14537444933920704
+     "correct_negatives": 1103,
+     "POD": 0.9792626728110599,
+     "FAR": 0.18582375478927204
     },
     "API": {
-     "n": 1548,
-     "hits": 250,
-     "false_alarms": 82,
+     "n": 1634,
+     "hits": 300,
+     "false_alarms": 98,
      "misses": 38,
-     "correct_negatives": 1178,
-     "POD": 0.8680555555555556,
-     "FAR": 0.2469879518072289
+     "correct_negatives": 1198,
+     "POD": 0.8875739644970414,
+     "FAR": 0.24623115577889448
     },
     "brier": {
      "EDI": {
-      "n": 1548,
-      "watch": 0.031682685252243464,
-      "warning": 0.002445306267615218
+      "n": 1634,
+      "watch": 0.044189226909714135,
+      "warning": 0.003214769952428616
      },
      "API": {
-      "n": 1548,
-      "watch": 0.057498735032341965,
-      "warning": 0.0073149664162163825
+      "n": 1634,
+      "watch": 0.06109182486540108,
+      "warning": 0.010560078342902669
      }
     }
    },
    "3": {
-    "days": 17,
+    "days": 18,
     "rain": {
-     "n": 1462,
-     "fc_mean": 10.003227410430457,
-     "obs_mean": 5.188102060715413,
-     "bias_ratio": 1.9281092186245585,
-     "mae": 6.640259053160665,
-     "heavy_observed": 89,
-     "heavy_hits": 52,
-     "heavy_forecast": 298
+     "n": 1548,
+     "fc_mean": 11.358920390245325,
+     "obs_mean": 5.391078360429969,
+     "bias_ratio": 2.1069848425166255,
+     "mae": 7.691579416402885,
+     "heavy_observed": 102,
+     "heavy_hits": 65,
+     "heavy_forecast": 376
     },
     "EDI": {
-     "n": 1462,
-     "hits": 371,
-     "false_alarms": 115,
+     "n": 1548,
+     "hits": 408,
+     "false_alarms": 147,
      "misses": 1,
-     "correct_negatives": 975,
-     "POD": 0.9973118279569892,
-     "FAR": 0.2366255144032922
+     "correct_negatives": 992,
+     "POD": 0.9975550122249389,
+     "FAR": 0.2648648648648649
     },
     "API": {
-     "n": 1462,
-     "hits": 242,
-     "false_alarms": 199,
+     "n": 1548,
+     "hits": 292,
+     "false_alarms": 218,
      "misses": 10,
-     "correct_negatives": 1011,
-     "POD": 0.9603174603174603,
-     "FAR": 0.4512471655328798
+     "correct_negatives": 1028,
+     "POD": 0.9668874172185431,
+     "FAR": 0.42745098039215684
     },
     "brier": {
      "EDI": {
-      "n": 1462,
-      "watch": 0.0590681498381923,
-      "warning": 0.0045428090111611285
+      "n": 1548,
+      "watch": 0.0705111337619103,
+      "warning": 0.005105417812866647
      },
      "API": {
-      "n": 1462,
-      "watch": 0.09870549830618656,
-      "warning": 0.01115422838001379
+      "n": 1548,
+      "watch": 0.1015358129997705,
+      "warning": 0.013570724736162896
      }
     }
    },
    "4": {
-    "days": 17,
+    "days": 18,
     "rain": {
-     "n": 1462,
-     "fc_mean": 9.119431861500674,
-     "obs_mean": 5.181048375767084,
-     "bias_ratio": 1.7601518457450205,
-     "mae": 6.11051375224164,
-     "heavy_observed": 89,
-     "heavy_hits": 52,
-     "heavy_forecast": 261
+     "n": 1548,
+     "fc_mean": 10.43741177501403,
+     "obs_mean": 5.384416546867659,
+     "bias_ratio": 1.9384480535938313,
+     "mae": 7.104451590959531,
+     "heavy_observed": 102,
+     "heavy_hits": 65,
+     "heavy_forecast": 326
     },
     "EDI": {
-     "n": 1462,
-     "hits": 367,
-     "false_alarms": 148,
+     "n": 1548,
+     "hits": 404,
+     "false_alarms": 178,
      "misses": 0,
-     "correct_negatives": 947,
+     "correct_negatives": 966,
      "POD": 1.0,
-     "FAR": 0.287378640776699
+     "FAR": 0.30584192439862545
     },
     "API": {
-     "n": 1462,
-     "hits": 213,
-     "false_alarms": 260,
+     "n": 1548,
+     "hits": 263,
+     "false_alarms": 282,
      "misses": 14,
-     "correct_negatives": 975,
-     "POD": 0.9383259911894273,
-     "FAR": 0.5496828752642706
+     "correct_negatives": 989,
+     "POD": 0.9494584837545126,
+     "FAR": 0.5174311926605505
     },
     "brier": {
      "EDI": {
-      "n": 1462,
-      "watch": 0.07603138359391394,
-      "warning": 0.007589316747057718
+      "n": 1548,
+      "watch": 0.08499553153378696,
+      "warning": 0.010336938684882677
      },
      "API": {
-      "n": 1462,
-      "watch": 0.1305647500619303,
-      "warning": 0.014562138838529429
+      "n": 1548,
+      "watch": 0.131937251027482,
+      "warning": 0.020449513554218368
      }
     }
    }
   },
   "GEFS": {
    "1": {
-    "days": 19,
+    "days": 20,
     "rain": {
-     "n": 1634,
-     "fc_mean": 7.6076978082558995,
-     "obs_mean": 5.7364389438308425,
-     "bias_ratio": 1.3262056622144425,
-     "mae": 4.463478328726891,
-     "heavy_observed": 136,
-     "heavy_hits": 82,
-     "heavy_forecast": 207
+     "n": 1720,
+     "fc_mean": 8.209767591056353,
+     "obs_mean": 5.891700769418172,
+     "bias_ratio": 1.393446122326932,
+     "mae": 4.7806753127249255,
+     "heavy_observed": 149,
+     "heavy_hits": 95,
+     "heavy_forecast": 242
     },
     "EDI": {
-     "n": 1634,
-     "hits": 412,
-     "false_alarms": 28,
+     "n": 1720,
+     "hits": 449,
+     "false_alarms": 41,
      "misses": 6,
-     "correct_negatives": 1188,
-     "POD": 0.9856459330143541,
-     "FAR": 0.06363636363636363
+     "correct_negatives": 1224,
+     "POD": 0.9868131868131869,
+     "FAR": 0.0836734693877551
     },
     "API": {
-     "n": 1634,
-     "hits": 282,
-     "false_alarms": 31,
+     "n": 1720,
+     "hits": 332,
+     "false_alarms": 35,
      "misses": 37,
-     "correct_negatives": 1284,
-     "POD": 0.8840125391849529,
-     "FAR": 0.09904153354632587
+     "correct_negatives": 1316,
+     "POD": 0.8997289972899729,
+     "FAR": 0.09536784741144415
     },
     "brier": {
      "EDI": {
-      "n": 1634,
-      "watch": 0.01781854631739429,
-      "warning": 0.0014163133313039634
+      "n": 1720,
+      "watch": 0.022538295864288654,
+      "warning": 0.0028380078890690415
      },
      "API": {
-      "n": 1634,
-      "watch": 0.028637040414602796,
-      "warning": 0.004197356639669254
+      "n": 1720,
+      "watch": 0.028791472061563784,
+      "warning": 0.007022118432834013
      }
     }
    },
    "2": {
-    "days": 18,
+    "days": 19,
     "rain": {
-     "n": 1548,
-     "fc_mean": 11.010060173348057,
-     "obs_mean": 4.904966344221176,
-     "bias_ratio": 2.2446759876996185,
-     "mae": 7.688191029122528,
-     "heavy_observed": 89,
-     "heavy_hits": 69,
-     "heavy_forecast": 337
+     "n": 1634,
+     "fc_mean": 12.465227022038723,
+     "obs_mean": 5.112161560608349,
+     "bias_ratio": 2.43834762932558,
+     "mae": 8.852841756163095,
+     "heavy_observed": 102,
+     "heavy_hits": 82,
+     "heavy_forecast": 418
     },
     "EDI": {
-     "n": 1548,
-     "hits": 392,
-     "false_alarms": 95,
+     "n": 1634,
+     "hits": 429,
+     "false_alarms": 126,
      "misses": 5,
-     "correct_negatives": 1056,
-     "POD": 0.9874055415617129,
-     "FAR": 0.19507186858316222
+     "correct_negatives": 1074,
+     "POD": 0.988479262672811,
+     "FAR": 0.22702702702702704
     },
     "API": {
-     "n": 1548,
-     "hits": 276,
-     "false_alarms": 160,
+     "n": 1634,
+     "hits": 326,
+     "false_alarms": 179,
      "misses": 12,
-     "correct_negatives": 1100,
-     "POD": 0.9583333333333334,
-     "FAR": 0.3669724770642202
+     "correct_negatives": 1117,
+     "POD": 0.9644970414201184,
+     "FAR": 0.35445544554455444
     },
     "brier": {
      "EDI": {
-      "n": 1548,
-      "watch": 0.04324064887189539,
-      "warning": 0.005459698257897808
+      "n": 1634,
+      "watch": 0.055007597400198935,
+      "warning": 0.005919985938759732
      },
      "API": {
-      "n": 1548,
-      "watch": 0.0799077457536427,
-      "warning": 0.00870110000618434
+      "n": 1634,
+      "watch": 0.08318166128968577,
+      "warning": 0.01344032952210888
      }
     }
    },
    "3": {
-    "days": 17,
+    "days": 18,
     "rain": {
-     "n": 1462,
-     "fc_mean": 12.520630642578075,
-     "obs_mean": 5.188102060715413,
-     "bias_ratio": 2.4133354540931182,
-     "mae": 8.286658230463244,
-     "heavy_observed": 89,
-     "heavy_hits": 80,
-     "heavy_forecast": 346
+     "n": 1548,
+     "fc_mean": 14.077056750286705,
+     "obs_mean": 5.391078360429969,
+     "bias_ratio": 2.6111764306026486,
+     "mae": 9.587100835757285,
+     "heavy_observed": 102,
+     "heavy_hits": 93,
+     "heavy_forecast": 423
     },
     "EDI": {
-     "n": 1462,
-     "hits": 372,
-     "false_alarms": 162,
+     "n": 1548,
+     "hits": 409,
+     "false_alarms": 199,
      "misses": 0,
-     "correct_negatives": 928,
+     "correct_negatives": 940,
      "POD": 1.0,
-     "FAR": 0.30337078651685395
+     "FAR": 0.32730263157894735
     },
     "API": {
-     "n": 1462,
-     "hits": 250,
-     "false_alarms": 242,
+     "n": 1548,
+     "hits": 300,
+     "false_alarms": 268,
      "misses": 2,
-     "correct_negatives": 968,
-     "POD": 0.9920634920634921,
-     "FAR": 0.491869918699187
+     "correct_negatives": 978,
+     "POD": 0.9933774834437086,
+     "FAR": 0.47183098591549294
     },
     "brier": {
      "EDI": {
-      "n": 1462,
-      "watch": 0.07947076902052837,
-      "warning": 0.012877745052961532
+      "n": 1548,
+      "watch": 0.09324642988704164,
+      "warning": 0.01596366833643895
      },
      "API": {
-      "n": 1462,
-      "watch": 0.13044366404694152,
-      "warning": 0.023892121037849597
+      "n": 1548,
+      "watch": 0.13499880346430693,
+      "warning": 0.03383036619369896
      }
     }
    },
    "4": {
-    "days": 17,
+    "days": 18,
     "rain": {
-     "n": 1462,
-     "fc_mean": 10.73144074713866,
-     "obs_mean": 5.181048375767084,
-     "bias_ratio": 2.071287501836886,
-     "mae": 6.757970409123801,
-     "heavy_observed": 89,
-     "heavy_hits": 78,
-     "heavy_forecast": 274
+     "n": 1548,
+     "fc_mean": 12.215548555348223,
+     "obs_mean": 5.384416546867659,
+     "bias_ratio": 2.2686856503430293,
+     "mae": 7.971622377468779,
+     "heavy_observed": 102,
+     "heavy_hits": 91,
+     "heavy_forecast": 347
     },
     "EDI": {
-     "n": 1462,
-     "hits": 367,
-     "false_alarms": 178,
+     "n": 1548,
+     "hits": 404,
+     "false_alarms": 211,
      "misses": 0,
-     "correct_negatives": 917,
+     "correct_negatives": 933,
      "POD": 1.0,
-     "FAR": 0.326605504587156
+     "FAR": 0.34308943089430893
     },
     "API": {
-     "n": 1462,
-     "hits": 226,
-     "false_alarms": 299,
+     "n": 1548,
+     "hits": 276,
+     "false_alarms": 321,
      "misses": 1,
-     "correct_negatives": 936,
-     "POD": 0.9955947136563876,
-     "FAR": 0.5695238095238095
+     "correct_negatives": 950,
+     "POD": 0.9963898916967509,
+     "FAR": 0.5376884422110553
     },
     "brier": {
      "EDI": {
-      "n": 1462,
-      "watch": 0.09059902546794195,
-      "warning": 0.01787709735783092
+      "n": 1548,
+      "watch": 0.10159999677338688,
+      "warning": 0.022923069477046677
      },
      "API": {
-      "n": 1462,
-      "watch": 0.1546831204954939,
-      "warning": 0.03728446343084822
+      "n": 1548,
+      "watch": 0.1568537295614226,
+      "warning": 0.049599765532781045
      }
     }
    }
   },
   "GFS": {
    "1": {
-    "days": 36,
+    "days": 37,
     "rain": {
-     "n": 2924,
-     "fc_mean": 7.551390772118703,
-     "obs_mean": 5.672233663338896,
-     "bias_ratio": 1.3312904968857828,
-     "mae": 5.00632420358354,
-     "heavy_observed": 267,
-     "heavy_hits": 144,
-     "heavy_forecast": 344
+     "n": 3010,
+     "fc_mean": 8.012837525951076,
+     "obs_mean": 5.762789143117138,
+     "bias_ratio": 1.3904443364063235,
+     "mae": 5.289021944308943,
+     "heavy_observed": 280,
+     "heavy_hits": 157,
+     "heavy_forecast": 388
     },
     "EDI": {
-     "n": 3010,
-     "hits": 738,
-     "false_alarms": 89,
+     "n": 3096,
+     "hits": 775,
+     "false_alarms": 107,
      "misses": 47,
-     "correct_negatives": 2136,
-     "POD": 0.9401273885350319,
-     "FAR": 0.10761789600967352
+     "correct_negatives": 2167,
+     "POD": 0.9428223844282239,
+     "FAR": 0.12131519274376418
     },
     "API": {
-     "n": 2924,
-     "hits": 580,
-     "false_alarms": 90,
+     "n": 3010,
+     "hits": 630,
+     "false_alarms": 97,
      "misses": 59,
-     "correct_negatives": 2195,
-     "POD": 0.9076682316118936,
-     "FAR": 0.13432835820895522
+     "correct_negatives": 2224,
+     "POD": 0.9143686502177069,
+     "FAR": 0.13342503438789546
     }
    },
    "2": {
-    "days": 35,
+    "days": 36,
     "rain": {
-     "n": 2838,
-     "fc_mean": 4.66047090548568,
-     "obs_mean": 3.5651442217395215,
-     "bias_ratio": 1.307232082524763,
-     "mae": 3.6671733887667957,
-     "heavy_observed": 152,
-     "heavy_hits": 51,
-     "heavy_forecast": 138
+     "n": 2924,
+     "fc_mean": 5.924453172302402,
+     "obs_mean": 3.7203363168524004,
+     "bias_ratio": 1.592450968872298,
+     "mae": 4.701964868718225,
+     "heavy_observed": 165,
+     "heavy_hits": 64,
+     "heavy_forecast": 204
     },
     "EDI": {
-     "n": 2924,
-     "hits": 688,
-     "false_alarms": 113,
+     "n": 3010,
+     "hits": 725,
+     "false_alarms": 149,
      "misses": 56,
-     "correct_negatives": 2067,
-     "POD": 0.9247311827956989,
-     "FAR": 0.14107365792759052
+     "correct_negatives": 2080,
+     "POD": 0.9282970550576184,
+     "FAR": 0.17048054919908467
     },
     "API": {
-     "n": 2838,
-     "hits": 503,
-     "false_alarms": 136,
+     "n": 2924,
+     "hits": 553,
+     "false_alarms": 163,
      "misses": 51,
-     "correct_negatives": 2148,
-     "POD": 0.907942238267148,
-     "FAR": 0.21283255086071987
+     "correct_negatives": 2157,
+     "POD": 0.9155629139072847,
+     "FAR": 0.2276536312849162
     }
    },
    "3": {
@@ -739,776 +740,647 @@
     }
    },
    "4": {
-    "days": 38,
+    "days": 39,
     "rain": {
-     "n": 3182,
-     "fc_mean": 5.846333267088323,
-     "obs_mean": 4.6992075685565275,
-     "bias_ratio": 1.244110455177055,
-     "mae": 4.778371005267264,
-     "heavy_observed": 217,
-     "heavy_hits": 76,
-     "heavy_forecast": 261
+     "n": 3268,
+     "fc_mean": 6.54316922951359,
+     "obs_mean": 4.8082198813728665,
+     "bias_ratio": 1.3608298686301659,
+     "mae": 5.271329235354993,
+     "heavy_observed": 230,
+     "heavy_hits": 89,
+     "heavy_forecast": 300
     },
     "EDI": {
-     "n": 3096,
-     "hits": 710,
-     "false_alarms": 200,
+     "n": 3182,
+     "hits": 747,
+     "false_alarms": 212,
      "misses": 50,
-     "correct_negatives": 2136,
-     "POD": 0.9342105263157895,
-     "FAR": 0.21978021978021978
+     "correct_negatives": 2173,
+     "POD": 0.9372647427854455,
+     "FAR": 0.2210636079249218
     },
     "API": {
-     "n": 3010,
-     "hits": 443,
-     "false_alarms": 227,
-     "misses": 115,
-     "correct_negatives": 2225,
-     "POD": 0.7939068100358423,
-     "FAR": 0.33880597014925373
+     "n": 3096,
+     "hits": 489,
+     "false_alarms": 230,
+     "misses": 119,
+     "correct_negatives": 2258,
+     "POD": 0.8042763157894737,
+     "FAR": 0.3198887343532684
     }
    }
   },
   "Multi-model": {
    "1": {
-    "days": 19,
+    "days": 20,
     "rain": {
-     "n": 1634,
-     "fc_mean": 8.225631795423629,
-     "obs_mean": 5.7364389438308425,
-     "bias_ratio": 1.433926496205411,
-     "mae": 4.403402943135754,
-     "heavy_observed": 136,
-     "heavy_hits": 100,
-     "heavy_forecast": 261
+     "n": 1720,
+     "fc_mean": 8.907186833557729,
+     "obs_mean": 5.891700769418172,
+     "bias_ratio": 1.5118192831163328,
+     "mae": 4.837144329693839,
+     "heavy_observed": 149,
+     "heavy_hits": 113,
+     "heavy_forecast": 297
     },
     "EDI": {
-     "n": 1634,
-     "hits": 412,
-     "false_alarms": 27,
+     "n": 1720,
+     "hits": 449,
+     "false_alarms": 45,
      "misses": 6,
-     "correct_negatives": 1189,
-     "POD": 0.9856459330143541,
-     "FAR": 0.06150341685649203
+     "correct_negatives": 1220,
+     "POD": 0.9868131868131869,
+     "FAR": 0.09109311740890688
     },
     "API": {
-     "n": 1634,
-     "hits": 288,
-     "false_alarms": 23,
+     "n": 1720,
+     "hits": 338,
+     "false_alarms": 32,
      "misses": 31,
-     "correct_negatives": 1292,
-     "POD": 0.9028213166144201,
-     "FAR": 0.07395498392282958
+     "correct_negatives": 1319,
+     "POD": 0.9159891598915989,
+     "FAR": 0.08648648648648649
     },
     "brier": {
      "EDI": {
-      "n": 1634,
-      "watch": 0.02115944981001087,
-      "warning": 0.000779086537155288
+      "n": 1720,
+      "watch": 0.028918548880747418,
+      "warning": 0.002559863367885308
      },
      "API": {
-      "n": 1634,
-      "watch": 0.02827386347438775,
-      "warning": 0.005136876761789481
+      "n": 1720,
+      "watch": 0.03031391027295982,
+      "warning": 0.010040893824409054
      }
     }
    },
    "2": {
-    "days": 18,
+    "days": 19,
     "rain": {
-     "n": 1548,
-     "fc_mean": 9.027639902433707,
-     "obs_mean": 4.904966344221176,
-     "bias_ratio": 1.840510060394133,
-     "mae": 6.307290823249836,
-     "heavy_observed": 89,
-     "heavy_hits": 32,
-     "heavy_forecast": 267
+     "n": 1634,
+     "fc_mean": 10.676121410177196,
+     "obs_mean": 5.112161560608349,
+     "bias_ratio": 2.088377153891579,
+     "mae": 7.633597258551559,
+     "heavy_observed": 102,
+     "heavy_hits": 45,
+     "heavy_forecast": 346
     },
     "EDI": {
-     "n": 1548,
-     "hits": 388,
-     "false_alarms": 52,
+     "n": 1634,
+     "hits": 425,
+     "false_alarms": 83,
      "misses": 9,
-     "correct_negatives": 1099,
-     "POD": 0.9773299748110831,
-     "FAR": 0.11818181818181818
+     "correct_negatives": 1117,
+     "POD": 0.9792626728110599,
+     "FAR": 0.16338582677165353
     },
     "API": {
-     "n": 1548,
-     "hits": 237,
-     "false_alarms": 97,
+     "n": 1634,
+     "hits": 287,
+     "false_alarms": 114,
      "misses": 51,
-     "correct_negatives": 1163,
-     "POD": 0.8229166666666666,
-     "FAR": 0.2904191616766467
+     "correct_negatives": 1182,
+     "POD": 0.849112426035503,
+     "FAR": 0.28428927680798005
     },
     "brier": {
      "EDI": {
-      "n": 1548,
-      "watch": 0.03524225378606256,
-      "warning": 0.0034045752515860124
+      "n": 1634,
+      "watch": 0.047893132052274114,
+      "warning": 0.005071053967248007
      },
      "API": {
-      "n": 1548,
-      "watch": 0.06637458986969443,
-      "warning": 0.009050223017042213
+      "n": 1634,
+      "watch": 0.07035163568821351,
+      "warning": 0.016009559090576848
      }
     }
    },
    "3": {
-    "days": 17,
+    "days": 18,
     "rain": {
-     "n": 1462,
-     "fc_mean": 10.320653678283985,
-     "obs_mean": 5.188102060715413,
-     "bias_ratio": 1.9892927235245677,
-     "mae": 6.271185003435987,
-     "heavy_observed": 89,
-     "heavy_hits": 65,
-     "heavy_forecast": 285
+     "n": 1548,
+     "fc_mean": 11.643473854294927,
+     "obs_mean": 5.391078360429969,
+     "bias_ratio": 2.1597671330019943,
+     "mae": 7.327771469406403,
+     "heavy_observed": 102,
+     "heavy_hits": 78,
+     "heavy_forecast": 358
     },
     "EDI": {
-     "n": 1462,
-     "hits": 372,
-     "false_alarms": 114,
+     "n": 1548,
+     "hits": 409,
+     "false_alarms": 145,
      "misses": 0,
-     "correct_negatives": 976,
+     "correct_negatives": 994,
      "POD": 1.0,
-     "FAR": 0.2345679012345679
+     "FAR": 0.26173285198555957
     },
     "API": {
-     "n": 1462,
-     "hits": 244,
-     "false_alarms": 192,
+     "n": 1548,
+     "hits": 294,
+     "false_alarms": 213,
      "misses": 8,
-     "correct_negatives": 1018,
-     "POD": 0.9682539682539683,
-     "FAR": 0.44036697247706424
+     "correct_negatives": 1033,
+     "POD": 0.9735099337748344,
+     "FAR": 0.42011834319526625
     },
     "brier": {
      "EDI": {
-      "n": 1462,
-      "watch": 0.05927243122774637,
-      "warning": 0.007640202121460912
+      "n": 1548,
+      "watch": 0.06900837069639228,
+      "warning": 0.00808570688917223
      },
      "API": {
-      "n": 1462,
-      "watch": 0.10555355022550579,
-      "warning": 0.019234513867762402
+      "n": 1548,
+      "watch": 0.1087714680257866,
+      "warning": 0.021546388080488536
      }
     }
    },
    "4": {
-    "days": 17,
+    "days": 18,
     "rain": {
-     "n": 1462,
-     "fc_mean": 10.003185622710081,
-     "obs_mean": 5.181048375767084,
-     "bias_ratio": 1.9307261575663348,
-     "mae": 6.172933537013836,
-     "heavy_observed": 89,
-     "heavy_hits": 75,
-     "heavy_forecast": 310
+     "n": 1548,
+     "fc_mean": 11.217608956413324,
+     "obs_mean": 5.384416546867659,
+     "bias_ratio": 2.083347166544735,
+     "mae": 7.108944461279236,
+     "heavy_observed": 102,
+     "heavy_hits": 88,
+     "heavy_forecast": 373
     },
     "EDI": {
-     "n": 1462,
-     "hits": 367,
-     "false_alarms": 159,
+     "n": 1548,
+     "hits": 404,
+     "false_alarms": 188,
      "misses": 0,
-     "correct_negatives": 936,
+     "correct_negatives": 956,
      "POD": 1.0,
-     "FAR": 0.30228136882129275
+     "FAR": 0.31756756756756754
     },
     "API": {
-     "n": 1462,
-     "hits": 214,
-     "false_alarms": 267,
+     "n": 1548,
+     "hits": 264,
+     "false_alarms": 284,
      "misses": 13,
-     "correct_negatives": 968,
-     "POD": 0.9427312775330396,
-     "FAR": 0.5550935550935551
+     "correct_negatives": 987,
+     "POD": 0.9530685920577617,
+     "FAR": 0.5182481751824818
     },
     "brier": {
      "EDI": {
-      "n": 1462,
-      "watch": 0.07685121480788631,
-      "warning": 0.01325910167061162
+      "n": 1548,
+      "watch": 0.08505883623675657,
+      "warning": 0.01731067733894445
      },
      "API": {
-      "n": 1462,
-      "watch": 0.13586093089457454,
-      "warning": 0.027336296958539966
+      "n": 1548,
+      "watch": 0.13488403786774725,
+      "warning": 0.03403536236774475
      }
     }
    }
   }
  },
  "latest": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "lead_days": 1,
-  "run_id": "20261214T085915Z",
+  "run_id": "20261215T145921Z",
   "model_runs": {
-   "ECMWF": "2026-12-13T12:00:00+00:00",
-   "GFS": "2026-12-13T12:00:00+00:00"
+   "ECMWF": "2026-12-14T12:00:00+00:00",
+   "GFS": "2026-12-14T12:00:00+00:00"
   },
-  "observed_cutoff": "2026-12-13",
+  "observed_cutoff": "2026-12-14",
   "models": {
    "Consensus": {
     "rain": {
      "n": 86,
-     "fc_mean": 28.08171891460845,
-     "obs_mean": 35.25211916577873,
-     "bias_ratio": 0.7965966182784552,
-     "mae": 19.867177746702247,
-     "heavy_observed": 71,
-     "heavy_hits": 45,
-     "heavy_forecast": 50,
-     "fc_max": 86.93845586198998,
-     "fc_max_nome": "Alegrete",
-     "obs_max": 122.90538238842937,
+     "fc_mean": 21.893558132568216,
+     "obs_mean": 8.841675455577422,
+     "bias_ratio": 2.476177534740605,
+     "mae": 13.165592379174875,
+     "heavy_observed": 13,
+     "heavy_hits": 13,
+     "heavy_forecast": 36,
+     "fc_max": 69.29746756246819,
+     "fc_max_nome": "Jaboticaba",
+     "obs_max": 27.2838815429017,
      "obs_max_nome": "Seberi"
     },
     "EDI": {
      "n": 86,
-     "hits": 26,
-     "false_alarms": 3,
-     "misses": 6,
-     "correct_negatives": 51,
-     "POD": 0.8125,
-     "FAR": 0.10344827586206896,
-     "missed": [
-      "Arroio dos Ratos",
-      "Boa Vista das Missões",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Seberi",
-      "São Pedro das Missões"
-     ],
+     "hits": 37,
+     "false_alarms": 18,
+     "misses": 0,
+     "correct_negatives": 31,
+     "POD": 1.0,
+     "FAR": 0.32727272727272727,
+     "missed": [],
      "false_alarm_names": [
+      "Butiá",
       "Cacequi",
-      "Rosário do Sul",
-      "São Gabriel"
+      "Cachoeira do Sul",
+      "Canoas",
+      "Dois Irmãos",
+      "Eldorado do Sul",
+      "Ivoti",
+      "Minas do Leão",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Nova Santa Rita",
+      "Pantano Grande",
+      "Picada Café",
+      "Porto Alegre",
+      "Rio Pardo",
+      "São Jerônimo",
+      "Triunfo"
      ],
      "false_alarm_reported": [],
-     "forecast_watch": 29,
-     "observed_watch": 32
+     "forecast_watch": 55,
+     "observed_watch": 37
     },
     "API": {
      "n": 86,
-     "hits": 12,
-     "false_alarms": 2,
-     "misses": 36,
-     "correct_negatives": 36,
-     "POD": 0.25,
-     "FAR": 0.14285714285714285,
-     "missed": [
-      "Almirante Tamandaré do Sul",
-      "Arroio dos Ratos",
-      "Boa Vista das Missões",
-      "Bom Retiro do Sul",
-      "Butiá",
-      "Cachoeira do Sul",
-      "Cachoeirinha",
-      "Canoas",
-      "Coqueiros do Sul",
-      "Eldorado do Sul",
-      "Estrela",
-      "Fazenda Vilanova",
-      "Fontoura Xavier",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Lajeado",
-      "Lajeado do Bugre",
-      "Marques de Souza",
-      "Minas do Leão",
-      "Nova Santa Rita",
-      "Novo Xingu",
-      "Pantano Grande",
-      "Paverama",
-      "Porto Alegre",
-      "Pouso Novo",
-      "Rio Pardo",
-      "Sagrada Família",
-      "Sarandi",
-      "Seberi",
-      "São Jerônimo",
-      "São José das Missões",
-      "São José do Herval",
-      "São Pedro das Missões",
-      "Tabaí",
-      "Taquari",
-      "Triunfo"
-     ],
+     "hits": 50,
+     "false_alarms": 7,
+     "misses": 0,
+     "correct_negatives": 29,
+     "POD": 1.0,
+     "FAR": 0.12280701754385964,
+     "missed": [],
      "false_alarm_names": [
-      "Rosário do Sul",
-      "São Gabriel"
+      "Caxias do Sul",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Picada Café",
+      "São Marcos",
+      "Vacaria"
      ],
      "false_alarm_reported": [],
-     "forecast_watch": 14,
-     "observed_watch": 48
+     "forecast_watch": 57,
+     "observed_watch": 50
     }
    },
    "ECMWF": {
     "rain": {
      "n": 86,
-     "fc_mean": 20.745312728323565,
-     "obs_mean": 35.25211916577873,
-     "bias_ratio": 0.5884841314295295,
-     "mae": 19.694135880916164,
-     "heavy_observed": 71,
-     "heavy_hits": 36,
-     "heavy_forecast": 40,
-     "fc_max": 62.64043368971307,
-     "fc_max_nome": "Rosário do Sul",
-     "obs_max": 122.90538238842937,
+     "fc_mean": 20.0850891088847,
+     "obs_mean": 8.841675455577422,
+     "bias_ratio": 2.27163835743539,
+     "mae": 11.453391769573797,
+     "heavy_observed": 13,
+     "heavy_hits": 13,
+     "heavy_forecast": 31,
+     "fc_max": 54.29715943295493,
+     "fc_max_nome": "Novo Xingu",
+     "obs_max": 27.2838815429017,
      "obs_max_nome": "Seberi"
     },
     "EDI": {
      "n": 86,
-     "hits": 26,
-     "false_alarms": 3,
-     "misses": 6,
-     "correct_negatives": 51,
-     "POD": 0.8125,
-     "FAR": 0.10344827586206896,
-     "missed": [
-      "Arroio dos Ratos",
-      "Boa Vista das Missões",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Seberi",
-      "São Pedro das Missões"
-     ],
+     "hits": 37,
+     "false_alarms": 18,
+     "misses": 0,
+     "correct_negatives": 31,
+     "POD": 1.0,
+     "FAR": 0.32727272727272727,
+     "missed": [],
      "false_alarm_names": [
+      "Butiá",
       "Cacequi",
-      "Rosário do Sul",
-      "São Gabriel"
+      "Cachoeira do Sul",
+      "Canoas",
+      "Dois Irmãos",
+      "Eldorado do Sul",
+      "Ivoti",
+      "Minas do Leão",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Nova Santa Rita",
+      "Pantano Grande",
+      "Picada Café",
+      "Porto Alegre",
+      "Rio Pardo",
+      "São Jerônimo",
+      "Triunfo"
      ],
      "false_alarm_reported": [],
-     "forecast_watch": 29,
-     "observed_watch": 32
+     "forecast_watch": 55,
+     "observed_watch": 37
     },
     "API": {
      "n": 86,
-     "hits": 12,
-     "false_alarms": 2,
-     "misses": 36,
-     "correct_negatives": 36,
-     "POD": 0.25,
-     "FAR": 0.14285714285714285,
-     "missed": [
-      "Almirante Tamandaré do Sul",
-      "Arroio dos Ratos",
-      "Boa Vista das Missões",
-      "Bom Retiro do Sul",
-      "Butiá",
-      "Cachoeira do Sul",
-      "Cachoeirinha",
-      "Canoas",
-      "Coqueiros do Sul",
-      "Eldorado do Sul",
-      "Estrela",
-      "Fazenda Vilanova",
-      "Fontoura Xavier",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Lajeado",
-      "Lajeado do Bugre",
-      "Marques de Souza",
-      "Minas do Leão",
-      "Nova Santa Rita",
-      "Novo Xingu",
-      "Pantano Grande",
-      "Paverama",
-      "Porto Alegre",
-      "Pouso Novo",
-      "Rio Pardo",
-      "Sagrada Família",
-      "Sarandi",
-      "Seberi",
-      "São Jerônimo",
-      "São José das Missões",
-      "São José do Herval",
-      "São Pedro das Missões",
-      "Tabaí",
-      "Taquari",
-      "Triunfo"
-     ],
+     "hits": 50,
+     "false_alarms": 9,
+     "misses": 0,
+     "correct_negatives": 27,
+     "POD": 1.0,
+     "FAR": 0.15254237288135594,
+     "missed": [],
      "false_alarm_names": [
-      "Rosário do Sul",
-      "São Gabriel"
+      "Caxias do Sul",
+      "Dois Irmãos",
+      "Ivoti",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Picada Café",
+      "São Marcos",
+      "Vacaria"
      ],
      "false_alarm_reported": [],
-     "forecast_watch": 14,
-     "observed_watch": 48
+     "forecast_watch": 59,
+     "observed_watch": 50
     }
    },
    "ECMWF ENS": {
     "rain": {
      "n": 86,
-     "fc_mean": 28.84587312294749,
-     "obs_mean": 35.25211916577873,
-     "bias_ratio": 0.8182734486768061,
-     "mae": 15.803732295580234,
-     "heavy_observed": 71,
-     "heavy_hits": 47,
-     "heavy_forecast": 52,
-     "fc_max": 76.50945030981615,
-     "fc_max_nome": "Alegrete",
-     "obs_max": 122.90538238842937,
+     "fc_mean": 23.990720503021024,
+     "obs_mean": 8.841675455577422,
+     "bias_ratio": 2.7133681419947875,
+     "mae": 15.295733913142827,
+     "heavy_observed": 13,
+     "heavy_hits": 13,
+     "heavy_forecast": 53,
+     "fc_max": 57.753287575133356,
+     "fc_max_nome": "Seberi",
+     "obs_max": 27.2838815429017,
      "obs_max_nome": "Seberi"
     },
     "EDI": {
      "n": 86,
-     "hits": 26,
-     "false_alarms": 6,
-     "misses": 6,
-     "correct_negatives": 48,
-     "POD": 0.8125,
-     "FAR": 0.1875,
-     "missed": [
-      "Arroio dos Ratos",
-      "Boa Vista das Missões",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Seberi",
-      "São Pedro das Missões"
-     ],
-     "false_alarm_names": [
-      "Cacequi",
-      "Rosário do Sul",
-      "Santa Margarida do Sul",
-      "São Gabriel",
-      "São Sepé",
-      "Vila Nova do Sul"
-     ],
-     "false_alarm_reported": [],
-     "forecast_watch": 32,
-     "observed_watch": 32
-    },
-    "API": {
-     "n": 86,
-     "hits": 23,
-     "false_alarms": 3,
-     "misses": 25,
-     "correct_negatives": 35,
-     "POD": 0.4791666666666667,
-     "FAR": 0.11538461538461539,
-     "missed": [
-      "Almirante Tamandaré do Sul",
-      "Boa Vista das Missões",
-      "Bom Retiro do Sul",
-      "Cachoeirinha",
-      "Canoas",
-      "Coqueiros do Sul",
-      "Estrela",
-      "Fazenda Vilanova",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Lajeado",
-      "Lajeado do Bugre",
-      "Marques de Souza",
-      "Nova Santa Rita",
-      "Novo Xingu",
-      "Paverama",
-      "Porto Alegre",
-      "Sagrada Família",
-      "Sarandi",
-      "Seberi",
-      "São José das Missões",
-      "São José do Herval",
-      "São Pedro das Missões",
-      "Tabaí",
-      "Taquari"
-     ],
-     "false_alarm_names": [
-      "Caçapava do Sul",
-      "Rosário do Sul",
-      "São Gabriel"
-     ],
-     "false_alarm_reported": [],
-     "forecast_watch": 26,
-     "observed_watch": 48
-    }
-   },
-   "GEFS": {
-    "rain": {
-     "n": 86,
-     "fc_mean": 26.53340505495722,
-     "obs_mean": 35.25211916577873,
-     "bias_ratio": 0.7526754613014792,
-     "mae": 18.96225081138908,
-     "heavy_observed": 71,
-     "heavy_hits": 42,
-     "heavy_forecast": 47,
-     "fc_max": 83.82956761590474,
-     "fc_max_nome": "Alegrete",
-     "obs_max": 122.90538238842937,
-     "obs_max_nome": "Seberi"
-    },
-    "EDI": {
-     "n": 86,
-     "hits": 26,
-     "false_alarms": 7,
-     "misses": 6,
-     "correct_negatives": 47,
-     "POD": 0.8125,
-     "FAR": 0.21212121212121213,
-     "missed": [
-      "Arroio dos Ratos",
-      "Boa Vista das Missões",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Seberi",
-      "São Pedro das Missões"
-     ],
-     "false_alarm_names": [
-      "Cacequi",
-      "Caçapava do Sul",
-      "Rosário do Sul",
-      "Santa Margarida do Sul",
-      "São Gabriel",
-      "São Sepé",
-      "Vila Nova do Sul"
-     ],
-     "false_alarm_reported": [],
-     "forecast_watch": 33,
-     "observed_watch": 32
-    },
-    "API": {
-     "n": 86,
-     "hits": 20,
-     "false_alarms": 3,
-     "misses": 28,
-     "correct_negatives": 35,
-     "POD": 0.4166666666666667,
-     "FAR": 0.13043478260869565,
-     "missed": [
-      "Almirante Tamandaré do Sul",
-      "Boa Vista das Missões",
-      "Bom Retiro do Sul",
-      "Cachoeirinha",
-      "Canoas",
-      "Coqueiros do Sul",
-      "Estrela",
-      "Fazenda Vilanova",
-      "Fontoura Xavier",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Lajeado",
-      "Lajeado do Bugre",
-      "Marques de Souza",
-      "Nova Santa Rita",
-      "Novo Xingu",
-      "Paverama",
-      "Porto Alegre",
-      "Pouso Novo",
-      "Sagrada Família",
-      "Sarandi",
-      "Seberi",
-      "São José das Missões",
-      "São José do Herval",
-      "São Pedro das Missões",
-      "Tabaí",
-      "Taquari",
-      "Triunfo"
-     ],
-     "false_alarm_names": [
-      "Caçapava do Sul",
-      "Rosário do Sul",
-      "São Gabriel"
-     ],
-     "false_alarm_reported": [],
-     "forecast_watch": 23,
-     "observed_watch": 48
-    }
-   },
-   "GFS": {
-    "rain": {
-     "n": 86,
-     "fc_mean": 35.418125100893334,
-     "obs_mean": 35.25211916577873,
-     "bias_ratio": 1.0047091051273807,
-     "mae": 23.298545913243366,
-     "heavy_observed": 71,
-     "heavy_hits": 45,
-     "heavy_forecast": 50,
-     "fc_max": 119.15237820982803,
-     "fc_max_nome": "Vila Nova do Sul",
-     "obs_max": 122.90538238842937,
-     "obs_max_nome": "Seberi"
-    },
-    "EDI": {
-     "n": 86,
-     "hits": 27,
-     "false_alarms": 19,
-     "misses": 5,
-     "correct_negatives": 35,
-     "POD": 0.84375,
-     "FAR": 0.41304347826086957,
-     "missed": [
-      "Boa Vista das Missões",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Seberi",
-      "São Pedro das Missões"
-     ],
+     "hits": 37,
+     "false_alarms": 20,
+     "misses": 0,
+     "correct_negatives": 29,
+     "POD": 1.0,
+     "FAR": 0.3508771929824561,
+     "missed": [],
      "false_alarm_names": [
       "Butiá",
       "Cacequi",
       "Cachoeira do Sul",
       "Canoas",
-      "Caçapava do Sul",
+      "Dois Irmãos",
       "Eldorado do Sul",
-      "Encruzilhada do Sul",
+      "Ivoti",
       "Minas do Leão",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
       "Nova Santa Rita",
       "Pantano Grande",
+      "Picada Café",
       "Porto Alegre",
       "Rio Pardo",
-      "Rosário do Sul",
       "Santa Margarida do Sul",
-      "São Gabriel",
       "São Jerônimo",
-      "São Sepé",
       "Triunfo",
       "Vila Nova do Sul"
      ],
      "false_alarm_reported": [],
-     "forecast_watch": 46,
-     "observed_watch": 32
+     "forecast_watch": 57,
+     "observed_watch": 37
     },
     "API": {
      "n": 86,
-     "hits": 30,
-     "false_alarms": 8,
-     "misses": 18,
-     "correct_negatives": 30,
-     "POD": 0.625,
-     "FAR": 0.21052631578947367,
-     "missed": [
-      "Boa Vista das Missões",
-      "Bom Retiro do Sul",
-      "Cachoeirinha",
-      "Estrela",
-      "Fazenda Vilanova",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Lajeado",
-      "Lajeado do Bugre",
-      "Novo Xingu",
-      "Paverama",
-      "Sagrada Família",
-      "Sarandi",
-      "Seberi",
-      "São José das Missões",
-      "São Pedro das Missões",
-      "Tabaí",
-      "Taquari"
-     ],
+     "hits": 50,
+     "false_alarms": 10,
+     "misses": 0,
+     "correct_negatives": 26,
+     "POD": 1.0,
+     "FAR": 0.16666666666666666,
+     "missed": [],
      "false_alarm_names": [
-      "Arambaré",
-      "Camaquã",
-      "Caçapava do Sul",
-      "Cristal",
-      "Encruzilhada do Sul",
-      "Rosário do Sul",
-      "São Gabriel",
-      "São Lourenço do Sul"
+      "Caxias do Sul",
+      "Dois Irmãos",
+      "Gravataí",
+      "Ivoti",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Picada Café",
+      "São Marcos",
+      "Vacaria"
      ],
      "false_alarm_reported": [],
-     "forecast_watch": 38,
-     "observed_watch": 48
+     "forecast_watch": 60,
+     "observed_watch": 50
+    }
+   },
+   "GEFS": {
+    "rain": {
+     "n": 86,
+     "fc_mean": 19.64909346426498,
+     "obs_mean": 8.841675455577422,
+     "bias_ratio": 2.2223269292100207,
+     "mae": 10.807418008687563,
+     "heavy_observed": 13,
+     "heavy_hits": 13,
+     "heavy_forecast": 35,
+     "fc_max": 54.11041700073926,
+     "fc_max_nome": "Jaboticaba",
+     "obs_max": 27.2838815429017,
+     "obs_max_nome": "Seberi"
+    },
+    "EDI": {
+     "n": 86,
+     "hits": 37,
+     "false_alarms": 13,
+     "misses": 0,
+     "correct_negatives": 36,
+     "POD": 1.0,
+     "FAR": 0.26,
+     "missed": [],
+     "false_alarm_names": [
+      "Butiá",
+      "Cacequi",
+      "Cachoeira do Sul",
+      "Canoas",
+      "Eldorado do Sul",
+      "Minas do Leão",
+      "Nova Petrópolis",
+      "Nova Santa Rita",
+      "Pantano Grande",
+      "Porto Alegre",
+      "Rio Pardo",
+      "São Jerônimo",
+      "Triunfo"
+     ],
+     "false_alarm_reported": [],
+     "forecast_watch": 50,
+     "observed_watch": 37
+    },
+    "API": {
+     "n": 86,
+     "hits": 50,
+     "false_alarms": 4,
+     "misses": 0,
+     "correct_negatives": 32,
+     "POD": 1.0,
+     "FAR": 0.07407407407407407,
+     "missed": [],
+     "false_alarm_names": [
+      "Caxias do Sul",
+      "Montenegro",
+      "São Marcos",
+      "Vacaria"
+     ],
+     "false_alarm_reported": [],
+     "forecast_watch": 54,
+     "observed_watch": 50
+    }
+   },
+   "GFS": {
+    "rain": {
+     "n": 86,
+     "fc_mean": 23.702027156251724,
+     "obs_mean": 8.841675455577422,
+     "bias_ratio": 2.680716712045819,
+     "mae": 14.900745128972684,
+     "heavy_observed": 13,
+     "heavy_hits": 13,
+     "heavy_forecast": 44,
+     "fc_max": 89.40088394053234,
+     "fc_max_nome": "Jaboticaba",
+     "obs_max": 27.2838815429017,
+     "obs_max_nome": "Seberi"
+    },
+    "EDI": {
+     "n": 86,
+     "hits": 37,
+     "false_alarms": 18,
+     "misses": 0,
+     "correct_negatives": 31,
+     "POD": 1.0,
+     "FAR": 0.32727272727272727,
+     "missed": [],
+     "false_alarm_names": [
+      "Butiá",
+      "Cacequi",
+      "Cachoeira do Sul",
+      "Canoas",
+      "Dois Irmãos",
+      "Eldorado do Sul",
+      "Ivoti",
+      "Minas do Leão",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Nova Santa Rita",
+      "Pantano Grande",
+      "Picada Café",
+      "Porto Alegre",
+      "Rio Pardo",
+      "São Jerônimo",
+      "Triunfo"
+     ],
+     "false_alarm_reported": [],
+     "forecast_watch": 55,
+     "observed_watch": 37
+    },
+    "API": {
+     "n": 86,
+     "hits": 50,
+     "false_alarms": 7,
+     "misses": 0,
+     "correct_negatives": 29,
+     "POD": 1.0,
+     "FAR": 0.12280701754385964,
+     "missed": [],
+     "false_alarm_names": [
+      "Caxias do Sul",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Picada Café",
+      "São Marcos",
+      "Vacaria"
+     ],
+     "false_alarm_reported": [],
+     "forecast_watch": 57,
+     "observed_watch": 50
     }
    },
    "Multi-model": {
     "rain": {
      "n": 86,
-     "fc_mean": 27.885679001780407,
-     "obs_mean": 35.25211916577873,
-     "bias_ratio": 0.791035536633799,
-     "mae": 18.59855073170635,
-     "heavy_observed": 71,
-     "heavy_hits": 45,
-     "heavy_forecast": 50,
-     "fc_max": 83.55398241242521,
-     "fc_max_nome": "Alegrete",
-     "obs_max": 122.90538238842937,
+     "fc_mean": 21.856732558105605,
+     "obs_mean": 8.841675455577422,
+     "bias_ratio": 2.4720125351715043,
+     "mae": 13.078230674297444,
+     "heavy_observed": 13,
+     "heavy_hits": 13,
+     "heavy_forecast": 36,
+     "fc_max": 62.387403143141555,
+     "fc_max_nome": "Jaboticaba",
+     "obs_max": 27.2838815429017,
      "obs_max_nome": "Seberi"
     },
     "EDI": {
      "n": 86,
-     "hits": 26,
-     "false_alarms": 6,
-     "misses": 6,
-     "correct_negatives": 48,
-     "POD": 0.8125,
-     "FAR": 0.1875,
-     "missed": [
-      "Arroio dos Ratos",
-      "Boa Vista das Missões",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Seberi",
-      "São Pedro das Missões"
-     ],
+     "hits": 37,
+     "false_alarms": 18,
+     "misses": 0,
+     "correct_negatives": 31,
+     "POD": 1.0,
+     "FAR": 0.32727272727272727,
+     "missed": [],
      "false_alarm_names": [
+      "Butiá",
       "Cacequi",
-      "Rosário do Sul",
-      "Santa Margarida do Sul",
-      "São Gabriel",
-      "São Sepé",
-      "Vila Nova do Sul"
+      "Cachoeira do Sul",
+      "Canoas",
+      "Dois Irmãos",
+      "Eldorado do Sul",
+      "Ivoti",
+      "Minas do Leão",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Nova Santa Rita",
+      "Pantano Grande",
+      "Picada Café",
+      "Porto Alegre",
+      "Rio Pardo",
+      "São Jerônimo",
+      "Triunfo"
      ],
      "false_alarm_reported": [],
-     "forecast_watch": 32,
-     "observed_watch": 32
+     "forecast_watch": 55,
+     "observed_watch": 37
     },
     "API": {
      "n": 86,
-     "hits": 23,
-     "false_alarms": 3,
-     "misses": 25,
-     "correct_negatives": 35,
-     "POD": 0.4791666666666667,
-     "FAR": 0.11538461538461539,
-     "missed": [
-      "Almirante Tamandaré do Sul",
-      "Boa Vista das Missões",
-      "Bom Retiro do Sul",
-      "Cachoeirinha",
-      "Canoas",
-      "Coqueiros do Sul",
-      "Estrela",
-      "Fazenda Vilanova",
-      "Frederico Westphalen",
-      "Jaboticaba",
-      "Lajeado",
-      "Lajeado do Bugre",
-      "Marques de Souza",
-      "Nova Santa Rita",
-      "Novo Xingu",
-      "Paverama",
-      "Porto Alegre",
-      "Sagrada Família",
-      "Sarandi",
-      "Seberi",
-      "São José das Missões",
-      "São José do Herval",
-      "São Pedro das Missões",
-      "Tabaí",
-      "Taquari"
-     ],
+     "hits": 50,
+     "false_alarms": 9,
+     "misses": 0,
+     "correct_negatives": 27,
+     "POD": 1.0,
+     "FAR": 0.15254237288135594,
+     "missed": [],
      "false_alarm_names": [
-      "Caçapava do Sul",
-      "Rosário do Sul",
-      "São Gabriel"
+      "Caxias do Sul",
+      "Dois Irmãos",
+      "Ivoti",
+      "Montenegro",
+      "Morro Reuter",
+      "Nova Petrópolis",
+      "Picada Café",
+      "São Marcos",
+      "Vacaria"
      ],
      "false_alarm_reported": [],
-     "forecast_watch": 26,
-     "observed_watch": 48
+     "forecast_watch": 59,
+     "observed_watch": 50
     }
    }
   }
@@ -1724,26 +1596,26 @@
   }
  },
  "since_start": {
-  "days": 41,
+  "days": 42,
   "first": "2026-11-04",
-  "last": "2026-12-14",
+  "last": "2026-12-15",
   "models": {
    "Consensus": {
-    "days": 41,
+    "days": 42,
     "leads": [
      1,
      2,
      3
     ],
     "rain": {
-     "n": 3268,
-     "fc_mean": 7.115717276599403,
-     "obs_mean": 5.282373036404324,
-     "bias_ratio": 1.3470683019847884,
-     "mae": 4.084367080889104,
-     "heavy_observed": 267,
-     "heavy_hits": 164,
-     "heavy_forecast": 397,
+     "n": 3354,
+     "fc_mean": 7.494636272906296,
+     "obs_mean": 5.373637200998505,
+     "bias_ratio": 1.3947045534658864,
+     "mae": 4.31721901161438,
+     "heavy_observed": 280,
+     "heavy_hits": 177,
+     "heavy_forecast": 433,
      "fc_max": 86.93845586198998,
      "fc_max_nome": "Alegrete",
      "fc_max_date": "2026-12-14",
@@ -1752,45 +1624,45 @@
      "obs_max_date": "2026-12-14"
     },
     "EDI": {
-     "n": 3354,
-     "hits": 819,
-     "false_alarms": 33,
+     "n": 3440,
+     "hits": 856,
+     "false_alarms": 51,
      "misses": 49,
-     "correct_negatives": 2453,
-     "POD": 0.9435483870967742,
-     "FAR": 0.03873239436619718,
-     "days": 41,
-     "forecast_watch": 852,
-     "observed_watch": 882
+     "correct_negatives": 2484,
+     "POD": 0.9458563535911603,
+     "FAR": 0.05622932745314223,
+     "days": 42,
+     "forecast_watch": 907,
+     "observed_watch": 919
     },
     "API": {
-     "n": 3268,
-     "hits": 596,
-     "false_alarms": 32,
+     "n": 3354,
+     "hits": 646,
+     "false_alarms": 39,
      "misses": 78,
-     "correct_negatives": 2562,
-     "POD": 0.884272997032641,
-     "FAR": 0.050955414012738856,
-     "days": 40,
-     "forecast_watch": 628,
-     "observed_watch": 674
+     "correct_negatives": 2591,
+     "POD": 0.8922651933701657,
+     "FAR": 0.05693430656934306,
+     "days": 41,
+     "forecast_watch": 685,
+     "observed_watch": 724
     }
    },
    "ECMWF": {
-    "days": 41,
+    "days": 42,
     "leads": [
      1,
      2
     ],
     "rain": {
-     "n": 3268,
-     "fc_mean": 6.864874049633137,
-     "obs_mean": 5.282373036404324,
-     "bias_ratio": 1.2995814574856326,
-     "mae": 3.9108431577730287,
-     "heavy_observed": 267,
-     "heavy_hits": 176,
-     "heavy_forecast": 399,
+     "n": 3354,
+     "fc_mean": 7.203853922947279,
+     "obs_mean": 5.373637200998505,
+     "bias_ratio": 1.3405917916469485,
+     "mae": 4.104241840126894,
+     "heavy_observed": 280,
+     "heavy_hits": 189,
+     "heavy_forecast": 430,
      "fc_max": 74.22281422786655,
      "fc_max_nome": "Nova Petrópolis",
      "fc_max_date": "2026-11-25",
@@ -1799,45 +1671,45 @@
      "obs_max_date": "2026-12-14"
     },
     "EDI": {
-     "n": 3354,
-     "hits": 821,
-     "false_alarms": 72,
+     "n": 3440,
+     "hits": 858,
+     "false_alarms": 90,
      "misses": 47,
-     "correct_negatives": 2414,
-     "POD": 0.945852534562212,
-     "FAR": 0.08062709966405375,
-     "days": 41,
-     "forecast_watch": 893,
-     "observed_watch": 882
+     "correct_negatives": 2445,
+     "POD": 0.9480662983425414,
+     "FAR": 0.0949367088607595,
+     "days": 42,
+     "forecast_watch": 948,
+     "observed_watch": 919
     },
     "API": {
-     "n": 3268,
-     "hits": 618,
-     "false_alarms": 52,
+     "n": 3354,
+     "hits": 668,
+     "false_alarms": 61,
      "misses": 56,
-     "correct_negatives": 2542,
-     "POD": 0.9169139465875371,
-     "FAR": 0.07761194029850746,
-     "days": 40,
-     "forecast_watch": 670,
-     "observed_watch": 674
+     "correct_negatives": 2569,
+     "POD": 0.9226519337016574,
+     "FAR": 0.08367626886145405,
+     "days": 41,
+     "forecast_watch": 729,
+     "observed_watch": 724
     }
    },
    "ECMWF ENS": {
-    "days": 20,
+    "days": 21,
     "leads": [
      1,
      2
     ],
     "rain": {
-     "n": 1720,
-     "fc_mean": 7.675305699240702,
-     "obs_mean": 5.534131536997801,
-     "bias_ratio": 1.3869033737142542,
-     "mae": 3.6632761223319714,
-     "heavy_observed": 136,
-     "heavy_hits": 99,
-     "heavy_forecast": 198,
+     "n": 1806,
+     "fc_mean": 8.45223021370643,
+     "obs_mean": 5.691633628358737,
+     "bias_ratio": 1.4850271056789281,
+     "mae": 4.217202683799155,
+     "heavy_observed": 149,
+     "heavy_hits": 112,
+     "heavy_forecast": 251,
      "fc_max": 76.50945030981615,
      "fc_max_nome": "Alegrete",
      "fc_max_date": "2026-12-14",
@@ -1846,45 +1718,45 @@
      "obs_max_date": "2026-12-14"
     },
     "EDI": {
-     "n": 1720,
-     "hits": 432,
-     "false_alarms": 39,
+     "n": 1806,
+     "hits": 469,
+     "false_alarms": 59,
      "misses": 10,
-     "correct_negatives": 1239,
-     "POD": 0.9773755656108597,
-     "FAR": 0.08280254777070063,
-     "days": 20,
-     "forecast_watch": 471,
-     "observed_watch": 442
+     "correct_negatives": 1268,
+     "POD": 0.9791231732776617,
+     "FAR": 0.11174242424242424,
+     "days": 21,
+     "forecast_watch": 528,
+     "observed_watch": 479
     },
     "API": {
-     "n": 1720,
-     "hits": 302,
-     "false_alarms": 20,
+     "n": 1806,
+     "hits": 352,
+     "false_alarms": 30,
      "misses": 35,
-     "correct_negatives": 1363,
-     "POD": 0.8961424332344213,
-     "FAR": 0.062111801242236024,
-     "days": 20,
-     "forecast_watch": 322,
-     "observed_watch": 337
+     "correct_negatives": 1389,
+     "POD": 0.9095607235142119,
+     "FAR": 0.07853403141361257,
+     "days": 21,
+     "forecast_watch": 382,
+     "observed_watch": 387
     }
    },
    "GEFS": {
-    "days": 20,
+    "days": 21,
     "leads": [
      1,
      2
     ],
     "rain": {
-     "n": 1720,
-     "fc_mean": 7.349995832339827,
-     "obs_mean": 5.534131536997801,
-     "bias_ratio": 1.328120913498762,
-     "mae": 4.304363963355606,
-     "heavy_observed": 136,
-     "heavy_hits": 82,
-     "heavy_forecast": 207,
+     "n": 1806,
+     "fc_mean": 7.935667148145786,
+     "obs_mean": 5.691633628358737,
+     "bias_ratio": 1.3942687928130308,
+     "mae": 4.614033203609509,
+     "heavy_observed": 149,
+     "heavy_hits": 95,
+     "heavy_forecast": 242,
      "fc_max": 83.82956761590474,
      "fc_max_nome": "Alegrete",
      "fc_max_date": "2026-12-14",
@@ -1893,46 +1765,46 @@
      "obs_max_date": "2026-12-14"
     },
     "EDI": {
-     "n": 1720,
-     "hits": 436,
-     "false_alarms": 29,
+     "n": 1806,
+     "hits": 473,
+     "false_alarms": 42,
      "misses": 6,
-     "correct_negatives": 1249,
-     "POD": 0.9864253393665159,
-     "FAR": 0.06236559139784946,
-     "days": 20,
-     "forecast_watch": 465,
-     "observed_watch": 442
+     "correct_negatives": 1285,
+     "POD": 0.9874739039665971,
+     "FAR": 0.08155339805825243,
+     "days": 21,
+     "forecast_watch": 515,
+     "observed_watch": 479
     },
     "API": {
-     "n": 1720,
-     "hits": 300,
-     "false_alarms": 44,
+     "n": 1806,
+     "hits": 350,
+     "false_alarms": 48,
      "misses": 37,
-     "correct_negatives": 1339,
-     "POD": 0.8902077151335311,
-     "FAR": 0.12790697674418605,
-     "days": 20,
-     "forecast_watch": 344,
-     "observed_watch": 337
+     "correct_negatives": 1371,
+     "POD": 0.9043927648578811,
+     "FAR": 0.12060301507537688,
+     "days": 21,
+     "forecast_watch": 398,
+     "observed_watch": 387
     }
    },
    "GFS": {
-    "days": 41,
+    "days": 42,
     "leads": [
      1,
      2,
      3
     ],
     "rain": {
-     "n": 3268,
-     "fc_mean": 7.257117193674912,
-     "obs_mean": 5.282373036404324,
-     "bias_ratio": 1.373836558618886,
-     "mae": 4.865843951139161,
-     "heavy_observed": 267,
-     "heavy_hits": 144,
-     "heavy_forecast": 358,
+     "n": 3354,
+     "fc_mean": 7.678781551689702,
+     "obs_mean": 5.373637200998505,
+     "bias_ratio": 1.428972828731881,
+     "mae": 5.123149109545148,
+     "heavy_observed": 280,
+     "heavy_hits": 157,
+     "heavy_forecast": 402,
      "fc_max": 119.15237820982803,
      "fc_max_nome": "Vila Nova do Sul",
      "fc_max_date": "2026-12-14",
@@ -1941,45 +1813,45 @@
      "obs_max_date": "2026-12-14"
     },
     "EDI": {
-     "n": 3354,
-     "hits": 821,
-     "false_alarms": 98,
+     "n": 3440,
+     "hits": 858,
+     "false_alarms": 116,
      "misses": 47,
-     "correct_negatives": 2388,
-     "POD": 0.945852534562212,
-     "FAR": 0.10663764961915125,
-     "days": 41,
-     "forecast_watch": 919,
-     "observed_watch": 882
+     "correct_negatives": 2419,
+     "POD": 0.9480662983425414,
+     "FAR": 0.11909650924024641,
+     "days": 42,
+     "forecast_watch": 974,
+     "observed_watch": 919
     },
     "API": {
-     "n": 3268,
-     "hits": 615,
-     "false_alarms": 114,
+     "n": 3354,
+     "hits": 665,
+     "false_alarms": 121,
      "misses": 59,
-     "correct_negatives": 2480,
-     "POD": 0.9124629080118695,
-     "FAR": 0.15637860082304528,
-     "days": 40,
-     "forecast_watch": 729,
-     "observed_watch": 674
+     "correct_negatives": 2509,
+     "POD": 0.9185082872928176,
+     "FAR": 0.15394402035623408,
+     "days": 41,
+     "forecast_watch": 786,
+     "observed_watch": 724
     }
    },
    "Multi-model": {
-    "days": 20,
+    "days": 21,
     "leads": [
      1,
      2
     ],
     "rain": {
-     "n": 1720,
-     "fc_mean": 7.962802184031834,
-     "obs_mean": 5.534131536997801,
-     "bias_ratio": 1.438853075825436,
-     "mae": 4.257090190470651,
-     "heavy_observed": 136,
-     "heavy_hits": 100,
-     "heavy_forecast": 261,
+     "n": 1806,
+     "fc_mean": 8.624417916130586,
+     "obs_mean": 5.691633628358737,
+     "bias_ratio": 1.5152798790771007,
+     "mae": 4.677144499224308,
+     "heavy_observed": 149,
+     "heavy_hits": 113,
+     "heavy_forecast": 297,
      "fc_max": 83.55398241242521,
      "fc_max_nome": "Alegrete",
      "fc_max_date": "2026-12-14",
@@ -1988,28 +1860,28 @@
      "obs_max_date": "2026-12-14"
     },
     "EDI": {
-     "n": 1720,
-     "hits": 436,
-     "false_alarms": 28,
+     "n": 1806,
+     "hits": 473,
+     "false_alarms": 46,
      "misses": 6,
-     "correct_negatives": 1250,
-     "POD": 0.9864253393665159,
-     "FAR": 0.0603448275862069,
-     "days": 20,
-     "forecast_watch": 464,
-     "observed_watch": 442
+     "correct_negatives": 1281,
+     "POD": 0.9874739039665971,
+     "FAR": 0.08863198458574181,
+     "days": 21,
+     "forecast_watch": 519,
+     "observed_watch": 479
     },
     "API": {
-     "n": 1720,
-     "hits": 306,
-     "false_alarms": 34,
+     "n": 1806,
+     "hits": 356,
+     "false_alarms": 43,
      "misses": 31,
-     "correct_negatives": 1349,
-     "POD": 0.9080118694362018,
-     "FAR": 0.1,
-     "days": 20,
-     "forecast_watch": 340,
-     "observed_watch": 337
+     "correct_negatives": 1376,
+     "POD": 0.9198966408268734,
+     "FAR": 0.10776942355889724,
+     "days": 21,
+     "forecast_watch": 399,
+     "observed_watch": 387
     }
    }
   }
