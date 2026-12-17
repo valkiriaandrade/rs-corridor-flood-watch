@@ -1,13 +1,24 @@
 {
- "export_date": "2026-12-16",
+ "export_date": "2026-12-17",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-14",
+ "recent_from": "2026-12-15",
  "since_archive": {
-  "rs": 52,
+  "rs": 54,
   "corridor": 1
  },
  "statewide": [
+  {
+   "protocol": "RS-F-4301859-13214-20261214",
+   "municipio": "Barra do Guarita",
+   "codarea": "4301859",
+   "date": "2026-12-14",
+   "registered": "2026-12-17",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 3,
+   "in_corridor": false
+  },
   {
    "protocol": "RS-F-4303400-13214-20261214",
    "municipio": "Caiçara",
@@ -42,17 +53,6 @@
    "in_corridor": false
   },
   {
-   "protocol": "RS-F-4315057-13214-20261214",
-   "municipio": "Porto Mauá",
-   "codarea": "4315057",
-   "date": "2026-12-14",
-   "registered": "2026-12-14",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 0,
-   "in_corridor": false
-  },
-  {
    "protocol": "RS-F-4321402-13214-20261214",
    "municipio": "Tenente Portela",
    "codarea": "4321402",
@@ -78,6 +78,17 @@
    "protocol": "RS-F-4323101-13214-20261214",
    "municipio": "Vicente Dutra",
    "codarea": "4323101",
+   "date": "2026-12-14",
+   "registered": "2026-12-16",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4323507-13214-20261214",
+   "municipio": "Vista Alegre",
+   "codarea": "4323507",
    "date": "2026-12-14",
    "registered": "2026-12-16",
    "cobrade": "13214",
@@ -160,6 +171,17 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 7,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4307203-13214-20261122",
+   "municipio": "Erval Grande",
+   "codarea": "4307203",
+   "date": "2026-11-22",
+   "registered": "2026-11-24",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
    "in_corridor": false
   },
   {
@@ -678,17 +700,17 @@
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-17",
-  "to": "2026-12-16",
+  "from": "2026-10-18",
+  "to": "2026-12-17",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1185,
-   "share": 0.22588638963019445
+   "at_watch": 1197,
+   "share": 0.2281738467403736
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 850,
-   "share": 0.16202821197102554
+   "at_watch": 865,
+   "share": 0.16488753335874953
   }
  },
  "forecast_outcome": {
@@ -756,80 +778,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 943,
-    "without_record": 941,
-    "share": 0.9978791092258749
+    "alarms": 978,
+    "without_record": 976,
+    "share": 0.9979550102249489
    },
    "API": {
-    "alarms": 731,
-    "without_record": 730,
-    "share": 0.9986320109439124
+    "alarms": 764,
+    "without_record": 763,
+    "share": 0.9986910994764397
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 984,
-    "without_record": 982,
-    "share": 0.9979674796747967
+    "alarms": 1019,
+    "without_record": 1017,
+    "share": 0.9980372914622179
    },
    "API": {
-    "alarms": 775,
-    "without_record": 774,
-    "share": 0.9987096774193548
+    "alarms": 808,
+    "without_record": 807,
+    "share": 0.9987623762376238
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 564,
-    "without_record": 564,
+    "alarms": 599,
+    "without_record": 599,
     "share": 1.0
    },
    "API": {
-    "alarms": 428,
-    "without_record": 428,
+    "alarms": 461,
+    "without_record": 461,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 551,
-    "without_record": 551,
+    "alarms": 586,
+    "without_record": 586,
     "share": 1.0
    },
    "API": {
-    "alarms": 444,
-    "without_record": 444,
+    "alarms": 477,
+    "without_record": 477,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 1010,
-    "without_record": 1008,
-    "share": 0.998019801980198
+    "alarms": 1045,
+    "without_record": 1043,
+    "share": 0.9980861244019139
    },
    "API": {
-    "alarms": 832,
-    "without_record": 831,
-    "share": 0.9987980769230769
+    "alarms": 865,
+    "without_record": 864,
+    "share": 0.9988439306358381
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 555,
-    "without_record": 555,
+    "alarms": 590,
+    "without_record": 590,
     "share": 1.0
    },
    "API": {
-    "alarms": 445,
-    "without_record": 445,
+    "alarms": 478,
+    "without_record": 478,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-17",
-  "2026-12-16"
+  "2026-10-18",
+  "2026-12-17"
  ],
- "downloaded_utc": "2026-12-16T15:00:25.422667+00:00"
+ "downloaded_utc": "2026-12-17T15:00:24.430205+00:00"
 }
