@@ -1,10 +1,10 @@
 {
- "export_date": "2026-12-15",
+ "export_date": "2026-12-16",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-13",
+ "recent_from": "2026-12-14",
  "since_archive": {
-  "rs": 45,
+  "rs": 52,
   "corridor": 1
  },
  "statewide": [
@@ -50,6 +50,50 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 0,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4321402-13214-20261214",
+   "municipio": "Tenente Portela",
+   "codarea": "4321402",
+   "date": "2026-12-14",
+   "registered": "2026-12-16",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4321907-13214-20261214",
+   "municipio": "Três Passos",
+   "codarea": "4321907",
+   "date": "2026-12-14",
+   "registered": "2026-12-16",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4323101-13214-20261214",
+   "municipio": "Vicente Dutra",
+   "codarea": "4323101",
+   "date": "2026-12-14",
+   "registered": "2026-12-16",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4306734-13214-20261213",
+   "municipio": "Doutor Maurício Cardoso",
+   "codarea": "4306734",
+   "date": "2026-12-13",
+   "registered": "2026-12-16",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 3,
    "in_corridor": false
   },
   {
@@ -105,6 +149,28 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 6,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4312203-13214-20261124",
+   "municipio": "Maximiliano de Almeida",
+   "codarea": "4312203",
+   "date": "2026-11-24",
+   "registered": "2026-12-01",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 7,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4305157-13214-20261114",
+   "municipio": "Cerro Grande",
+   "codarea": "4305157",
+   "date": "2026-11-14",
+   "registered": "2026-11-17",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 3,
    "in_corridor": false
   },
   {
@@ -372,6 +438,17 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4311700-13214-20261104",
+   "municipio": "Machadinho",
+   "codarea": "4311700",
+   "date": "2026-11-04",
+   "registered": "2026-11-05",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4312138-13214-20261104",
    "municipio": "Mato Castelhano",
    "codarea": "4312138",
@@ -515,6 +592,17 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4311809-13214-20261103",
+   "municipio": "Marau",
+   "codarea": "4311809",
+   "date": "2026-11-03",
+   "registered": "2026-11-05",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4303400-13214-20261024",
    "municipio": "Caiçara",
    "codarea": "4303400",
@@ -524,17 +612,6 @@
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 2,
    "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4322400-12100-20261016",
-   "municipio": "Uruguaiana",
-   "codarea": "4322400",
-   "date": "2026-10-16",
-   "registered": "2026-10-16",
-   "cobrade": "12100",
-   "cobrade_label": "12100 - Inundações",
-   "lag_days": 0,
-   "in_corridor": true
   }
  ],
  "corridor": [
@@ -588,49 +665,30 @@
      "API": null
     }
    }
-  },
-  {
-   "protocol": "RS-F-4322400-12100-20261016",
-   "codarea": "4322400",
-   "nome": "Uruguaiana",
-   "corridors": "290",
-   "date": "2026-10-16",
-   "registered": "2026-10-16",
-   "cobrade": "12100",
-   "archived": false,
-   "recent": false,
-   "observed": {
-    "rain_mm": 2.2,
-    "P3": 19.5,
-    "EDI": 1,
-    "API": 1
-   },
-   "forecast": {},
-   "outcome": {}
   }
  ],
  "observed_rule": {
   "EDI": {
-   "records": 2,
-   "at_watch": 2
+   "records": 1,
+   "at_watch": 1
   },
   "API": {
-   "records": 2,
-   "at_watch": 2
+   "records": 1,
+   "at_watch": 1
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-16",
-  "to": "2026-12-15",
+  "from": "2026-10-17",
+  "to": "2026-12-16",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1174,
-   "share": 0.22378955394586353
+   "at_watch": 1185,
+   "share": 0.22588638963019445
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 839,
-   "share": 0.15993137628669463
+   "at_watch": 850,
+   "share": 0.16202821197102554
   }
  },
  "forecast_outcome": {
@@ -698,80 +756,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 907,
-    "without_record": 905,
-    "share": 0.9977949283351709
+    "alarms": 943,
+    "without_record": 941,
+    "share": 0.9978791092258749
    },
    "API": {
-    "alarms": 685,
-    "without_record": 684,
-    "share": 0.9985401459854014
+    "alarms": 731,
+    "without_record": 730,
+    "share": 0.9986320109439124
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 948,
-    "without_record": 946,
-    "share": 0.9978902953586498
+    "alarms": 984,
+    "without_record": 982,
+    "share": 0.9979674796747967
    },
    "API": {
-    "alarms": 729,
-    "without_record": 728,
-    "share": 0.9986282578875172
+    "alarms": 775,
+    "without_record": 774,
+    "share": 0.9987096774193548
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 528,
-    "without_record": 528,
+    "alarms": 564,
+    "without_record": 564,
     "share": 1.0
    },
    "API": {
-    "alarms": 382,
-    "without_record": 382,
+    "alarms": 428,
+    "without_record": 428,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 515,
-    "without_record": 515,
+    "alarms": 551,
+    "without_record": 551,
     "share": 1.0
    },
    "API": {
-    "alarms": 398,
-    "without_record": 398,
+    "alarms": 444,
+    "without_record": 444,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 974,
-    "without_record": 972,
-    "share": 0.997946611909651
+    "alarms": 1010,
+    "without_record": 1008,
+    "share": 0.998019801980198
    },
    "API": {
-    "alarms": 786,
-    "without_record": 785,
-    "share": 0.9987277353689568
+    "alarms": 832,
+    "without_record": 831,
+    "share": 0.9987980769230769
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 519,
-    "without_record": 519,
+    "alarms": 555,
+    "without_record": 555,
     "share": 1.0
    },
    "API": {
-    "alarms": 399,
-    "without_record": 399,
+    "alarms": 445,
+    "without_record": 445,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-16",
-  "2026-12-15"
+  "2026-10-17",
+  "2026-12-16"
  ],
- "downloaded_utc": "2026-12-15T15:00:27.162887+00:00"
+ "downloaded_utc": "2026-12-16T15:00:25.422667+00:00"
 }
