@@ -1,6 +1,6 @@
 """Executive app: page 1 corridor forecast, page 2 threshold study (Portuguese / English).
 
-Run: streamlit run app.py --server.port 8530      (?lang=en opens in English)
+Run: streamlit run app.py --server.port 8530      (?lang=en opens in English; ?ix=API opens on the API, EDI by default)
 """
 
 import streamlit as st

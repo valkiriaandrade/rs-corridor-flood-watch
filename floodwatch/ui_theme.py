@@ -167,6 +167,32 @@ def tr(pt, en):
     return en if lang() == 'en' else pt
 
 
+# Flood-potential index selector, the same on the forecast and threshold-study pages: order, default and help (PT, EN).
+# The first index is the default (forecast page, PDF briefing, threshold study; decision log 2026-12-18).
+INDICES = ['EDI', 'API']
+DEFAULT_INDEX = INDICES[0]
+INDEX_HELP = (
+    'EDI: Effective Drought Index (Byun & Wilhite, 1999), baseado na precipitação efetiva, memória de 365 dias. '
+    'API: índice de precipitação antecedente (Kohler & Linsley, 1951), memória de cerca de um mês. '
+    'Os dois são calculados com a chuva observada até o último dia MERGE e, depois, com a chuva prevista pelo modelo escolhido. '
+    'O EDI é o padrão; os números da página seguem o índice selecionado.',
+    'EDI: Effective Drought Index (Byun & Wilhite, 1999), based on effective precipitation, 365-day memory. '
+    'API: antecedent precipitation index (Kohler & Linsley, 1951), memory of about one month. '
+    'Both use observed rainfall up to the last MERGE day and then the rainfall forecast by the chosen model. '
+    'EDI is the default; the numbers on the page follow the selected index.',
+)
+
+
+def index_tag(ix):
+    """'EDI index' (and its PT-BR form): how every index-dependent title or line names the selected index."""
+    return tr(f'índice {ix}', f'{ix} index')
+
+
+def asked_index(has_api, asked):
+    """The index a page opens on: the API only when asked for (?ix=API) and present, else the default (EDI)."""
+    return 'API' if has_api and str(asked).upper() == 'API' else DEFAULT_INDEX
+
+
 LEVEL_NAME_EN = ['Normal', 'Watch', 'Warning']
 
 

@@ -55,6 +55,8 @@ L = {
             'better than {o} (ETS {vb} vs {vo}); both underestimated rain on flood-record days.'
         ),
         'rel': 'How reliable is this?',
+        'rule': '{p} rule',
+        'ix': '{p} index',
         'rel_txt': (
             'Watch = {p} ≥ {a}; Warning = {p} ≥ {w}. Thresholds come from {n} official flood events (S2iD, '
             '2013-2024) and MERGE observed rainfall. Leave-one-year-out: {pod}% of events detected, Watch on {pofd}% of '
@@ -139,6 +141,8 @@ L = {
             'D+1 a D+3) que o {o} (ETS {vb} × {vo}); os dois subestimaram a chuva nos dias com registro de inundação.'
         ),
         'rel': 'Qual a confiabilidade?',
+        'rule': 'regra {p}',
+        'ix': 'índice {p}',
         'rel_txt': (
             'Atenção = {p} ≥ {a}; alerta = {p} ≥ {w}. Limiares calibrados com {n} eventos oficiais de inundação (S2iD, 2013-2024) e chuva observada MERGE. Deixando um ano de fora: {pod}% dos eventos detectados, '
             'atenção em {pofd}% dos dias sem evento, TSS {tss} (IC95% {lo}-{hi}).'
@@ -230,7 +234,7 @@ def mixed_runs(meta):
 def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, lang='en', peaks=None, accuracy=None):
     lang = 'pt' if lang == 'pt' else 'en'
     t = L[lang]
-    thr = meta['thresholds']
+    thr = {'predictor': 'EDI', **meta['thresholds']}  # the page passes its selected index; EDI when none is given
     trig_path = STUDY / 'second_trigger.json'
     if trig_path.exists():  # operational rule = index + frozen 3-day trigger
         oos = json.loads(trig_path.read_text(encoding='utf-8'))['designs']['LOYO'][thr['predictor']]['with_P3']
@@ -331,7 +335,7 @@ def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, 
     y -= 0.14
 
     # map (left) + corridor x day heatmap and municipality list (right)
-    top = heading(y, t['map'] + '  ·  ' + t['top'])
+    top = heading(y, t['map'] + ' (' + t['ix'].format(p=thr['predictor']) + ')  ·  ' + t['top'])
     peak = levels.groupby('codarea')['level'].max()
     if units is not None:
         mx = fig.add_axes([0.04, top - 0.28, 0.40, 0.275])
@@ -446,8 +450,8 @@ def build_figure(meta, levels, ctab, results, scenario, units=None, roads=None, 
     y = min(hub_y, my) - 0.01
 
     # reliability
-    y = heading(y, t['rel'])
     p = thr['predictor']
+    y = heading(y, t['rel'] + '  ·  ' + t['rule'].format(p=p))
     watch = _ix(thr['attention'], p, lang)
     if thr.get('trigger_p3_mm') is not None:
         watch += (

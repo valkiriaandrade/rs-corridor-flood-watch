@@ -98,6 +98,10 @@ def rule_text(thr, fv, ix):
     )
 
 
+INDICES, DEFAULT_INDEX, INDEX_HELP = T.INDICES, T.DEFAULT_INDEX, T.INDEX_HELP  # shared with the study page
+index_tag, asked_index = T.index_tag, T.asked_index
+
+
 def index_labels():
     return {'EDI': 'EDI', 'API': 'API'}
 
@@ -494,7 +498,7 @@ def accuracy_cards(daily, ix, acc30, selected, off_cycle=None, today=None):
         )
         return
     st.markdown(
-        f'<div class="note" style="font-size:.78rem;margin:0 0 4px 2px">{tr(*WINDOW_30D)}</div>',
+        f'<div class="note" style="font-size:.78rem;margin:0 0 4px 2px">{tr(*WINDOW_30D)} · {index_tag(ix)}</div>',
         unsafe_allow_html=True,
     )
     trend = VS.trend(daily, ix, '30d')
@@ -671,7 +675,9 @@ def accuracy_detail(daily, ix, selected):
     table, the method and the official records collapsed."""
     tr = T.tr
     st.markdown(
-        '<div class="section">' + tr('Acerto dos modelos em detalhe', 'Model accuracy in detail') + f' · {ix}</div>',
+        '<div class="section">'
+        + tr('Acerto dos modelos em detalhe', 'Model accuracy in detail')
+        + f' · {index_tag(ix)}</div>',
         unsafe_allow_html=True,
     )
     if daily is None:
@@ -1335,7 +1341,9 @@ def briefing_accuracy(daily, ix, acc30):
     if daily is None or not acc30:
         return None
     acc_word = ' · ' + T.tr('acumulando', 'accumulating')  # the PDF font has no hourglass glyph
-    line = f'{T.tr(*CSI_NAME)}:  ' + '  ·  '.join(csi_label(m, acc30).replace(' ⏳', acc_word) for m in acc30['models'])
+    line = f'{T.tr(*CSI_NAME)} ({ix}):  ' + '  ·  '.join(
+        csi_label(m, acc30).replace(' ⏳', acc_word) for m in acc30['models']
+    )
     common = VS.accuracy(daily, ix, 'common')
     ndays = max((x['pooled']['days'] for x in common['models'].values()), default=0)
     span = f'{dm(common["common_start"])}–{dm(common["end"])}, {ndays} ' + T.tr('dias', 'days')
@@ -1374,12 +1382,20 @@ def briefing_accuracy(daily, ix, acc30):
     note = best + T.tr(f'{CSI_NAME[0]} = {CSI_HELP[0]}.', f'{CSI_NAME[1]} = {CSI_HELP[1]}.')
     return {
         'title': T.tr(
-            f'Como os modelos estão acertando agora · {WINDOW_30D[0].lower()} · {ix}',
-            f'How the models are verifying now · {WINDOW_30D[1].lower()} · {ix}',
+            f'Como os modelos estão acertando agora · {WINDOW_30D[0].lower()} · índice {ix}',
+            f'How the models are verifying now · {WINDOW_30D[1].lower()} · {ix} index',
         ),
         'line': line,
         'note': note,
     }
+
+
+def briefing_file_name(ix):
+    """PDF file name with the index, so the EDI and API versions can be kept side by side."""
+    return T.tr(
+        f'briefing-potencial-inundacao-corredores-rs-{ix.lower()}.pdf',
+        f'rs-corridor-flood-potential-briefing-{ix.lower()}.pdf',
+    )
 
 
 def render():
@@ -1397,8 +1413,8 @@ def render():
     rules = run_rules(meta)
     has_api = 'level_api' in df and 'API' in rules
     if '_ix' not in st.session_state:  # EDI is the default; ?ix=API opens the API
-        st.session_state['_ix'] = 'API' if str(st.query_params.get('ix', '')) == 'API' and has_api else 'EDI'
-    ix = st.session_state['_ix'] if has_api else 'EDI'
+        st.session_state['_ix'] = asked_index(has_api, st.query_params.get('ix', ''))
+    ix = st.session_state['_ix'] if has_api else DEFAULT_INDEX
     if ix == 'API':
         df = df.assign(level=df.level_api, VAL=df.API)
     else:
@@ -1466,18 +1482,11 @@ def render():
     if has_api:
         c0.radio(
             T.tr('Índice de potencial de inundação', 'Flood-potential index'),
-            ['EDI', 'API'],
+            INDICES,
             key='_ix',
             format_func=index_labels().get,
             horizontal=True,
-            help=T.tr(
-                'EDI: Effective Drought Index (Byun & Wilhite, 1999), baseado na precipitação efetiva, memória de 365 dias. '
-                'API: índice de precipitação antecedente (Kohler & Linsley, 1951), memória de cerca de um mês. '
-                'Os dois são calculados com a chuva observada até o último dia MERGE e, depois, com a chuva prevista pelo modelo escolhido.',
-                'EDI: Effective Drought Index (Byun & Wilhite, 1999), based on effective precipitation, 365-day memory. '
-                'API: antecedent precipitation index (Kohler & Linsley, 1951), memory of about one month. '
-                'Both use observed rainfall up to the last MERGE day and then the rainfall forecast by the chosen model.',
-            ),
+            help=T.tr(*INDEX_HELP),
         )
     hit = model_hit_rate()
     hist = (
@@ -1502,14 +1511,15 @@ def render():
             'quatro sistemas com o mesmo peso (nível com P ≥ 0,5; até D+7). ECMWF ENS (50 membros, ECMWF Open Data) e '
             f'GEFS (31, NOAA): ensembles na grade de 0,5°; nível = o mais alto atingido com probabilidade ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'A chuva é somada na janela de 12 a 12 UTC e agregada na bacia a montante de cada município. '
-            'O acerto de cada modelo (últimos 30 dias, previsões para 1 a 3 dias à frente) está nos cartões abaixo.'
+            'O acerto de cada modelo (últimos 30 dias, previsões para 1 a 3 dias à frente, no índice selecionado) está nos cartões abaixo.'
             + hist,
             'ECMWF IFS (European centre) and NOAA GFS (USA): deterministic global models, 12 UTC run, via Open-Meteo, '
             '0.25° grid. Consensus = the lower level of the two (warns only if both agree). Multi-model consensus = the four '
             'systems with equal weight (level with P ≥ 0.5; to D+7). ECMWF ENS (50 members, ECMWF Open Data) and '
             f'GEFS (31, NOAA): ensembles on the 0.5° grid; level = the highest level reached with probability ≥ {T.num(VS.ENSEMBLE_P, 1)}. '
             'Rainfall is summed over the 12-12 UTC window and aggregated over each municipality’s upstream basin. '
-            'Each model’s accuracy (last 30 days, forecasts 1 to 3 days ahead) is on the cards below.' + hist,
+            'Each model’s accuracy (last 30 days, forecasts 1 to 3 days ahead, for the selected index) is on the cards below.'
+            + hist,
         ),
     )
     st.html(''.join(option_mark_css(k + 1, MODEL_HELP[VIEWS[v]]) for k, v in enumerate(VIEW) if VIEWS[v] in MODEL_HELP))
@@ -1557,13 +1567,15 @@ def render():
             return (
                 T.detail_rows(pairs)
                 + f'<p class="note" style="margin-top:6px">A corridor enters {rule} on a day when at least '
-                f'{share} of its municipalities are at that level (display rule, not validated). Scenario: {T.esc(view_label)}.</p>'
+                f'{share} of its municipalities are at that level (display rule, not validated). Scenario: {T.esc(view_label)} · '
+                f'{ix} index.</p>'
             )
         rule = 'alerta' if min_level == 2 else 'atenção ou alerta'
         return (
             T.detail_rows(pairs)
             + f'<p class="note" style="margin-top:6px">Um corredor entra em {rule} no dia em que pelo menos '
-            f'{share} dos seus municípios estão nesse nível (regra de exibição, não validada). Cenário: {T.esc(view_label)}.</p>'
+            f'{share} dos seus municípios estão nesse nível (regra de exibição, não validada). Cenário: {T.esc(view_label)} · '
+            f'índice {ix}.</p>'
         )
 
     first = (
@@ -1575,13 +1587,13 @@ def render():
     )
     mun_detail = (
         T.tr(
-            '<p class="note">Nenhum município em atenção no horizonte.</p>',
-            '<p class="note">No municipality at Watch within the horizon.</p>',
+            f'<p class="note">Nenhum município em atenção no horizonte ({index_tag(ix)}).</p>',
+            f'<p class="note">No municipality at Watch within the horizon ({index_tag(ix)}).</p>',
         )
         if first.empty
         else T.tr(
-            '<p class="note">Data = primeiro dia em atenção no horizonte.</p>',
-            '<p class="note">Date = first day at Watch within the horizon.</p>',
+            f'<p class="note">Data = primeiro dia em atenção no horizonte ({index_tag(ix)}).</p>',
+            f'<p class="note">Date = first day at Watch within the horizon ({index_tag(ix)}).</p>',
         )
         + T.detail_rows([(n, f'{T.chip(int(x.pico))} {dm(x.dia)}') for n, x in first.head(25).iterrows()])
         + (
@@ -1618,8 +1630,8 @@ def render():
         )
     else:
         crit_detail = T.tr(
-            '<p class="note">Nenhum dia com corredor em atenção neste cenário.</p>',
-            '<p class="note">No day with a corridor at Watch in this scenario.</p>',
+            f'<p class="note">Nenhum dia com corredor em atenção neste cenário ({index_tag(ix)}).</p>',
+            f'<p class="note">No day with a corridor at Watch in this scenario ({index_tag(ix)}).</p>',
         )
     skill_rows = [
         (
@@ -1702,7 +1714,9 @@ def render():
                     crit_detail,
                 ),
                 (
-                    T.tr('Acerto histórico (chuva observada)', 'Historical hit rate (observed rainfall)'),
+                    T.tr(
+                        f'Acerto histórico · {ix} (chuva observada)', f'Historical hit rate · {ix} (observed rainfall)'
+                    ),
                     f'{T.num(oos["POD"] * 100, 0)}%',
                     T.tr('S2iD 2013–2024, fora da amostra', 'S2iD 2013–2024, out-of-sample')
                     + (
@@ -1765,7 +1779,7 @@ def render():
     # current status right below the model accuracy cards and above the map (compact: the map top stays on screen)
     st.markdown(
         f'<div class="note" style="font-size:.78rem;margin:2px 0 4px 2px">'
-        f'{T.tr("Situação atual e histórico", "Current status and historical record")}</div>',
+        f'{T.tr("Situação atual e histórico", "Current status and historical record")} · {index_tag(ix)}</div>',
         unsafe_allow_html=True,
     )
     status_cards()
@@ -1793,7 +1807,9 @@ def render():
         T.legend()
     with right:
         st.markdown(
-            '<div class="section">' + T.tr('Situação por corredor', 'Status by corridor') + ' · ' + dm(day) + '</div>',
+            '<div class="section">'
+            + T.tr('Situação por corredor', 'Status by corridor')
+            + f' · {index_tag(ix)} · {dm(day)}</div>',
             unsafe_allow_html=True,
         )
         for br in CORRIDORS:
@@ -1873,8 +1889,8 @@ def render():
     st.markdown(
         '<div class="section">'
         + T.tr(
-            'Linha do tempo · corredor × dia · número = municípios em atenção ou alerta',
-            'Timeline · corridor × day · number = municipalities at Watch or Warning',
+            f'Linha do tempo · corredor × dia · índice {ix} · número = municípios em atenção ou alerta',
+            f'Timeline · corridor × day · {ix} index · number = municipalities at Watch or Warning',
         )
         + '</div>',
         unsafe_allow_html=True,
@@ -1889,6 +1905,7 @@ def render():
         st.markdown(
             '<div class="section">'
             + T.tr('Feed de alertas · municípios · ', 'Alert feed · municipalities · ')
+            + f'{index_tag(ix)} · '
             + T.day_label(day)
             + '</div>',
             unsafe_allow_html=True,
@@ -1956,7 +1973,10 @@ def render():
             )
             st.markdown(f'<div class="card">{"".join(rows)}{more}</div>', unsafe_allow_html=True)
     with b:
-        st.markdown('<div class="section">' + T.tr('Como ler', 'How to read') + '</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="section">' + T.tr('Como ler', 'How to read') + f' · {index_tag(ix)}</div>',
+            unsafe_allow_html=True,
+        )
         att = rule_text(thr, fv, ix)
         alr = f'{ix} ≥ {fv(thr["alert"])}'
         lift_path = STUDY / ('level_lift.json' if ix == 'EDI' else f'level_lift_{ix}.json')
@@ -2013,11 +2033,12 @@ def render():
             accuracy=briefing_accuracy(daily, ix, acc30),
         )
         st.download_button(
-            T.tr('Baixar briefing executivo (PDF)', 'Download executive briefing (PDF)'),
-            pdf,
-            file_name=T.tr(
-                'briefing-potencial-inundacao-corredores-rs.pdf', 'rs-corridor-flood-potential-briefing.pdf'
+            T.tr(
+                f'Baixar briefing executivo (PDF) · {index_tag(ix)}',
+                f'Download executive briefing (PDF) · {index_tag(ix)}',
             ),
+            pdf,
+            file_name=briefing_file_name(ix),
             mime='application/pdf',
             width='stretch',
         )

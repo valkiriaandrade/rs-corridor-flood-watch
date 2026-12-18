@@ -718,7 +718,8 @@ def test_briefing_and_how_we_calculate_use_the_card_wording(monkeypatch, lang):
         if pt
         else 'How the models are verifying now · last 30 days · forecasts 1 to 3 days ahead'
     )
-    assert brief['line'].startswith('Acerto geral:' if pt else 'Overall hit rate:')
+    assert brief['title'].endswith(' · índice API' if pt else ' · API index')  # the index next to the numbers
+    assert brief['line'].startswith('Acerto geral (API):' if pt else 'Overall hit rate (API):')
     assert '%' in brief['line'] and '⏳' not in brief['line']
     formula = (
         'acertos ÷ (acertos + alarmes falsos + eventos perdidos)'
@@ -778,3 +779,158 @@ finally:
     k = 0 if lang == 'pt' else 1
     assert cards[0] == ('Consenso' if lang == 'pt' else 'Consensus', PF.CONSENSUS_HELP[k])
     assert cards[-1] == ('Consenso multimodelo' if lang == 'pt' else 'Multi-model consensus', PF.MULTI_HELP[k])
+
+
+def _forecast_page(lang, ix=None, query=None):
+    """The forecast page rendered in `lang`, with `ix` selected (None: as it opens) or opened with `query`."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_string('from floodwatch import page_forecast\npage_forecast.render()\n', default_timeout=300)
+    at.session_state['lang'] = lang
+    for k, v in (query or {}).items():
+        at.query_params[k] = v
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    if ix is not None and at.radio(key='_ix').value != ix:
+        at.radio(key='_ix').set_value(ix).run()
+        assert not at.exception, [e.value for e in at.exception]
+    return at
+
+
+@pytest.mark.parametrize('ix', ['EDI', 'API'])
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_index_named_in_the_cards_line_the_historical_card_and_index_dependent_sections(lang, ix):
+    """The selected index is named in the line above the accuracy cards, in the historical hit-rate card title and in
+    every title or details section whose values depend on it; the other index is not named there."""
+    at = _forecast_page(lang, ix)
+    text = ' '.join(m.value for m in at.markdown)
+    other = 'API' if ix == 'EDI' else 'EDI'
+    pt = lang == 'pt'
+    tag = f'índice {ix}' if pt else f'{ix} index'
+    other_tag = f'índice {other}' if pt else f'{other} index'
+    window = (
+        'Últimos 30 dias · previsões para 1 a 3 dias à frente' if pt else 'Last 30 days · forecasts 1 to 3 days ahead'
+    )
+    assert text.count(f'{window} · {tag}</div>') == 1  # the line above the cards
+    historical = (
+        f'Acerto histórico · {ix} (chuva observada)' if pt else f'Historical hit rate · {ix} (observed rainfall)'
+    )
+    assert f'<div class="k" title="{historical}">{historical}</div>' in text
+    sections = (
+        [
+            f'Situação atual e histórico · {tag}',
+            f'Situação por corredor · {tag} · ',
+            f'Linha do tempo · corredor × dia · {tag} · ',
+            f'Feed de alertas · municípios · {tag} · ',
+            f'Como ler · {tag}',
+            f'Acerto dos modelos em detalhe · {tag}',
+        ]
+        if pt
+        else [
+            f'Current status and historical record · {tag}',
+            f'Status by corridor · {tag} · ',
+            f'Timeline · corridor × day · {tag} · ',
+            f'Alert feed · municipalities · {tag} · ',
+            f'How to read · {tag}',
+            f'Model accuracy in detail · {tag}',
+        ]
+    )
+    for s in sections:
+        assert s in text, s
+    # "view details" of the status cards: the corridor cards name the scenario and the index
+    assert (f'Cenário: Consenso · índice {ix}.' if pt else f'Scenario: Consensus · {ix} index.') in text
+    assert other_tag not in text  # nothing on the page is labelled with the index that is not selected
+
+
+@pytest.mark.parametrize('ix', ['EDI', 'API'])
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_pdf_briefing_follows_the_page_index(lang, ix, monkeypatch):
+    """The PDF briefing is built for the index selected on the page (EDI when the page opens), names it next to the
+    rule and the accuracy numbers, and its file name says which index it is."""
+    from floodwatch import briefing, page_forecast as PF
+
+    got = {}
+
+    def spy(*a, **k):
+        got['args'], got['kwargs'] = a, k
+        return b'%PDF-1.4'
+
+    monkeypatch.setattr(briefing, 'briefing_pdf', spy)
+    _forecast_page(lang, ix if ix == 'API' else None)  # EDI: as the page opens, with nothing selected
+    meta, levels, ctab, results, scenario = got['args']
+    k = got['kwargs']
+    pt = lang == 'pt'
+    assert meta['thresholds']['predictor'] == ix
+    assert scenario.endswith(f' · {ix}')
+    acc = k['accuracy']
+    assert acc['title'].endswith(f' · índice {ix}' if pt else f' · {ix} index')
+    assert acc['line'].startswith(f'Acerto geral ({ix}):' if pt else f'Overall hit rate ({ix}):')
+    fig = briefing.build_figure(meta, levels, ctab, results, scenario, None, None, lang, None, acc)
+    texts = [x.get_text() for x in fig.axes[0].texts]
+    import matplotlib.pyplot as plt
+
+    plt.close(fig)
+    rel = f'QUAL A CONFIABILIDADE?  ·  REGRA {ix}' if pt else f'HOW RELIABLE IS THIS?  ·  {ix} RULE'
+    rule = f'Atenção = {ix} ≥' if pt else f'Watch = {ix} ≥'
+    where = (
+        f'MAIOR NÍVEL NO HORIZONTE (ÍNDICE {ix})  ·  MUNICÍPIOS A ACOMPANHAR'
+        if pt
+        else f'HIGHEST LEVEL IN THE HORIZON ({ix} INDEX)  ·  MUNICIPALITIES TO WATCH'
+    )
+    assert rel in texts and where in texts and acc['title'].upper() in texts and acc['line'] in texts
+    assert any(t.startswith(rule) for t in texts)  # first line of the reliability paragraph
+    # the file name follows the language and the index
+    monkeypatch.setattr(PF.T, 'lang', lambda: lang)
+    name = PF.briefing_file_name(ix)
+    assert name.endswith(f'-{ix.lower()}.pdf') and name.startswith('briefing-' if pt else 'rs-corridor')
+
+
+def test_pdf_briefing_uses_the_edi_when_no_index_is_given():
+    """build_figure on thresholds without a predictor (no page selection) reads as the EDI."""
+    from floodwatch import briefing
+    from floodwatch.paths import FORECAST, ROOT, STUDY
+    from floodwatch.rules import run_rules
+
+    run = json.loads((FORECAST / 'latest.json').read_text(encoding='utf-8'))['run']
+    meta = json.loads((ROOT / run / 'metadata.json').read_text(encoding='utf-8'))
+    thr = {k: v for k, v in run_rules(meta)['EDI'].items() if k != 'index'}
+    results = json.loads((STUDY / 'results.json').read_text(encoding='utf-8'))
+    empty = pd.DataFrame(columns=['date', 'codarea', 'nome', 'corridors', 'level', 'VAL'])
+    ctab = pd.DataFrame(columns=['BR', 'date', 'level', 'n_att', 'n'])
+    fig = briefing.build_figure({**meta, 'thresholds': thr}, empty, ctab, results, 'Consensus', lang='en')
+    texts = [x.get_text() for x in fig.axes[0].texts]
+    import matplotlib.pyplot as plt
+
+    plt.close(fig)
+    assert 'HOW RELIABLE IS THIS?  ·  EDI RULE' in texts
+
+
+@pytest.mark.parametrize('page', ['page_forecast', 'page_study'])
+@pytest.mark.parametrize('lang', ['pt', 'en'])
+def test_both_pages_open_on_the_edi_with_the_same_selector_and_ix_api_opens_the_api(page, lang):
+    """Forecast and threshold-study pages: the same index selector (EDI, API), label and help text, EDI selected when
+    the page opens, ?ix=API opens the API."""
+    from streamlit.testing.v1 import AppTest
+
+    from floodwatch import ui_theme as T
+
+    key = '_ix' if page == 'page_forecast' else '_ix_study'
+    for query, expected in (({}, 'EDI'), ({'ix': 'API'}, 'API'), ({'ix': 'api'}, 'API'), ({'ix': 'XYZ'}, 'EDI')):
+        at = AppTest.from_string(f'from floodwatch import {page}\n{page}.render()\n', default_timeout=300)
+        at.session_state['lang'] = lang
+        for k, v in query.items():
+            at.query_params[k] = v
+        at.run()
+        assert not at.exception, [e.value for e in at.exception]
+        r = at.radio(key=key)
+        assert list(r.options) == ['EDI', 'API'] and r.value == expected, (query, r.value)
+        assert r.label == ('Índice de potencial de inundação' if lang == 'pt' else 'Flood-potential index')
+        assert r.help == T.INDEX_HELP[0 if lang == 'pt' else 1]
+
+
+def test_asked_index():
+    from floodwatch import ui_theme as T
+
+    assert T.INDICES == ['EDI', 'API'] and T.DEFAULT_INDEX == 'EDI'
+    assert T.asked_index(True, '') == 'EDI' and T.asked_index(True, 'API') == 'API'
+    assert T.asked_index(False, 'API') == 'EDI'  # a run without the API level opens on the EDI

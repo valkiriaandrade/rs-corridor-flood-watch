@@ -143,9 +143,9 @@ def render():
         return
     r0 = json.loads((S / 'results.json').read_text(encoding='utf-8'))
     has_api = 'API' in r0['final_thresholds_all_years'] and (S / 'level_lift_API.json').exists()
-    if '_ix_study' not in st.session_state:
-        st.session_state['_ix_study'] = 'API' if str(st.query_params.get('ix', '')) == 'API' and has_api else 'EDI'
-    ix = st.session_state['_ix_study'] if has_api else 'EDI'
+    if '_ix_study' not in st.session_state:  # EDI is the default; ?ix=API opens the API (as on the forecast page)
+        st.session_state['_ix_study'] = T.asked_index(has_api, st.query_params.get('ix', ''))
+    ix = st.session_state['_ix_study'] if has_api else T.DEFAULT_INDEX
     r, m, roc, tl, road, leads = load(str((S / 'results.json').stat().st_mtime), ix)
     best = ix
     fx = lambda v: fmt_index(v, best)
@@ -175,10 +175,11 @@ def render():
     if has_api:
         st.radio(
             tr('Índice de potencial de inundação', 'Flood-potential index'),
-            ['EDI', 'API'],
+            T.INDICES,
             key='_ix_study',
             horizontal=True,
             format_func={'EDI': 'EDI', 'API': 'API'}.get,
+            help=tr(*T.INDEX_HELP),
         )
         info = {
             'EDI': tr(
