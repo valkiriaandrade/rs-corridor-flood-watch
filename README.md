@@ -12,7 +12,9 @@ against gauged river floods, then applied every day to ECMWF and GFS forecasts.*
 Updated every day at about 17:10 Brasília time. Portuguese by default, English at
 [?lang=en](https://rs-corridor-flood-watch.streamlit.app/?lang=en).
 
-[![Corridor forecast page](docs/img/forecast.png)](https://rs-corridor-flood-watch.streamlit.app/)
+[![Corridor forecast page, PT-BR, EDI index selected](docs/img/forecast-pt.png)](https://rs-corridor-flood-watch.streamlit.app/)
+
+[![Corridor forecast page, English, EDI index selected](docs/img/forecast-en.png)](https://rs-corridor-flood-watch.streamlit.app/?lang=en)
 
 The April–May 2024 floods cut the main road links of Rio Grande do Sul for weeks. Beyond the human toll, they disrupted
 water, power, transport and the supply chains that depend on the state's highways. This project asks one operational
@@ -212,14 +214,16 @@ From top to bottom:
 
 - **Header badges:** model run times, last observed day and the rule in force (Watch / Warning thresholds and 3-day
   trigger).
-- **One filter bar:** flood-potential index (EDI first and default, `?ix=API` opens the API; API), weather model and day. The models are
+- **One filter bar:** flood-potential index (EDI first and default, then API; `?ix=API` opens the API; the same order,
+  default and help text on the threshold-study page and in the PDF briefing), weather model and day. Every number,
+  title and detail that depends on the index names it ("EDI index"). The models are
   Consensus (first and selected when the page opens, also in the PDF briefing; the lower level of ECMWF and GFS, with
   its definition in a "?" tooltip, as on its card), ECMWF, GFS, ECMWF ENS, GEFS and the multi-model consensus (below;
   its own "?" with the rule), in that order everywhere (cards, tables, chart legend), by name only (their accuracy is on the cards below); `?cen=` opens another model; the
   2024–2026 heavy-rain hit rate is in the help tooltip. Each day is the 24 h window ending at 09:00 Brasília time (12 UTC).
 - **Six accuracy cards** (the focus), under one line stating their window once ("Last 30 days · forecasts 1 to 3
-  days ahead"): per model, the **overall hit rate** (CSI) named next to the number, with its formula as a "?" tooltip
-  (hits ÷ (hits + false alarms + missed events)); **Detected** (of the observed events, how many were forecast) and
+  days ahead · EDI index", with the selected index): per model, the **overall hit rate** (CSI) named next to the
+  number, with its formula as a "?" tooltip (hits ÷ (hits + false alarms + missed events)); **Detected** (of the observed events, how many were forecast) and
   **False** (of the alerts issued, how many were not confirmed) on one line; the daily sparkline and the verified days
   in small text (events in the tooltip; "11 days*" marks a small sample, < 30 days; ⏳ "accumulating since <date>").
   The PDF briefing and *How we calculate* use the same names.
@@ -236,7 +240,8 @@ From top to bottom:
   before any switch.
 - **Current status and historical record**, right below the accuracy cards and above the map: one compact row of five
   equal-height cards that open on click (corridors at Warning and at Watch, affected municipalities, critical day,
-  historical hit rate). The historical card's details start with the record with observed rainfall (S2iD 2013–2024
+  historical hit rate, titled with the index: "Historical hit rate · EDI (observed rainfall)"), each details section
+  naming the index. The historical card's details start with the record with observed rainfall (S2iD 2013–2024
   out of sample, 2025 test) and add the river floods; on narrow screens the row wraps to three, then two per line, so
   the top of the map stays on the first screen (at 1920×1080, 437 of its 520 px).
 - **Map** (pydeck) with the municipality levels for the selected day, the three highways and public logistics
@@ -271,7 +276,8 @@ From top to bottom:
     - alarms without an official record or preliminary report within one day, per model, with a note that this
       share is naturally high and is not the false-alarm rate of the cards;
     - a collapsed list of all RS records (event and registration dates, COBRADE, in or out of a corridor).
-- **Executive briefing (PDF, A4, two pages):**
+- **Executive briefing (PDF, A4, two pages),** for the index selected on the page (EDI by default; select API for the
+  API version; the file name ends in `-edi` or `-api`), with the index named next to the rule and the accuracy numbers:
   - *page 1:* how the models are verifying now (30-day hit rate of the six models), bottom line per corridor, map,
     municipalities to watch, logistics references, model agreement and reliability;
   - *page 2:* the coming days, one row per 24 h window, with ECMWF/GFS rainfall, corridor levels, municipalities at
@@ -282,7 +288,8 @@ From top to bottom:
 ![Threshold study page](docs/img/study.png)
 
 - **Answer banner** and KPI cards (events, controls, out-of-sample detection, false alarms, TSS, 2025 test), each with
-  details. The index selector switches every number between EDI and API.
+  details. The index selector (EDI first and default, then API; `?ix=API` opens the API) switches every number between
+  the two indices.
 - **Tabs:**
   - *Predictor comparison:* ROC curves, the out-of-sample table and paired comparisons.
   - *Highway check:* documented road impacts.

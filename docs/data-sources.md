@@ -71,7 +71,8 @@ accumulated on the pavement, and "Chuva", rain).
 | `Codigo`, `Nome`, `RioNome`, `AreaDrenagem` | `ana_stations.csv` (ANA field names) | station code, station name, river name, drainage area (km²) |
 
 Code identifiers (variable names, internal table columns, and the dashboard's URL parameters `?dia=`, `?abrir=`,
-`?cen=`) are not translated either: renaming the URL parameters would break shared links.
+`?cen=`, `?ix=`) are not translated either: renaming the URL parameters would break shared links. `?ix=API` opens the
+forecast and threshold-study pages on the API; without it they open on the EDI, the default index.
 
 ## References
 1. Byun, H.-R.; Wilhite, D. A. (1999). Objective Quantification of Drought Severity and Duration. *Journal of Climate* 12(9):2747–2756. https://doi.org/10.1175/1520-0442(1999)012%3C2747:OQODSA%3E2.0.CO;2
