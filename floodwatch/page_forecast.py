@@ -1396,8 +1396,8 @@ def render():
     # index: EDI or API; runs made before the API was added only have the EDI
     rules = run_rules(meta)
     has_api = 'level_api' in df and 'API' in rules
-    if '_ix' not in st.session_state:  # API is the default; ?ix=EDI opens the EDI
-        st.session_state['_ix'] = 'EDI' if str(st.query_params.get('ix', '')) == 'EDI' or not has_api else 'API'
+    if '_ix' not in st.session_state:  # EDI is the default; ?ix=API opens the API
+        st.session_state['_ix'] = 'API' if str(st.query_params.get('ix', '')) == 'API' and has_api else 'EDI'
     ix = st.session_state['_ix'] if has_api else 'EDI'
     if ix == 'API':
         df = df.assign(level=df.level_api, VAL=df.API)
@@ -1466,16 +1466,16 @@ def render():
     if has_api:
         c0.radio(
             T.tr('Índice de potencial de inundação', 'Flood-potential index'),
-            ['API', 'EDI'],
+            ['EDI', 'API'],
             key='_ix',
             format_func=index_labels().get,
             horizontal=True,
             help=T.tr(
-                'API: índice de precipitação antecedente (Kohler & Linsley, 1951), memória de cerca de um mês. '
                 'EDI: Effective Drought Index (Byun & Wilhite, 1999), baseado na precipitação efetiva, memória de 365 dias. '
+                'API: índice de precipitação antecedente (Kohler & Linsley, 1951), memória de cerca de um mês. '
                 'Os dois são calculados com a chuva observada até o último dia MERGE e, depois, com a chuva prevista pelo modelo escolhido.',
-                'API: antecedent precipitation index (Kohler & Linsley, 1951), memory of about one month. '
                 'EDI: Effective Drought Index (Byun & Wilhite, 1999), based on effective precipitation, 365-day memory. '
+                'API: antecedent precipitation index (Kohler & Linsley, 1951), memory of about one month. '
                 'Both use observed rainfall up to the last MERGE day and then the rainfall forecast by the chosen model.',
             ),
         )
