@@ -1,39 +1,28 @@
 {
- "export_date": "2026-12-17",
+ "export_date": "2026-12-18",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-15",
+ "recent_from": "2026-12-16",
  "since_archive": {
-  "rs": 54,
+  "rs": 58,
   "corridor": 1
  },
  "statewide": [
   {
-   "protocol": "RS-F-4301859-13214-20261214",
-   "municipio": "Barra do Guarita",
-   "codarea": "4301859",
+   "protocol": "RS-F-4300307-13214-20261214",
+   "municipio": "Alecrim",
+   "codarea": "4300307",
    "date": "2026-12-14",
-   "registered": "2026-12-17",
+   "registered": "2026-12-18",
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
+   "lag_days": 4,
    "in_corridor": false
   },
   {
    "protocol": "RS-F-4303400-13214-20261214",
    "municipio": "Caiçara",
    "codarea": "4303400",
-   "date": "2026-12-14",
-   "registered": "2026-12-14",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 0,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4306007-13214-20261214",
-   "municipio": "Crissiumal",
-   "codarea": "4306007",
    "date": "2026-12-14",
    "registered": "2026-12-14",
    "cobrade": "13214",
@@ -50,6 +39,28 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 1,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4308052-13214-20261214",
+   "municipio": "Faxinalzinho",
+   "codarea": "4308052",
+   "date": "2026-12-14",
+   "registered": "2026-12-18",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 4,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4314498-13214-20261214",
+   "municipio": "Pinheirinho do Vale",
+   "codarea": "4314498",
+   "date": "2026-12-14",
+   "registered": "2026-12-17",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 3,
    "in_corridor": false
   },
   {
@@ -94,6 +105,17 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4323705-13214-20261214",
+   "municipio": "Vista Gaúcha",
+   "codarea": "4323705",
+   "date": "2026-12-14",
+   "registered": "2026-12-18",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 4,
    "in_corridor": false
   },
   {
@@ -204,6 +226,17 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 1,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4312203-13214-20261112",
+   "municipio": "Maximiliano de Almeida",
+   "codarea": "4312203",
+   "date": "2026-11-12",
+   "registered": "2026-11-18",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 6,
    "in_corridor": false
   },
   {
@@ -581,6 +614,17 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4320909-13214-20261104",
+   "municipio": "Tapejara",
+   "codarea": "4320909",
+   "date": "2026-11-04",
+   "registered": "2026-11-06",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4322186-13214-20261104",
    "municipio": "Tupanci do Sul",
    "codarea": "4322186",
@@ -700,17 +744,17 @@
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-18",
-  "to": "2026-12-17",
+  "from": "2026-10-19",
+  "to": "2026-12-18",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1197,
-   "share": 0.2281738467403736
+   "at_watch": 1207,
+   "share": 0.23008006099885628
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 865,
-   "share": 0.16488753335874953
+   "at_watch": 881,
+   "share": 0.16793747617232177
   }
  },
  "forecast_outcome": {
@@ -778,80 +822,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 978,
-    "without_record": 976,
-    "share": 0.9979550102249489
+    "alarms": 1006,
+    "without_record": 1004,
+    "share": 0.9980119284294234
    },
    "API": {
-    "alarms": 764,
-    "without_record": 763,
-    "share": 0.9986910994764397
+    "alarms": 784,
+    "without_record": 783,
+    "share": 0.9987244897959183
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 1019,
-    "without_record": 1017,
-    "share": 0.9980372914622179
+    "alarms": 1047,
+    "without_record": 1045,
+    "share": 0.9980897803247374
    },
    "API": {
-    "alarms": 808,
-    "without_record": 807,
-    "share": 0.9987623762376238
+    "alarms": 828,
+    "without_record": 827,
+    "share": 0.998792270531401
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 599,
-    "without_record": 599,
+    "alarms": 627,
+    "without_record": 627,
     "share": 1.0
    },
    "API": {
-    "alarms": 461,
-    "without_record": 461,
+    "alarms": 481,
+    "without_record": 481,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 586,
-    "without_record": 586,
+    "alarms": 614,
+    "without_record": 614,
     "share": 1.0
    },
    "API": {
-    "alarms": 477,
-    "without_record": 477,
+    "alarms": 497,
+    "without_record": 497,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 1045,
-    "without_record": 1043,
-    "share": 0.9980861244019139
+    "alarms": 1073,
+    "without_record": 1071,
+    "share": 0.9981360671015843
    },
    "API": {
-    "alarms": 865,
-    "without_record": 864,
-    "share": 0.9988439306358381
+    "alarms": 885,
+    "without_record": 884,
+    "share": 0.9988700564971752
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 590,
-    "without_record": 590,
+    "alarms": 618,
+    "without_record": 618,
     "share": 1.0
    },
    "API": {
-    "alarms": 478,
-    "without_record": 478,
+    "alarms": 498,
+    "without_record": 498,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-18",
-  "2026-12-17"
+  "2026-10-19",
+  "2026-12-18"
  ],
- "downloaded_utc": "2026-12-17T15:00:24.430205+00:00"
+ "downloaded_utc": "2026-12-18T15:00:31.550327+00:00"
 }
