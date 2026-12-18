@@ -571,7 +571,7 @@ def test_dashboard_page_renders_without_errors(page, lang):
 
 @pytest.mark.parametrize('lang', ['pt', 'en'])
 def test_forecast_page_models_indices_and_windows(lang):
-    """API is the default index, under its full label; every offered model and both indices render; the selector shows
+    """EDI is the default index, listed first, under its full label; every offered model and both indices render; the selector shows
     model names only; the accuracy cards (window stated once above them, overall hit rate, detected and false) and the
     detail section are drawn."""
     from streamlit.testing.v1 import AppTest
@@ -582,7 +582,8 @@ def test_forecast_page_models_indices_and_windows(lang):
     at.session_state['lang'] = lang
     at.run()
     assert not at.exception, [e.value for e in at.exception]
-    assert at.radio(key='_ix').value == 'API' and at.radio(key='_ix').options[0] == 'API'
+    # EDI listed first and selected when the page opens
+    assert at.radio(key='_ix').value == 'EDI' and list(at.radio(key='_ix').options) == ['EDI', 'API']
     assert at.radio(key='_ix').label == (
         'Índice de potencial de inundação' if lang == 'pt' else 'Flood-potential index'
     )
@@ -668,7 +669,7 @@ def test_forecast_page_models_indices_and_windows(lang):
         if v == 'Multi-model':  # its levels carry P and the number of systems (map tooltip, alert feed)
             text = ' '.join(m.value for m in at.markdown)
             assert ('Consenso multimodelo' if lang == 'pt' else 'Multi-model consensus') in text
-    at.radio(key='_ix').set_value('EDI').run()
+    at.radio(key='_ix').set_value('API').run()
     assert not at.exception, [e.value for e in at.exception]
     for w in ('common', 'all'):
         at.radio(key='_accwin').set_value(w).run()

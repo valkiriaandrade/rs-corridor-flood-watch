@@ -212,7 +212,7 @@ From top to bottom:
 
 - **Header badges:** model run times, last observed day and the rule in force (Watch / Warning thresholds and 3-day
   trigger).
-- **One filter bar:** flood-potential index (API first and default; EDI), weather model and day. The models are
+- **One filter bar:** flood-potential index (EDI first and default, `?ix=API` opens the API; API), weather model and day. The models are
   Consensus (first and selected when the page opens, also in the PDF briefing; the lower level of ECMWF and GFS, with
   its definition in a "?" tooltip, as on its card), ECMWF, GFS, ECMWF ENS, GEFS and the multi-model consensus (below;
   its own "?" with the rule), in that order everywhere (cards, tables, chart legend), by name only (their accuracy is on the cards below); `?cen=` opens another model; the
