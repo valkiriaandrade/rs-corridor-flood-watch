@@ -1,10 +1,10 @@
 {
- "export_date": "2026-12-18",
+ "export_date": "2026-12-19",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-16",
+ "recent_from": "2026-12-17",
  "since_archive": {
-  "rs": 58,
+  "rs": 60,
   "corridor": 1
  },
  "statewide": [
@@ -31,6 +31,17 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4306320-12200-20261214",
+   "municipio": "Derrubadas",
+   "codarea": "4306320",
+   "date": "2026-12-14",
+   "registered": "2026-12-18",
+   "cobrade": "12200",
+   "cobrade_label": "12200 - Enxurradas",
+   "lag_days": 4,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4307302-13214-20261214",
    "municipio": "Erval Seco",
    "codarea": "4307302",
@@ -53,6 +64,17 @@
    "in_corridor": false
   },
   {
+   "protocol": "RS-F-4312302-13214-20261214",
+   "municipio": "Miraguaí",
+   "codarea": "4312302",
+   "date": "2026-12-14",
+   "registered": "2026-12-18",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 4,
+   "in_corridor": false
+  },
+  {
    "protocol": "RS-F-4314498-13214-20261214",
    "municipio": "Pinheirinho do Vale",
    "codarea": "4314498",
@@ -64,20 +86,31 @@
    "in_corridor": false
   },
   {
-   "protocol": "RS-F-4321402-13214-20261214",
-   "municipio": "Tenente Portela",
-   "codarea": "4321402",
+   "protocol": "RS-F-4320602-13214-20261214",
+   "municipio": "Severiano de Almeida",
+   "codarea": "4320602",
    "date": "2026-12-14",
-   "registered": "2026-12-16",
+   "registered": "2026-12-18",
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
+   "lag_days": 4,
    "in_corridor": false
   },
   {
-   "protocol": "RS-F-4321907-13214-20261214",
-   "municipio": "Três Passos",
-   "codarea": "4321907",
+   "protocol": "RS-F-4319737-13214-20261214",
+   "municipio": "São Valério do Sul",
+   "codarea": "4319737",
+   "date": "2026-12-14",
+   "registered": "2026-12-18",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 4,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4321402-13214-20261214",
+   "municipio": "Tenente Portela",
+   "codarea": "4321402",
    "date": "2026-12-14",
    "registered": "2026-12-16",
    "cobrade": "13214",
@@ -116,17 +149,6 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 4,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4306734-13214-20261213",
-   "municipio": "Doutor Maurício Cardoso",
-   "codarea": "4306734",
-   "date": "2026-12-13",
-   "registered": "2026-12-16",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
    "in_corridor": false
   },
   {
@@ -744,17 +766,17 @@
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-19",
-  "to": "2026-12-18",
+  "from": "2026-10-20",
+  "to": "2026-12-19",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1207,
-   "share": 0.23008006099885628
+   "at_watch": 1217,
+   "share": 0.23198627525733892
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 881,
-   "share": 0.16793747617232177
+   "at_watch": 900,
+   "share": 0.1715592832634388
   }
  },
  "forecast_outcome": {
@@ -822,80 +844,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 1006,
-    "without_record": 1004,
-    "share": 0.9980119284294234
+    "alarms": 1041,
+    "without_record": 1039,
+    "share": 0.9980787704130644
    },
    "API": {
-    "alarms": 784,
-    "without_record": 783,
-    "share": 0.9987244897959183
+    "alarms": 804,
+    "without_record": 803,
+    "share": 0.9987562189054726
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 1047,
-    "without_record": 1045,
-    "share": 0.9980897803247374
+    "alarms": 1082,
+    "without_record": 1080,
+    "share": 0.9981515711645101
    },
    "API": {
-    "alarms": 828,
-    "without_record": 827,
-    "share": 0.998792270531401
+    "alarms": 848,
+    "without_record": 847,
+    "share": 0.9988207547169812
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 627,
-    "without_record": 627,
+    "alarms": 668,
+    "without_record": 668,
     "share": 1.0
    },
    "API": {
-    "alarms": 481,
-    "without_record": 481,
+    "alarms": 504,
+    "without_record": 504,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 614,
-    "without_record": 614,
+    "alarms": 662,
+    "without_record": 662,
     "share": 1.0
    },
    "API": {
-    "alarms": 497,
-    "without_record": 497,
+    "alarms": 540,
+    "without_record": 540,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 1073,
-    "without_record": 1071,
-    "share": 0.9981360671015843
+    "alarms": 1115,
+    "without_record": 1113,
+    "share": 0.9982062780269059
    },
    "API": {
-    "alarms": 885,
-    "without_record": 884,
-    "share": 0.9988700564971752
+    "alarms": 929,
+    "without_record": 928,
+    "share": 0.9989235737351991
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 618,
-    "without_record": 618,
+    "alarms": 660,
+    "without_record": 660,
     "share": 1.0
    },
    "API": {
-    "alarms": 498,
-    "without_record": 498,
+    "alarms": 528,
+    "without_record": 528,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-19",
-  "2026-12-18"
+  "2026-10-20",
+  "2026-12-19"
  ],
- "downloaded_utc": "2026-12-18T15:00:31.550327+00:00"
+ "downloaded_utc": "2026-12-19T15:01:02.074028+00:00"
 }
