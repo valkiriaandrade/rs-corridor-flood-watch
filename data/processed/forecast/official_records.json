@@ -1,8 +1,8 @@
 {
- "export_date": "2026-12-19",
+ "export_date": "2026-12-20",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-17",
+ "recent_from": "2026-12-18",
  "since_archive": {
   "rs": 60,
   "corridor": 1
@@ -766,17 +766,17 @@
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-20",
-  "to": "2026-12-19",
+  "from": "2026-10-21",
+  "to": "2026-12-20",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1217,
-   "share": 0.23198627525733892
+   "at_watch": 1227,
+   "share": 0.2338924895158216
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 900,
-   "share": 0.1715592832634388
+   "at_watch": 919,
+   "share": 0.17518109035455584
   }
  },
  "forecast_outcome": {
@@ -844,80 +844,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 1041,
-    "without_record": 1039,
-    "share": 0.9980787704130644
+    "alarms": 1070,
+    "without_record": 1068,
+    "share": 0.9981308411214953
    },
    "API": {
-    "alarms": 804,
-    "without_record": 803,
-    "share": 0.9987562189054726
+    "alarms": 823,
+    "without_record": 822,
+    "share": 0.9987849331713244
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 1082,
-    "without_record": 1080,
-    "share": 0.9981515711645101
+    "alarms": 1111,
+    "without_record": 1109,
+    "share": 0.9981998199819982
    },
    "API": {
-    "alarms": 848,
-    "without_record": 847,
-    "share": 0.9988207547169812
+    "alarms": 867,
+    "without_record": 866,
+    "share": 0.9988465974625144
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 668,
-    "without_record": 668,
+    "alarms": 697,
+    "without_record": 697,
     "share": 1.0
    },
    "API": {
-    "alarms": 504,
-    "without_record": 504,
+    "alarms": 523,
+    "without_record": 523,
     "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 662,
-    "without_record": 662,
+    "alarms": 691,
+    "without_record": 691,
     "share": 1.0
    },
    "API": {
-    "alarms": 540,
-    "without_record": 540,
+    "alarms": 559,
+    "without_record": 559,
     "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 1115,
-    "without_record": 1113,
-    "share": 0.9982062780269059
+    "alarms": 1144,
+    "without_record": 1142,
+    "share": 0.9982517482517482
    },
    "API": {
-    "alarms": 929,
-    "without_record": 928,
-    "share": 0.9989235737351991
+    "alarms": 948,
+    "without_record": 947,
+    "share": 0.9989451476793249
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 660,
-    "without_record": 660,
+    "alarms": 689,
+    "without_record": 689,
     "share": 1.0
    },
    "API": {
-    "alarms": 528,
-    "without_record": 528,
+    "alarms": 547,
+    "without_record": 547,
     "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-20",
-  "2026-12-19"
+  "2026-10-21",
+  "2026-12-20"
  ],
- "downloaded_utc": "2026-12-19T15:01:02.074028+00:00"
+ "downloaded_utc": "2026-12-20T15:00:44.360148+00:00"
 }
