@@ -1,24 +1,13 @@
 {
- "export_date": "2026-12-21",
+ "export_date": "2026-12-22",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-19",
+ "recent_from": "2026-12-20",
  "since_archive": {
-  "rs": 62,
+  "rs": 60,
   "corridor": 2
  },
  "statewide": [
-  {
-   "protocol": "RS-F-4300307-13214-20261214",
-   "municipio": "Alecrim",
-   "codarea": "4300307",
-   "date": "2026-12-14",
-   "registered": "2026-12-18",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 4,
-   "in_corridor": false
-  },
   {
    "protocol": "RS-F-4303400-13214-20261214",
    "municipio": "Caiçara",
@@ -28,17 +17,6 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 0,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4306320-12200-20261214",
-   "municipio": "Derrubadas",
-   "codarea": "4306320",
-   "date": "2026-12-14",
-   "registered": "2026-12-18",
-   "cobrade": "12200",
-   "cobrade_label": "12200 - Enxurradas",
-   "lag_days": 4,
    "in_corridor": false
   },
   {
@@ -83,17 +61,6 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 4,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4314498-13214-20261214",
-   "municipio": "Pinheirinho do Vale",
-   "codarea": "4314498",
-   "date": "2026-12-14",
-   "registered": "2026-12-17",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 3,
    "in_corridor": false
   },
   {
@@ -174,17 +141,6 @@
    "in_corridor": false
   },
   {
-   "protocol": "RS-F-4319307-13214-20261213",
-   "municipio": "São Paulo das Missões",
-   "codarea": "4319307",
-   "date": "2026-12-13",
-   "registered": "2026-12-21",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 8,
-   "in_corridor": false
-  },
-  {
    "protocol": "RS-F-4318002-12100-20261128",
    "municipio": "São Borja",
    "codarea": "4318002",
@@ -243,6 +199,17 @@
    "protocol": "RS-F-4307203-13214-20261122",
    "municipio": "Erval Grande",
    "codarea": "4307203",
+   "date": "2026-11-22",
+   "registered": "2026-11-24",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4320602-13214-20261122",
+   "municipio": "Severiano de Almeida",
+   "codarea": "4320602",
    "date": "2026-11-22",
    "registered": "2026-11-24",
    "cobrade": "13214",
@@ -523,6 +490,17 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 5,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4310462-13214-20261104",
+   "municipio": "Ipiranga do Sul",
+   "codarea": "4310462",
+   "date": "2026-11-04",
+   "registered": "2026-11-06",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 2,
    "in_corridor": false
   },
   {
@@ -999,17 +977,17 @@
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-22",
-  "to": "2026-12-21",
+  "from": "2026-10-23",
+  "to": "2026-12-22",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1238,
-   "share": 0.2359893252001525
+   "at_watch": 1262,
+   "share": 0.24056423942051086
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 932,
-   "share": 0.1776591688905833
+   "at_watch": 952,
+   "share": 0.18147159740754862
   }
  },
  "forecast_outcome": {
@@ -1077,80 +1055,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 1098,
-    "without_record": 1095,
-    "share": 0.9972677595628415
+    "alarms": 1125,
+    "without_record": 1122,
+    "share": 0.9973333333333333
    },
    "API": {
-    "alarms": 836,
-    "without_record": 834,
-    "share": 0.9976076555023924
+    "alarms": 841,
+    "without_record": 839,
+    "share": 0.9976218787158145
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 1140,
-    "without_record": 1137,
-    "share": 0.9973684210526316
+    "alarms": 1167,
+    "without_record": 1164,
+    "share": 0.9974293059125964
    },
    "API": {
-    "alarms": 880,
-    "without_record": 878,
-    "share": 0.9977272727272727
+    "alarms": 885,
+    "without_record": 883,
+    "share": 0.9977401129943503
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 725,
-    "without_record": 724,
-    "share": 0.9986206896551724
+    "alarms": 752,
+    "without_record": 751,
+    "share": 0.9986702127659575
    },
    "API": {
-    "alarms": 536,
-    "without_record": 535,
-    "share": 0.9981343283582089
+    "alarms": 541,
+    "without_record": 540,
+    "share": 0.9981515711645101
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 719,
-    "without_record": 718,
-    "share": 0.9986091794158554
+    "alarms": 746,
+    "without_record": 745,
+    "share": 0.9986595174262735
    },
    "API": {
-    "alarms": 572,
-    "without_record": 571,
-    "share": 0.9982517482517482
+    "alarms": 577,
+    "without_record": 576,
+    "share": 0.9982668977469671
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 1172,
-    "without_record": 1169,
-    "share": 0.9974402730375427
+    "alarms": 1200,
+    "without_record": 1197,
+    "share": 0.9975
    },
    "API": {
-    "alarms": 961,
-    "without_record": 958,
-    "share": 0.9968782518210197
+    "alarms": 966,
+    "without_record": 963,
+    "share": 0.9968944099378882
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 717,
-    "without_record": 716,
-    "share": 0.99860529986053
+    "alarms": 744,
+    "without_record": 743,
+    "share": 0.9986559139784946
    },
    "API": {
-    "alarms": 560,
-    "without_record": 559,
-    "share": 0.9982142857142857
+    "alarms": 565,
+    "without_record": 564,
+    "share": 0.9982300884955753
    }
   }
  },
  "registration_period": [
-  "2026-10-22",
-  "2026-12-21"
+  "2026-10-23",
+  "2026-12-22"
  ],
- "downloaded_utc": "2026-12-21T15:00:36.413415+00:00"
+ "downloaded_utc": "2026-12-22T15:00:30.250127+00:00"
 }
