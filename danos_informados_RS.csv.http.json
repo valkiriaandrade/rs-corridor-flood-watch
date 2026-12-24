@@ -1,0 +1,18 @@
+{
+ "url": "https://s2id.mi.gov.br/paginas/relatorios/",
+ "report": "Relat\u00f3rio Gerencial - Danos informados",
+ "uf": "RS",
+ "cobrade": [
+  "12100",
+  "12200",
+  "12300",
+  "13214"
+ ],
+ "registration_period": [
+  "2026-10-25",
+  "2026-12-24"
+ ],
+ "downloaded_at_utc": "2026-12-24T15:00:38.983848+00:00",
+ "bytes": 17578,
+ "sha256": "b77853c92f080dc07bc7720112693bea6cfd29207c9d30c31db3bcb8caa085ef"
+}
