@@ -1,11 +1,11 @@
 {
- "export_date": "2026-12-22",
+ "export_date": "2026-12-24",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-20",
+ "recent_from": "2026-12-22",
  "since_archive": {
-  "rs": 60,
-  "corridor": 2
+  "rs": 53,
+  "corridor": 1
  },
  "statewide": [
   {
@@ -20,50 +20,6 @@
    "in_corridor": false
   },
   {
-   "protocol": "RS-F-4307302-13214-20261214",
-   "municipio": "Erval Seco",
-   "codarea": "4307302",
-   "date": "2026-12-14",
-   "registered": "2026-12-15",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 1,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4308052-13214-20261214",
-   "municipio": "Faxinalzinho",
-   "codarea": "4308052",
-   "date": "2026-12-14",
-   "registered": "2026-12-18",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 4,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4311429-13214-20261214",
-   "municipio": "Lajeado do Bugre",
-   "codarea": "4311429",
-   "date": "2026-12-14",
-   "registered": "2026-12-20",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 6,
-   "in_corridor": true
-  },
-  {
-   "protocol": "RS-F-4312302-13214-20261214",
-   "municipio": "Miraguaí",
-   "codarea": "4312302",
-   "date": "2026-12-14",
-   "registered": "2026-12-18",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 4,
-   "in_corridor": false
-  },
-  {
    "protocol": "RS-F-4320602-13214-20261214",
    "municipio": "Severiano de Almeida",
    "codarea": "4320602",
@@ -75,28 +31,6 @@
    "in_corridor": false
   },
   {
-   "protocol": "RS-F-4319737-13214-20261214",
-   "municipio": "São Valério do Sul",
-   "codarea": "4319737",
-   "date": "2026-12-14",
-   "registered": "2026-12-18",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 4,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4321402-13214-20261214",
-   "municipio": "Tenente Portela",
-   "codarea": "4321402",
-   "date": "2026-12-14",
-   "registered": "2026-12-16",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": false
-  },
-  {
    "protocol": "RS-F-4323101-13214-20261214",
    "municipio": "Vicente Dutra",
    "codarea": "4323101",
@@ -105,28 +39,6 @@
    "cobrade": "13214",
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 2,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4323507-13214-20261214",
-   "municipio": "Vista Alegre",
-   "codarea": "4323507",
-   "date": "2026-12-14",
-   "registered": "2026-12-16",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4323705-13214-20261214",
-   "municipio": "Vista Gaúcha",
-   "codarea": "4323705",
-   "date": "2026-12-14",
-   "registered": "2026-12-18",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 4,
    "in_corridor": false
   },
   {
@@ -149,6 +61,17 @@
    "cobrade": "12100",
    "cobrade_label": "12100 - Inundações",
    "lag_days": 2,
+   "in_corridor": false
+  },
+  {
+   "protocol": "RS-F-4305603-13214-20261124",
+   "municipio": "Colorado",
+   "codarea": "4305603",
+   "date": "2026-11-24",
+   "registered": "2026-11-25",
+   "cobrade": "13214",
+   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
+   "lag_days": 1,
    "in_corridor": false
   },
   {
@@ -689,231 +612,9 @@
    "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
    "lag_days": 2,
    "in_corridor": false
-  },
-  {
-   "protocol": "RS-F-4303400-13214-20261024",
-   "municipio": "Caiçara",
-   "codarea": "4303400",
-   "date": "2026-10-24",
-   "registered": "2026-10-26",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 2,
-   "in_corridor": false
   }
  ],
  "corridor": [
-  {
-   "protocol": "RS-F-4311429-13214-20261214",
-   "codarea": "4311429",
-   "nome": "Lajeado do Bugre",
-   "corridors": "386",
-   "date": "2026-12-14",
-   "registered": "2026-12-20",
-   "cobrade": "13214",
-   "archived": true,
-   "recent": false,
-   "observed": {
-    "rain_mm": 51.9,
-    "P3": 56.5,
-    "EDI": 0,
-    "API": 1
-   },
-   "forecast": {
-    "Consensus": {
-     "1": {
-      "EDI": 0,
-      "API": 0
-     },
-     "3": {
-      "EDI": 0,
-      "API": 0
-     }
-    },
-    "ECMWF": {
-     "1": {
-      "EDI": 0,
-      "API": 0
-     },
-     "2": {
-      "EDI": 0,
-      "API": 0
-     },
-     "3": {
-      "EDI": 0,
-      "API": 0
-     }
-    },
-    "GFS": {
-     "1": {
-      "EDI": 0,
-      "API": 0
-     },
-     "3": {
-      "EDI": 1,
-      "API": 2
-     }
-    },
-    "ECMWF ENS": {
-     "1": {
-      "EDI": 0,
-      "API": 0,
-      "p": {
-       "EDI": [
-        0.0,
-        0.0
-       ],
-       "API": [
-        0.06,
-        0.0
-       ]
-      }
-     },
-     "2": {
-      "EDI": 0,
-      "API": 0,
-      "p": {
-       "EDI": [
-        0.1,
-        0.0
-       ],
-       "API": [
-        0.18,
-        0.02
-       ]
-      }
-     },
-     "3": {
-      "EDI": 1,
-      "API": 1,
-      "p": {
-       "EDI": [
-        0.54,
-        0.02
-       ],
-       "API": [
-        0.6,
-        0.12
-       ]
-      }
-     }
-    },
-    "GEFS": {
-     "1": {
-      "EDI": 0,
-      "API": 0,
-      "p": {
-       "EDI": [
-        0.0,
-        0.0
-       ],
-       "API": [
-        0.032,
-        0.0
-       ]
-      }
-     },
-     "2": {
-      "EDI": 0,
-      "API": 1,
-      "p": {
-       "EDI": [
-        0.419,
-        0.0
-       ],
-       "API": [
-        0.677,
-        0.0
-       ]
-      }
-     },
-     "3": {
-      "EDI": 1,
-      "API": 1,
-      "p": {
-       "EDI": [
-        0.839,
-        0.065
-       ],
-       "API": [
-        0.935,
-        0.226
-       ]
-      }
-     }
-    },
-    "Multi-model": {
-     "1": {
-      "EDI": 0,
-      "API": 0,
-      "p": {
-       "EDI": [
-        0.0,
-        0.0
-       ],
-       "API": [
-        0.023,
-        0.0
-       ]
-      }
-     },
-     "2": {
-      "EDI": 0,
-      "API": 0,
-      "p": {
-       "EDI": [
-        0.173,
-        0.0
-       ],
-       "API": [
-        0.286,
-        0.007
-       ]
-      }
-     },
-     "3": {
-      "EDI": 1,
-      "API": 1,
-      "p": {
-       "EDI": [
-        0.595,
-        0.021
-       ],
-       "API": [
-        0.634,
-        0.336
-       ]
-      }
-     }
-    }
-   },
-   "outcome": {
-    "Consensus": {
-     "EDI": "missed",
-     "API": "missed"
-    },
-    "ECMWF": {
-     "EDI": "missed",
-     "API": "missed"
-    },
-    "GFS": {
-     "EDI": "missed",
-     "API": "missed"
-    },
-    "ECMWF ENS": {
-     "EDI": "missed",
-     "API": "missed"
-    },
-    "GEFS": {
-     "EDI": "missed",
-     "API": "missed"
-    },
-    "Multi-model": {
-     "EDI": "missed",
-     "API": "missed"
-    }
-   }
-  },
   {
    "protocol": "RS-F-4317756-13214-20261104",
    "codarea": "4317756",
@@ -968,86 +669,86 @@
  ],
  "observed_rule": {
   "EDI": {
-   "records": 2,
+   "records": 1,
    "at_watch": 1
   },
   "API": {
-   "records": 2,
-   "at_watch": 2
+   "records": 1,
+   "at_watch": 1
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-23",
-  "to": "2026-12-23",
+  "from": "2026-10-25",
+  "to": "2026-12-24",
   "EDI": {
-   "municipality_days": 5332,
-   "at_watch": 1299,
-   "share": 0.24362340585146286
+   "municipality_days": 5246,
+   "at_watch": 1302,
+   "share": 0.24818909645444148
   },
   "API": {
-   "municipality_days": 5332,
-   "at_watch": 971,
-   "share": 0.1821080270067517
+   "municipality_days": 5246,
+   "at_watch": 991,
+   "share": 0.18890583301563096
   }
  },
  "forecast_outcome": {
   "Consensus": {
    "EDI": {
-    "records": 2,
+    "records": 1,
     "hits": 1
    },
    "API": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    }
   },
   "ECMWF": {
    "EDI": {
-    "records": 2,
+    "records": 1,
     "hits": 1
    },
    "API": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    }
   },
   "GFS": {
    "EDI": {
-    "records": 2,
+    "records": 1,
     "hits": 1
    },
    "API": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    },
    "API": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    }
   },
   "GEFS": {
    "EDI": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    },
    "API": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    }
   },
   "Multi-model": {
    "EDI": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    },
    "API": {
-    "records": 1,
+    "records": 0,
     "hits": 0
    }
   }
@@ -1055,80 +756,80 @@
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 1125,
-    "without_record": 1122,
-    "share": 0.9973333333333333
+    "alarms": 1196,
+    "without_record": 1194,
+    "share": 0.9983277591973244
    },
    "API": {
-    "alarms": 841,
-    "without_record": 839,
-    "share": 0.9976218787158145
+    "alarms": 880,
+    "without_record": 879,
+    "share": 0.9988636363636364
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 1167,
-    "without_record": 1164,
-    "share": 0.9974293059125964
+    "alarms": 1242,
+    "without_record": 1240,
+    "share": 0.998389694041868
    },
    "API": {
-    "alarms": 885,
-    "without_record": 883,
-    "share": 0.9977401129943503
+    "alarms": 927,
+    "without_record": 926,
+    "share": 0.9989212513484358
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 752,
-    "without_record": 751,
-    "share": 0.9986702127659575
+    "alarms": 827,
+    "without_record": 827,
+    "share": 1.0
    },
    "API": {
-    "alarms": 541,
-    "without_record": 540,
-    "share": 0.9981515711645101
+    "alarms": 582,
+    "without_record": 582,
+    "share": 1.0
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 746,
-    "without_record": 745,
-    "share": 0.9986595174262735
+    "alarms": 819,
+    "without_record": 819,
+    "share": 1.0
    },
    "API": {
-    "alarms": 577,
-    "without_record": 576,
-    "share": 0.9982668977469671
+    "alarms": 617,
+    "without_record": 617,
+    "share": 1.0
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 1200,
-    "without_record": 1197,
-    "share": 0.9975
+    "alarms": 1281,
+    "without_record": 1279,
+    "share": 0.9984387197501952
    },
    "API": {
-    "alarms": 966,
-    "without_record": 963,
-    "share": 0.9968944099378882
+    "alarms": 1016,
+    "without_record": 1015,
+    "share": 0.9990157480314961
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 744,
-    "without_record": 743,
-    "share": 0.9986559139784946
+    "alarms": 816,
+    "without_record": 816,
+    "share": 1.0
    },
    "API": {
-    "alarms": 565,
-    "without_record": 564,
-    "share": 0.9982300884955753
+    "alarms": 604,
+    "without_record": 604,
+    "share": 1.0
    }
   }
  },
  "registration_period": [
-  "2026-10-23",
-  "2026-12-22"
+  "2026-10-25",
+  "2026-12-24"
  ],
- "downloaded_utc": "2026-12-22T15:00:30.250127+00:00"
+ "downloaded_utc": "2026-12-24T15:00:38.983848+00:00"
 }
