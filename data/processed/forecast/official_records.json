@@ -679,16 +679,16 @@
  },
  "observed_base_rate": {
   "from": "2026-10-25",
-  "to": "2026-12-26",
+  "to": "2026-12-27",
   "EDI": {
-   "municipality_days": 5418,
-   "at_watch": 1407,
-   "share": 0.2596899224806202
+   "municipality_days": 5504,
+   "at_watch": 1480,
+   "share": 0.2688953488372093
   },
   "API": {
-   "municipality_days": 5418,
-   "at_watch": 1078,
-   "share": 0.19896640826873385
+   "municipality_days": 5504,
+   "at_watch": 1118,
+   "share": 0.203125
   }
  },
  "forecast_outcome": {

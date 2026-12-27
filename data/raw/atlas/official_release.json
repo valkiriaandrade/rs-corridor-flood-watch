@@ -1,10 +1,10 @@
 {
- "checked_utc": "2026-12-20T23:45:00.847813+00:00",
+ "checked_utc": "2026-12-27T23:58:23.752182+00:00",
  "file": "BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.csv",
  "released": "2026-08-06",
  "coverage_end": "2025-12-31",
  "records_loaded": 829,
  "loaded_utc": "2026-11-05T17:41:41.022004+00:00",
- "s2id_checked_utc": "2026-12-26T23:57:33.614408+00:00",
+ "s2id_checked_utc": "2026-12-27T23:58:24.881839+00:00",
  "s2id_corridor_records": 1
 }
