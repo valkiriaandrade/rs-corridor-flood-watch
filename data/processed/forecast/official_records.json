@@ -1,23 +1,23 @@
 {
- "export_date": "2026-12-30",
+ "export_date": "2026-12-31",
  "archive_start": "2026-11-04",
  "lag_days_median": 2.0,
- "recent_from": "2026-12-28",
+ "recent_from": "2026-12-29",
  "since_archive": {
   "rs": 60,
-  "corridor": 3
+  "corridor": 4
  },
  "statewide": [
   {
-   "protocol": "RS-F-4311502-13214-20261228",
-   "municipio": "Lavras do Sul",
-   "codarea": "4311502",
-   "date": "2026-12-28",
-   "registered": "2026-12-28",
-   "cobrade": "13214",
-   "cobrade_label": "13214 - Tempestade Local/Convectiva - Chuvas Intensas",
-   "lag_days": 0,
-   "in_corridor": false
+   "protocol": "RS-F-4300406-12100-20261227",
+   "municipio": "Alegrete",
+   "codarea": "4300406",
+   "date": "2026-12-27",
+   "registered": "2026-12-31",
+   "cobrade": "12100",
+   "cobrade_label": "12100 - Inundações",
+   "lag_days": 4,
+   "in_corridor": true
   },
   {
    "protocol": "RS-F-4315305-12100-20261226",
@@ -693,6 +693,225 @@
  ],
  "corridor": [
   {
+   "protocol": "RS-F-4300406-12100-20261227",
+   "codarea": "4300406",
+   "nome": "Alegrete",
+   "corridors": "290",
+   "date": "2026-12-27",
+   "registered": "2026-12-31",
+   "cobrade": "12100",
+   "archived": true,
+   "recent": false,
+   "observed": {
+    "rain_mm": 18.9,
+    "P3": 105.2,
+    "EDI": 1,
+    "API": 2
+   },
+   "forecast": {
+    "Consensus": {
+     "1": {
+      "EDI": 1,
+      "API": 2
+     },
+     "2": {
+      "EDI": 1,
+      "API": 2
+     },
+     "3": {
+      "EDI": 1,
+      "API": 1
+     }
+    },
+    "ECMWF": {
+     "1": {
+      "EDI": 1,
+      "API": 2
+     },
+     "2": {
+      "EDI": 1,
+      "API": 2
+     },
+     "3": {
+      "EDI": 1,
+      "API": 2
+     }
+    },
+    "GFS": {
+     "1": {
+      "EDI": 1,
+      "API": 2
+     },
+     "2": {
+      "EDI": 1,
+      "API": 2
+     },
+     "3": {
+      "EDI": 1,
+      "API": 1
+     }
+    },
+    "ECMWF ENS": {
+     "1": {
+      "EDI": 1,
+      "API": 2,
+      "p": {
+       "EDI": [
+        1.0,
+        0.0
+       ],
+       "API": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "2": {
+      "EDI": 1,
+      "API": 2,
+      "p": {
+       "EDI": [
+        1.0,
+        0.0
+       ],
+       "API": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "3": {
+      "EDI": 1,
+      "API": 2,
+      "p": {
+       "EDI": [
+        1.0,
+        0.0
+       ],
+       "API": [
+        1.0,
+        0.98
+       ]
+      }
+     }
+    },
+    "GEFS": {
+     "1": {
+      "EDI": 1,
+      "API": 2,
+      "p": {
+       "EDI": [
+        1.0,
+        0.0
+       ],
+       "API": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "2": {
+      "EDI": 1,
+      "API": 2,
+      "p": {
+       "EDI": [
+        1.0,
+        0.0
+       ],
+       "API": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "3": {
+      "EDI": 1,
+      "API": 1,
+      "p": {
+       "EDI": [
+        0.839,
+        0.0
+       ],
+       "API": [
+        1.0,
+        0.226
+       ]
+      }
+     }
+    },
+    "Multi-model": {
+     "1": {
+      "EDI": 1,
+      "API": 2,
+      "p": {
+       "EDI": [
+        1.0,
+        0.0
+       ],
+       "API": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "2": {
+      "EDI": 1,
+      "API": 2,
+      "p": {
+       "EDI": [
+        1.0,
+        0.0
+       ],
+       "API": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "3": {
+      "EDI": 1,
+      "API": 2,
+      "p": {
+       "EDI": [
+        0.96,
+        0.0
+       ],
+       "API": [
+        1.0,
+        0.551
+       ]
+      }
+     }
+    }
+   },
+   "outcome": {
+    "Consensus": {
+     "EDI": "hit",
+     "API": "hit"
+    },
+    "ECMWF": {
+     "EDI": "hit",
+     "API": "hit"
+    },
+    "GFS": {
+     "EDI": "hit",
+     "API": "hit"
+    },
+    "ECMWF ENS": {
+     "EDI": "hit",
+     "API": "hit"
+    },
+    "GEFS": {
+     "EDI": "hit",
+     "API": "hit"
+    },
+    "Multi-model": {
+     "EDI": "hit",
+     "API": "hit"
+    }
+   }
+  },
+  {
    "protocol": "RS-F-4311007-13214-20261225",
    "codarea": "4311007",
    "nome": "Jaguarão",
@@ -1184,167 +1403,167 @@
  ],
  "observed_rule": {
   "EDI": {
-   "records": 3,
-   "at_watch": 3
+   "records": 4,
+   "at_watch": 4
   },
   "API": {
-   "records": 3,
-   "at_watch": 3
+   "records": 4,
+   "at_watch": 4
   }
  },
  "observed_base_rate": {
-  "from": "2026-10-31",
-  "to": "2026-12-30",
+  "from": "2026-11-01",
+  "to": "2026-12-31",
   "EDI": {
    "municipality_days": 5246,
-   "at_watch": 1628,
-   "share": 0.310331681280976
+   "at_watch": 1708,
+   "share": 0.32558139534883723
   },
   "API": {
    "municipality_days": 5246,
-   "at_watch": 1283,
-   "share": 0.24456728936332445
+   "at_watch": 1365,
+   "share": 0.2601982462828822
   }
  },
  "forecast_outcome": {
   "Consensus": {
    "EDI": {
-    "records": 3,
-    "hits": 2
+    "records": 4,
+    "hits": 3
    },
    "API": {
-    "records": 2,
-    "hits": 1
+    "records": 3,
+    "hits": 2
    }
   },
   "ECMWF": {
+   "EDI": {
+    "records": 4,
+    "hits": 3
+   },
+   "API": {
+    "records": 3,
+    "hits": 2
+   }
+  },
+  "GFS": {
+   "EDI": {
+    "records": 4,
+    "hits": 4
+   },
+   "API": {
+    "records": 3,
+    "hits": 3
+   }
+  },
+  "ECMWF ENS": {
    "EDI": {
     "records": 3,
     "hits": 2
    },
    "API": {
-    "records": 2,
-    "hits": 1
+    "records": 3,
+    "hits": 2
    }
   },
-  "GFS": {
+  "GEFS": {
    "EDI": {
     "records": 3,
     "hits": 3
    },
    "API": {
-    "records": 2,
+    "records": 3,
     "hits": 2
-   }
-  },
-  "ECMWF ENS": {
-   "EDI": {
-    "records": 2,
-    "hits": 1
-   },
-   "API": {
-    "records": 2,
-    "hits": 1
-   }
-  },
-  "GEFS": {
-   "EDI": {
-    "records": 2,
-    "hits": 2
-   },
-   "API": {
-    "records": 2,
-    "hits": 1
    }
   },
   "Multi-model": {
    "EDI": {
-    "records": 2,
-    "hits": 1
+    "records": 3,
+    "hits": 2
    },
    "API": {
-    "records": 2,
-    "hits": 1
+    "records": 3,
+    "hits": 2
    }
   }
  },
  "alarms_without_record": {
   "Consensus": {
    "EDI": {
-    "alarms": 1558,
-    "without_record": 1553,
-    "share": 0.996790757381258
+    "alarms": 1638,
+    "without_record": 1630,
+    "share": 0.9951159951159951
    },
    "API": {
-    "alarms": 1156,
-    "without_record": 1152,
-    "share": 0.9965397923875432
+    "alarms": 1241,
+    "without_record": 1234,
+    "share": 0.9943593875906527
    }
   },
   "ECMWF": {
    "EDI": {
-    "alarms": 1627,
-    "without_record": 1622,
-    "share": 0.9969268592501537
+    "alarms": 1708,
+    "without_record": 1700,
+    "share": 0.9953161592505855
    },
    "API": {
-    "alarms": 1221,
-    "without_record": 1217,
-    "share": 0.9967239967239967
+    "alarms": 1306,
+    "without_record": 1299,
+    "share": 0.9946401225114855
    }
   },
   "ECMWF ENS": {
    "EDI": {
-    "alarms": 1210,
-    "without_record": 1207,
-    "share": 0.9975206611570248
+    "alarms": 1290,
+    "without_record": 1284,
+    "share": 0.9953488372093023
    },
    "API": {
-    "alarms": 884,
-    "without_record": 881,
-    "share": 0.996606334841629
+    "alarms": 969,
+    "without_record": 963,
+    "share": 0.9938080495356038
    }
   },
   "GEFS": {
    "EDI": {
-    "alarms": 1183,
-    "without_record": 1178,
-    "share": 0.9957734573119188
+    "alarms": 1263,
+    "without_record": 1255,
+    "share": 0.9936658749010293
    },
    "API": {
-    "alarms": 890,
-    "without_record": 886,
-    "share": 0.9955056179775281
+    "alarms": 974,
+    "without_record": 967,
+    "share": 0.9928131416837782
    }
   },
   "GFS": {
    "EDI": {
-    "alarms": 1650,
-    "without_record": 1642,
-    "share": 0.9951515151515151
+    "alarms": 1730,
+    "without_record": 1719,
+    "share": 0.9936416184971099
    },
    "API": {
-    "alarms": 1309,
-    "without_record": 1302,
-    "share": 0.9946524064171123
+    "alarms": 1394,
+    "without_record": 1384,
+    "share": 0.9928263988522238
    }
   },
   "Multi-model": {
    "EDI": {
-    "alarms": 1181,
-    "without_record": 1178,
-    "share": 0.9974597798475868
+    "alarms": 1261,
+    "without_record": 1255,
+    "share": 0.9952418715305313
    },
    "API": {
-    "alarms": 894,
-    "without_record": 891,
-    "share": 0.9966442953020134
+    "alarms": 979,
+    "without_record": 973,
+    "share": 0.9938712972420838
    }
   }
  },
  "registration_period": [
-  "2026-10-31",
-  "2026-12-30"
+  "2026-11-01",
+  "2026-12-31"
  ],
- "downloaded_utc": "2026-12-30T15:00:27.060109+00:00"
+ "downloaded_utc": "2026-12-31T15:00:26.504422+00:00"
 }
